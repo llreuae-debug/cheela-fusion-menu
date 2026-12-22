@@ -387,6 +387,25 @@ export const MENU_ITEMS: MenuItem[] = rawCategories.flatMap((cat) =>
         ? item.variants
         : [{ id: 'std', label: 'Standard', shortLabel: 'Standard', price: item.price }];
 
+    const isPizzaCat = [
+      'classic-flavors',
+      'favorite-flavors',
+      'premium-flavors',
+      'super-loaded-pizzas',
+      'half-n-half',
+    ].includes(cat.id);
+
+    const defaultAddons: AddonOption[] | undefined = isPizzaCat
+      ? [
+          { id: 'crust-hand-tossed', label: 'Hand Tossed Crust', price: 0 },
+          { id: 'crust-pan', label: 'Pan Crust', price: 0 },
+          { id: 'crust-thin', label: 'Crispy Thin Crust', price: 0 },
+          { id: 'crust-stuffed', label: 'Mozzarella Stuffed Crust', price: 250 },
+          { id: 'extra-cheese', label: 'Extra Mozzarella Cheese', price: 180 },
+          { id: 'dip-garlic', label: 'Garlic Mayo Dip', price: 85 },
+        ]
+      : undefined;
+
     return {
       id: item.id,
       name: item.name,
@@ -406,6 +425,7 @@ export const MENU_ITEMS: MenuItem[] = rawCategories.flatMap((cat) =>
       badge: badgeText,
       spicyLevel: isHot ? (2 as SpiceLevel) : (0 as SpiceLevel),
       vegetarian: isVeg,
+      addons: defaultAddons,
       prepTime:
         cat.id === 'drinks' || cat.id === 'dips'
           ? '5 min'

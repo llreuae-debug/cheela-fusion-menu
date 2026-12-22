@@ -123,7 +123,7 @@ export default function App() {
         return 'menu';
       }
     }
-    return 'home';
+    return 'menu';
   });
   const [activeCategory, setActiveCategory] = useState<CategoryId>('pasta');
   const [dietFilter, setDietFilter] = useState<'all' | 'popular' | 'veg' | 'spicy'>('all');
@@ -747,7 +747,7 @@ export default function App() {
                       <MenuCard
                         key={item.id}
                         item={item}
-                        cartQuantity={getProductCartQty(item.id, item.defaultVariantId)}
+                        getVariantCartQty={getProductCartQty}
                         onAddToCart={(it, vid, q) => addProductToCart(it, vid, q)}
                         onUpdateCartQuantity={handleCardCartDelta}
                         onOpenDetail={(it, vid) =>
@@ -797,7 +797,7 @@ export default function App() {
                       <MenuCard
                         key={item.id}
                         item={item}
-                        cartQuantity={getProductCartQty(item.id, item.defaultVariantId)}
+                        getVariantCartQty={getProductCartQty}
                         onAddToCart={(it, vid, q) => addProductToCart(it, vid, q)}
                         onUpdateCartQuantity={handleCardCartDelta}
                         onOpenDetail={(it, vid) =>
@@ -839,16 +839,40 @@ export default function App() {
           <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-10">
             <div className="w-full min-w-0 space-y-6">
               <div className="glass-card-static rounded-[20px] p-6 md:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5 bg-[#f8f1e7]">
-                <div className="text-left space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e0521f]">
-                    Cheela – Fusion of Taste
-                  </p>
+                <div className="text-left space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#111111] text-[#FFD400] text-[10.5px] font-black uppercase tracking-[0.14em]">
+                      Cheela Fusion Menu · 27 Categories
+                    </span>
+                    <div className="inline-flex rounded-full bg-white border border-[#111111]/20 p-0.5 text-[11px] font-bold">
+                      {(
+                        [
+                          { id: 'delivery', label: 'Delivery' },
+                          { id: 'takeaway', label: 'Pickup' },
+                          { id: 'dine-in', label: 'Dine In' },
+                        ] as const
+                      ).map((mode) => (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          onClick={() => setOrderType(mode.id)}
+                          className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                            orderType === mode.id
+                              ? 'bg-[#E0521F] text-white'
+                              : 'text-[#111111] hover:bg-[#f4efe9]'
+                          }`}
+                        >
+                          {mode.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight text-[#181412]">
-                    Our Menu
+                    Pizza, Meltz &amp; Loaded Sides
                   </h1>
                   <p className="text-[13.5px] text-[#5c534d] max-w-lg leading-relaxed">
-                    Browse all 27 categories — Pasta, Classic &amp; Premium Pizzas, Super Loaded,
-                    Meltz, Loaded Pizza Rolls, Chicken Corner, MyBox combos, Desserts, Dips &amp; Drinks.
+                    Choose Small, Medium, or Large sizes on every pizza, customize your crust,
+                    and explore all 27 categories with instant Rs. totals.
                   </p>
                 </div>
 
@@ -957,7 +981,7 @@ export default function App() {
                           <MenuCard
                             key={item.id}
                             item={item}
-                            cartQuantity={getProductCartQty(item.id, item.defaultVariantId)}
+                            getVariantCartQty={getProductCartQty}
                             onAddToCart={(it, vid, qty) => addProductToCart(it, vid, qty)}
                             onUpdateCartQuantity={handleCardCartDelta}
                             onOpenDetail={(it, vid) =>

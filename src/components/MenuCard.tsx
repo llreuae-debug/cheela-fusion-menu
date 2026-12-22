@@ -8,6 +8,7 @@ import { StarburstPrice } from './CampaignAccents';
 interface MenuCardProps {
   item: MenuItem;
   cartQuantity?: number;
+  getVariantCartQty?: (itemId: string, variantId: string) => number;
   onAddToCart: (item: MenuItem, variantId: string, quantity: number) => void;
   onUpdateCartQuantity?: (item: MenuItem, variantId: string, delta: number) => void;
   onOpenDetail: (item: MenuItem, variantId: string) => void;
@@ -38,6 +39,7 @@ const BADGE_STYLES: Record<
 export const MenuCard: React.FC<MenuCardProps> = ({
   item,
   cartQuantity = 0,
+  getVariantCartQty,
   onAddToCart,
   onUpdateCartQuantity,
   onOpenDetail,
@@ -50,11 +52,11 @@ export const MenuCard: React.FC<MenuCardProps> = ({
   const selectedVariant =
     item.variants.find((v) => v.id === selectedVariantId) || item.variants[0];
 
+  const activeCartQty = getVariantCartQty
+    ? getVariantCartQty(item.id, selectedVariant.id)
+    : cartQuantity;
+
   const handleAdd = () => {
-    if (item.variants.length > 1) {
-      onOpenDetail(item, selectedVariant.id);
-      return;
-    }
     onAddToCart(item, selectedVariant.id, 1);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 900);
@@ -178,31 +180,47 @@ export const MenuCard: React.FC<MenuCardProps> = ({
             )}
           </div>
 
-          {/* Segmented Variant Selector (when variants > 1) */}
+          {/* Segmented Size Selector (Small / Medium / Large) */}
           {item.variants.length > 1 && (
-            <div className="grid grid-cols-2 gap-1.5 sm:gap-2 pt-1">
-              {item.variants.map((variant) => {
-                const isSelected = variant.id === selectedVariant.id;
-                return (
-                  <button
-                    key={variant.id}
-                    type="button"
-                    onClick={() => setSelectedVariantId(variant.id)}
-                    className={`rounded-[12px] px-2 sm:px-2.5 py-2 min-h-[40px] flex items-center justify-between gap-1 border-[1.5px] text-[11.5px] sm:text-xs min-w-0 transition-all duration-150 cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#111111] border-[#111111] text-[#FFD400] font-bold shadow-[2px_2px_0px_#5AA9E6]'
-                        : 'bg-[#fffdf5] border-[#111111]/25 text-[#111111] hover:border-[#111111] font-semibold'
-                    }`}
-                  >
-                    <span className="truncate">
-                      {variant.shortLabel || variant.label}
-                    </span>
-                    <span className="tabular-nums font-extrabold shrink-0">
-                      {variant.price.toLocaleString('en-PK')}
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="space-y-1.5 pt-1">
+              <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-[#5c534d]">
+                <span>Select Size</span>
+                <button
+                  type="button"
+                  onClick={() => onOpenDetail(item, selectedVariant.id)}
+                  className="text-[#2563EB] hover:underline cursor-pointer"
+                >
+                  Customize Crust
+                </button>
+              </div>
+              <div
+                className={`grid gap-1.5 ${
+                  item.variants.length >= 3 ? 'grid-cols-3' : 'grid-cols-2'
+                }`}
+              >
+                {item.variants.map((variant) => {
+                  const isSelected = variant.id === selectedVariant.id;
+                  return (
+                    <button
+                      key={variant.id}
+                      type="button"
+                      onClick={() => setSelectedVariantId(variant.id)}
+                      className={`rounded-[12px] px-1.5 py-2 min-h-[44px] flex flex-col items-center justify-center border-[1.5px] text-center min-w-0 transition-all duration-150 cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#111111] border-[#111111] text-[#FFD400] font-black shadow-[2px_2px_0px_#5AA9E6]'
+                          : 'bg-[#fffdf5] border-[#111111]/25 text-[#111111] hover:border-[#111111] font-bold'
+                      }`}
+                    >
+                      <span className="text-[11px] leading-tight truncate max-w-full">
+                        {variant.shortLabel || variant.label}
+                      </span>
+                      <span className="text-[10px] tabular-nums opacity-90 leading-tight mt-0.5">
+                        Rs. {variant.price.toLocaleString('en-PK')}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>
@@ -218,7 +236,7 @@ export const MenuCard: React.FC<MenuCardProps> = ({
           >
             Sold Out
           </button>
-        ) : cartQuantity > 0 && onUpdateCartQuantity ? (
+        ) : activeCartQty > 0 && onUpdateCartQuantity ? (
           <div
             className="w-full h-10 rounded-full bg-[#111111] text-[#FFD400] border-[1.5px] border-[#111111] shadow-[2px_3px_0px_#5AA9E6] flex items-center justify-between px-1.5"
             aria-label={`Quantity controls for ${item.name}`}
@@ -232,7 +250,7 @@ export const MenuCard: React.FC<MenuCardProps> = ({
               <Minus className="w-4 h-4" strokeWidth={3} />
             </button>
             <span className="text-sm font-black tabular-nums select-none px-2">
-              {cartQuantity} in cart
+              {activeCartQty} in cart
             </span>
             <button
               type="button"

@@ -21,13 +21,14 @@ import {
   VALUE_DEALS,
 } from '../data/menuData';
 
-export const STUDIO_STORE_KEY = 'cheela_fusion_store_v3_pizza';
+export const STUDIO_STORE_KEY = 'cheela_fusion_store_v4_sizes';
 export const TABLES_STORE_KEY = 'cheela_fusion_tables_v1';
 export const WAITER_ALERTS_KEY = 'cheela_fusion_waiter_alerts_v1';
 
 const LEGACY_KEYS = [
   'cheela_studio_store_v1',
   'cheela_fusion_store_v2',
+  'cheela_fusion_store_v3_pizza',
   'cheela_custom_draft_v1',
   'cheela_custom_bag_v1',
 ];
