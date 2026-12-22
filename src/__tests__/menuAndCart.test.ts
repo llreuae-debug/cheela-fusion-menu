@@ -1,0 +1,182 @@
+import { describe, expect, it } from 'bun:test';
+import menuJson from '../data/menu.json';
+import {
+  addItemToCart,
+  formatRs,
+  getCartItemCount,
+  getCartSubtotal,
+  removeCartItem,
+  searchMenuItems,
+  updateCartItemQuantity,
+} from '../utils/cartLogic';
+import { CartItem, CategoryId, MenuItem } from '../data/menuData';
+
+const EXPECTED_CATEGORY_NAMES = [
+  'Pasta',
+  'Classic Flavors',
+  'Favorite Flavors',
+  'Premium Flavors',
+  'Super Loaded Pizzas',
+  'Half n Half',
+  'Loaded Feast',
+  'Daily Deals',
+  'Duo Deals',
+  'Epic Singles',
+  'Epic Doubles',
+  'Gathering Deals',
+  'Premium Deals',
+  'WE-BOX',
+  'Classic Loaded Pizza Rolls',
+  'Favorite Loaded Pizza Rolls',
+  'Fries',
+  'Breads',
+  'Chicken Corner',
+  'MyBox Pizza (build your own combo)',
+  'MyBox Meltz (build your own combo)',
+  'MyBox Pizza Rolls (build your own combo)',
+  'Meltz Favorite',
+  'Meltz Premium',
+  'Desserts',
+  'Dips',
+  'Drinks',
+];
+
+const EXPECTED_COUNTS = [
+  2, 10, 13, 7, 6, 1, 1, 3, 3, 2, 2, 2, 5, 1, 6, 5, 2, 3, 10, 4, 4, 4, 6, 5, 8, 10, 8,
+];
+
+function buildTestMenuItems(): MenuItem[] {
+  return menuJson.categories.flatMap((cat) =>
+    cat.items.map((item) => ({
+      id: item.id,
+      name: item.name,
+      category: cat.id as CategoryId,
+      description: item.description,
+      artKey: `${cat.id}-${item.id}`,
+      variants: [{ id: 'std', label: 'Standard', shortLabel: 'Standard', price: item.price }],
+      defaultVariantId: 'std',
+      prepTime: '15 min',
+    }))
+  );
+}
+
+describe('menu.json integrity (27 categories, 133 items, no Chinese)', () => {
+  it('contains all 27 categories in exact order', () => {
+    expect(menuJson.categories.length).toBe(27);
+    expect(menuJson.categories.map((c) => c.name)).toEqual(EXPECTED_CATEGORY_NAMES);
+  });
+
+  it('has exact item counts per category (133 total) and integer Rs. prices', () => {
+    expect(menuJson.categories.map((c) => c.items.length)).toEqual(EXPECTED_COUNTS);
+    const allItems = menuJson.categories.flatMap((c) => c.items);
+    expect(allItems.length).toBe(133);
+    for (const item of allItems) {
+      expect(Number.isInteger(item.price)).toBe(true);
+      expect(item.price).toBeGreaterThan(0);
+    }
+  });
+
+  it('contains zero Chinese items or categories', () => {
+    const names = [
+      ...menuJson.categories.map((c) => c.name.toLowerCase()),
+      ...menuJson.categories.flatMap((c) => c.items.map((i) => i.name.toLowerCase())),
+    ];
+    for (const n of names) {
+      expect(n).not.toContain('chinese');
+      expect(n).not.toContain('chow mein');
+      expect(n).not.toContain('manchurian');
+      expect(n).not.toContain('kung pao');
+    }
+  });
+
+  it('matches key spot-check item prices and badges exactly', () => {
+    const byName = new Map(
+      menuJson.categories.flatMap((c) => c.items.map((i) => [i.name, i]))
+    );
+    expect(byName.get('Creamy Chicken Alfredo Pasta')?.price).toBe(850);
+    expect(byName.get('Chicken Tikka')?.price).toBe(650);
+    expect(byName.get('Tex-Mex')?.price).toBe(750);
+    expect(byName.get('Tex-Mex')?.badges).toEqual(['hot', 'best_seller']);
+    expect(byName.get('Pepperoni Passion')?.price).toBe(850);
+    expect(byName.get('Super Loaded Seekh Kebab')?.price).toBe(2000);
+    expect(byName.get('Half n Half Pizza (build your own)')?.price).toBe(1250);
+    expect(byName.get('Big Table Combo (4 large pizzas + 2 large 1.5L drinks)')?.price).toBe(6200);
+    expect(byName.get('Condiment Bag (ketchup, chili garlic, chili flakes sachets)')?.price).toBe(25);
+    expect(byName.get('7UP Mint Lemonade')?.price).toBe(130);
+  });
+});
+
+describe('cart math (add, quantity stepper, remove, totals, Rs. formatting)', () => {
+  const items = buildTestMenuItems();
+  const pasta = items.find((i) => i.id === 'creamy-chicken-alfredo-pasta')!;
+  const halfHalf = items.find((i) => i.id === 'half-n-half-pizza')!;
+  const condiment = items.find((i) => i.id === 'condiment-bag')!;
+
+  it('formats Rs. currency with commas and no decimals', () => {
+    expect(formatRs(1250)).toBe('Rs. 1,250');
+    expect(formatRs(6200)).toBe('Rs. 6,200');
+    expect(formatRs(25)).toBe('Rs. 25');
+  });
+
+  it('adds items, increments existing item quantity, and computes totals', () => {
+    let cart: CartItem[] = [];
+    cart = addItemToCart(cart, pasta, 'std', 1);
+    cart = addItemToCart(cart, pasta, 'std', 2);
+    cart = addItemToCart(cart, halfHalf, 'std', 1);
+
+    expect(cart.length).toBe(2);
+    expect(getCartItemCount(cart)).toBe(4);
+    expect(getCartSubtotal(cart)).toBe(850 * 3 + 1250);
+  });
+
+  it('updates quantities and removes items when quantity drops to 0', () => {
+    let cart: CartItem[] = [];
+    cart = addItemToCart(cart, pasta, 'std', 2);
+    cart = addItemToCart(cart, condiment, 'std', 1);
+
+    cart = updateCartItemQuantity(cart, cart[0].cartId, -1);
+    expect(getCartItemCount(cart)).toBe(2);
+    expect(getCartSubtotal(cart)).toBe(850 + 25);
+
+    cart = updateCartItemQuantity(cart, cart[1].cartId, -1);
+    expect(cart.length).toBe(1);
+    expect(getCartSubtotal(cart)).toBe(850);
+  });
+
+  it('removes a specific line item cleanly', () => {
+    let cart: CartItem[] = [];
+    cart = addItemToCart(cart, pasta, 'std', 1);
+    cart = addItemToCart(cart, halfHalf, 'std', 1);
+
+    cart = removeCartItem(cart, cart[0].cartId);
+    expect(cart.length).toBe(1);
+    expect(cart[0].itemId).toBe('half-n-half-pizza');
+    expect(getCartSubtotal(cart)).toBe(1250);
+  });
+});
+
+describe('live menu search', () => {
+  const items = buildTestMenuItems();
+
+  it('returns all items when query is empty or whitespace', () => {
+    expect(searchMenuItems(items, '').length).toBe(133);
+    expect(searchMenuItems(items, '   ').length).toBe(133);
+  });
+
+  it('filters case-insensitively by item name', () => {
+    const results = searchMenuItems(items, 'lava cake');
+    expect(results.length).toBeGreaterThanOrEqual(3);
+    expect(results.some((i) => i.name === 'Lava Cake, 1 pc')).toBe(true);
+    expect(results.some((i) => i.name === 'Lava Cake, 2 pcs')).toBe(true);
+    expect(results.some((i) => i.name === 'Lava Cake, 3 pcs')).toBe(true);
+  });
+
+  it('filters by item description text', () => {
+    const results = searchMenuItems(items, 'pineapple');
+    expect(results.some((i) => i.name === 'Hawaiian Chicken')).toBe(true);
+  });
+
+  it('returns empty list for unmatched search query', () => {
+    expect(searchMenuItems(items, 'nonexistent-dish-xyz')).toEqual([]);
+  });
+});

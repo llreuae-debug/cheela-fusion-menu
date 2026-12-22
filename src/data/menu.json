@@ -1,0 +1,1365 @@
+{
+  "brand": "Cheela Fusion",
+  "currency": "Rs.",
+  "categories": [
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "items": [
+        {
+          "id": "creamy-chicken-alfredo-pasta",
+          "name": "Creamy Chicken Alfredo Pasta",
+          "description": "Penne pasta tossed in rich garlic-parmesan cream sauce with tender grilled chicken.",
+          "price": 850,
+          "badges": ["new"],
+          "image": "pasta_alfredo",
+          "variants": []
+        },
+        {
+          "id": "signature-red-sauce-pasta",
+          "name": "Signature Red Sauce Pasta",
+          "description": "Oven-baked pasta coated in spiced tomato-herb sauce with savoury chicken chunks and melted cheese.",
+          "price": 850,
+          "badges": ["new"],
+          "image": "pasta_red",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "classic-flavors",
+      "name": "Classic Flavors",
+      "items": [
+        {
+          "id": "crispy-chicken-crunch",
+          "name": "Crispy Chicken Crunch",
+          "description": "Golden crispy chicken bites over melted mozzarella with our signature creamy drizzle.",
+          "price": 650,
+          "badges": ["new"],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "malai-melt",
+          "name": "Malai Melt",
+          "description": "Velvety malai-spiced chicken topped with gooey cheese and mild aromatic herbs.",
+          "price": 650,
+          "badges": ["new"],
+          "image": "pizza_malai",
+          "variants": []
+        },
+        {
+          "id": "smoky-chicken-qeema",
+          "name": "Smoky Chicken Qeema",
+          "description": "Charcoal-spiced minced chicken paired with crisp onions and melted mozzarella.",
+          "price": 650,
+          "badges": ["new"],
+          "image": "pizza_bbq",
+          "variants": []
+        },
+        {
+          "id": "alfredo-pizza",
+          "name": "Alfredo Pizza",
+          "description": "Creamy white garlic Alfredo base layered with seasoned chicken and rich mozzarella.",
+          "price": 650,
+          "badges": [],
+          "image": "pizza_malai",
+          "variants": []
+        },
+        {
+          "id": "creamy-tikka",
+          "name": "Creamy Tikka",
+          "description": "Tandoori-spiced chicken tikka balanced with a smooth creamy swirl and red onions.",
+          "price": 650,
+          "badges": ["hot"],
+          "image": "pizza_tikka",
+          "variants": []
+        },
+        {
+          "id": "secret-sauce-boss",
+          "name": "Secret Sauce Boss",
+          "description": "Our house-crafted tangy fusion sauce topped with savoury chicken and golden cheese.",
+          "price": 650,
+          "badges": [],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "chicken-tikka",
+          "name": "Chicken Tikka",
+          "description": "Classic smoky chicken tikka chunks, crisp onions, and bubbling mozzarella on fresh dough.",
+          "price": 650,
+          "badges": [],
+          "image": "pizza_tikka",
+          "variants": []
+        },
+        {
+          "id": "only-veggie",
+          "name": "Only Veggie",
+          "description": "Garden-fresh mushrooms, capsicum, onions, sweet corn, and black olives over tomato sauce.",
+          "price": 650,
+          "badges": ["vegetarian"],
+          "image": "pizza_fajita",
+          "variants": []
+        },
+        {
+          "id": "super-cheese",
+          "name": "Super Cheese",
+          "description": "Generous double layer of stretched mozzarella baked to a golden, bubbling finish.",
+          "price": 650,
+          "badges": [],
+          "image": "hero_pizza",
+          "variants": []
+        },
+        {
+          "id": "chicken-fajita",
+          "name": "Chicken Fajita",
+          "description": "Zesty fajita-marinated chicken with colourful bell peppers, onions, and melted cheese.",
+          "price": 650,
+          "badges": ["new", "hot"],
+          "image": "pizza_fajita",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "favorite-flavors",
+      "name": "Favorite Flavors",
+      "items": [
+        {
+          "id": "four-cheese",
+          "name": "Four Cheese",
+          "description": "A decadent blend of four melted cheeses baked to a rich, savoury golden crust.",
+          "price": 750,
+          "badges": ["new"],
+          "image": "hero_pizza",
+          "variants": []
+        },
+        {
+          "id": "peri-peri",
+          "name": "Peri Peri",
+          "description": "Flame-kissed peri peri chicken finished with tangy chilli sauce and crunchy peppers.",
+          "price": 750,
+          "badges": ["hot"],
+          "image": "pizza_fajita",
+          "variants": []
+        },
+        {
+          "id": "legend-dynamite",
+          "name": "Legend Dynamite",
+          "description": "Grilled chicken drizzled generously with fiery, creamy dynamite sauce and jalapeños.",
+          "price": 750,
+          "badges": ["hot"],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "legend-ranch",
+          "name": "Legend Ranch",
+          "description": "Tender roasted chicken layered with cool herb ranch drizzle and melted mozzarella.",
+          "price": 750,
+          "badges": [],
+          "image": "pizza_malai",
+          "variants": []
+        },
+        {
+          "id": "american-bbq-chicken",
+          "name": "American BBQ Chicken",
+          "description": "Smoky sweet barbecue glaze topped with juicy chicken, red onions, and cheese.",
+          "price": 750,
+          "badges": [],
+          "image": "pizza_bbq",
+          "variants": []
+        },
+        {
+          "id": "chicken-seekh-kebab",
+          "name": "Chicken Seekh Kebab",
+          "description": "Spiced charcoal-grilled seekh kebab slices with onions, green chillies, and mozzarella.",
+          "price": 750,
+          "badges": ["new", "hot"],
+          "image": "pizza_tikka",
+          "variants": []
+        },
+        {
+          "id": "creamy-peri-peri",
+          "name": "Creamy Peri Peri",
+          "description": "Bold peri peri heat mellowed with a silky creamy sauce over tender chicken.",
+          "price": 750,
+          "badges": ["hot"],
+          "image": "pizza_malai",
+          "variants": []
+        },
+        {
+          "id": "tex-mex",
+          "name": "Tex-Mex",
+          "description": "Spiced chicken, jalapeños, black olives, onions, and zesty southwestern seasoning.",
+          "price": 750,
+          "badges": ["hot", "best_seller"],
+          "image": "pizza_fajita",
+          "variants": []
+        },
+        {
+          "id": "smoked-sausage",
+          "name": "Smoked Sausage",
+          "description": "Savory wood-smoked chicken sausages paired with herbs and melted mozzarella.",
+          "price": 750,
+          "badges": [],
+          "image": "pizza_pepperoni",
+          "variants": []
+        },
+        {
+          "id": "hawaiian-chicken",
+          "name": "Hawaiian Chicken",
+          "description": "Sweet golden pineapple chunks balanced with smoky chicken and rich cheese.",
+          "price": 750,
+          "badges": [],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "pakistani-hot",
+          "name": "Pakistani Hot",
+          "description": "Fiery desi-spiced chicken, green chillies, red onions, and melted mozzarella.",
+          "price": 750,
+          "badges": ["hot"],
+          "image": "pizza_tikka",
+          "variants": []
+        },
+        {
+          "id": "crispy-chicken-cheese-burger",
+          "name": "Crispy Chicken Cheese Burger",
+          "description": "Crunchy chicken fillet flavours, burger sauce, pickles, and cheddar-mozzarella on pizza.",
+          "price": 750,
+          "badges": ["new"],
+          "image": "burger_zinger",
+          "variants": []
+        },
+        {
+          "id": "flaming-crispy-chicken-cheese-burger",
+          "name": "Flaming Crispy Chicken Cheese Burger",
+          "description": "Spicy crispy chicken burger toppings with fiery sauce and double melted cheese.",
+          "price": 750,
+          "badges": ["new"],
+          "image": "burger_patty",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "premium-flavors",
+      "name": "Premium Flavors",
+      "items": [
+        {
+          "id": "mushroom-pepperoni",
+          "name": "Mushroom & Pepperoni",
+          "description": "Crisp beef pepperoni slices paired with earthy roasted mushrooms and rich mozzarella.",
+          "price": 850,
+          "badges": ["new"],
+          "image": "pizza_pepperoni",
+          "variants": []
+        },
+        {
+          "id": "pepperoni-hot",
+          "name": "Pepperoni Hot",
+          "description": "Spicy pepperoni loaded with fiery jalapeños and bubbling mozzarella cheese.",
+          "price": 850,
+          "badges": ["hot"],
+          "image": "pizza_pepperoni",
+          "variants": []
+        },
+        {
+          "id": "pepperoni-passion",
+          "name": "Pepperoni Passion",
+          "description": "Double layers of crispy pepperoni baked over extra stretched mozzarella cheese.",
+          "price": 850,
+          "badges": ["best_seller"],
+          "image": "pizza_pepperoni",
+          "variants": []
+        },
+        {
+          "id": "chicken-supreme",
+          "name": "Chicken Supreme",
+          "description": "Loaded medley of tikka chicken, fajita chicken, mushrooms, peppers, onions, and olives.",
+          "price": 850,
+          "badges": [],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "extravaganza",
+          "name": "Extravaganza",
+          "description": "Our ultimate feast pizza stacked with meats, fresh vegetables, olives, and extra cheese.",
+          "price": 850,
+          "badges": [],
+          "image": "pizza_bbq",
+          "variants": []
+        },
+        {
+          "id": "italiano",
+          "name": "Italiano",
+          "description": "Classic Italian herb-infused sauce with pepperoni, sausages, olives, and melted cheese.",
+          "price": 850,
+          "badges": [],
+          "image": "pizza_pepperoni",
+          "variants": []
+        },
+        {
+          "id": "beef-cheese-burger",
+          "name": "Beef Cheese Burger",
+          "description": "Seasoned beef burger chunks, tangy sauce, onions, and gooey cheese on crisp crust.",
+          "price": 850,
+          "badges": ["new"],
+          "image": "burger_patty",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "super-loaded-pizzas",
+      "name": "Super Loaded Pizzas",
+      "items": [
+        {
+          "id": "super-loaded-seekh-kebab",
+          "name": "Super Loaded Seekh Kebab",
+          "description": "Extra-loaded large crust piled high with spiced seekh kebab, onions, and double cheese.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_tikka",
+          "variants": []
+        },
+        {
+          "id": "super-loaded-fajita",
+          "name": "Super Loaded Fajita",
+          "description": "Generously stacked fajita chicken, charred peppers, onions, and extra mozzarella.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_fajita",
+          "variants": []
+        },
+        {
+          "id": "super-loaded-peri-peri",
+          "name": "Super Loaded Peri Peri",
+          "description": "Double portion of peri peri chicken with tangy chilli drizzle and overflowing cheese.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "super-loaded-creamy-tikka",
+          "name": "Super Loaded Creamy Tikka",
+          "description": "Abundant chicken tikka chunks swirled with creamy sauce and extra melted cheese.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_malai",
+          "variants": []
+        },
+        {
+          "id": "super-loaded-tex-mex",
+          "name": "Super Loaded Tex Mex",
+          "description": "Hearty Tex-Mex chicken, jalapeños, olives, and extra cheese baked to perfection.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_bbq",
+          "variants": []
+        },
+        {
+          "id": "super-loaded-pepperoni-passion",
+          "name": "Super Loaded Pepperoni Passion",
+          "description": "Wall-to-wall crispy pepperoni stacked over a heavy blanket of melted mozzarella.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_pepperoni",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "half-n-half",
+      "name": "Half n Half",
+      "items": [
+        {
+          "id": "half-n-half-pizza",
+          "name": "Half n Half Pizza (build your own)",
+          "description": "Combine any two favourite pizza flavours on one fresh hand-stretched crust.",
+          "price": 1250,
+          "badges": [],
+          "image": "hero_pizza",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "loaded-feast",
+      "name": "Loaded Feast",
+      "items": [
+        {
+          "id": "loaded-feast-combo",
+          "name": "Loaded Feast (medium pizza + loaded roll + 2 lava cakes + 1.5L drink)",
+          "description": "Complete celebration box with a medium pizza, loaded roll, two warm lava cakes, and a 1.5L drink.",
+          "price": 2250,
+          "badges": [],
+          "image": "deal_family",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "daily-deals",
+      "name": "Daily Deals",
+      "items": [
+        {
+          "id": "small-pizzas-special",
+          "name": "Small Pizzas Special (2 small pizzas)",
+          "description": "Two freshly baked small pizzas in your choice of classic flavours.",
+          "price": 850,
+          "badges": [],
+          "image": "pizza_tikka",
+          "variants": []
+        },
+        {
+          "id": "too-loaded-for-two",
+          "name": "Too Loaded For Two (2 pizza rolls + 2 drinks + 1 lava cake)",
+          "description": "Two cheesy pizza rolls paired with two chilled drinks and a molten lava cake to share.",
+          "price": 1350,
+          "badges": [],
+          "image": "deal_burger",
+          "variants": []
+        },
+        {
+          "id": "big-table-combo",
+          "name": "Big Table Combo (4 large pizzas + 2 large 1.5L drinks)",
+          "description": "Ultimate party bundle featuring four large pizzas and two 1.5L cold drinks.",
+          "price": 6200,
+          "badges": [],
+          "image": "deal_family",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "duo-deals",
+      "name": "Duo Deals",
+      "items": [
+        {
+          "id": "loaded-duo-deal",
+          "name": "Loaded Duo Deal (loaded pizza roll + dip + 345ml drink)",
+          "description": "One oven-baked loaded pizza roll served with a signature dip and chilled 345ml drink.",
+          "price": 550,
+          "badges": [],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "pizza-duo-deal",
+          "name": "Pizza Duo Deal (1 small pizza + 345ml drink)",
+          "description": "Personal freshly baked small pizza paired with an ice-cold 345ml drink.",
+          "price": 550,
+          "badges": [],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "meltz-duo-deal",
+          "name": "Meltz Duo Deal (meltz + 345ml drink)",
+          "description": "Crispy folded cheese meltz served alongside a refreshing 345ml drink.",
+          "price": 550,
+          "badges": [],
+          "image": "meltz_fold",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "epic-singles",
+      "name": "Epic Singles",
+      "items": [
+        {
+          "id": "epic-medium",
+          "name": "Epic Medium (1 medium pizza + 2 small drinks)",
+          "description": "One flavour-packed medium pizza paired with two chilled small drinks.",
+          "price": 1350,
+          "badges": [],
+          "image": "pizza_fajita",
+          "variants": []
+        },
+        {
+          "id": "epic-large",
+          "name": "Epic Large (1 large pizza + 1.5L drink)",
+          "description": "One generous large pizza served with a 1.5L family-size cold drink.",
+          "price": 1800,
+          "badges": [],
+          "image": "pizza_bbq",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "epic-doubles",
+      "name": "Epic Doubles",
+      "items": [
+        {
+          "id": "epic-double-medium",
+          "name": "Epic Double Medium (2 medium pizzas + free 1.5L drink)",
+          "description": "Two freshly baked medium pizzas accompanied by a complimentary 1.5L drink.",
+          "price": 2500,
+          "badges": [],
+          "image": "deal_family",
+          "variants": []
+        },
+        {
+          "id": "epic-double-large",
+          "name": "Epic Double Large (2 large pizzas + free 1.5L drink)",
+          "description": "Two full-size large pizzas with a complimentary 1.5L drink for the group.",
+          "price": 3400,
+          "badges": [],
+          "image": "deal_family",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "gathering-deals",
+      "name": "Gathering Deals",
+      "items": [
+        {
+          "id": "gathering-for-four",
+          "name": "Gathering For Four (2 medium pizzas + 2 sides + 1.5L drink)",
+          "description": "Built for four: two medium pizzas, two savoury sides, and a 1.5L cold drink.",
+          "price": 3200,
+          "badges": [],
+          "image": "deal_family",
+          "variants": []
+        },
+        {
+          "id": "pizza-n-wings",
+          "name": "Pizza N Wings (1 medium pizza + 6 wings + 2 small drinks)",
+          "description": "One medium pizza paired with six crispy chicken wings and two cold drinks.",
+          "price": 1700,
+          "badges": [],
+          "image": "starter_wings",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "premium-deals",
+      "name": "Premium Deals",
+      "items": [
+        {
+          "id": "mozzarella-stuffed-crust",
+          "name": "Mozzarella Stuffed Crust (pizza + 1.5L drink)",
+          "description": "Melted mozzarella baked right into the crust rim, paired with a 1.5L drink.",
+          "price": 2000,
+          "badges": [],
+          "image": "hero_pizza",
+          "variants": []
+        },
+        {
+          "id": "creamy-kebab-stuffed-crust",
+          "name": "Creamy Kebab Stuffed Crust (pizza + 1.5L drink)",
+          "description": "Spiced chicken kebab and creamy cheese tucked inside the crust with a 1.5L drink.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_bbq",
+          "variants": []
+        },
+        {
+          "id": "cheese-burst-large",
+          "name": "Cheese Burst Large (large pizza + large drink)",
+          "description": "Large pizza with a liquid molten cheese core served alongside a large cold drink.",
+          "price": 2300,
+          "badges": [],
+          "image": "hero_pizza",
+          "variants": []
+        },
+        {
+          "id": "double-melt-deal-large",
+          "name": "Double Melt Deal Large (large pizza + large drink)",
+          "description": "Double-layered cheesy crust large pizza paired with a large chilled drink.",
+          "price": 2900,
+          "badges": [],
+          "image": "pizza_cheela",
+          "variants": []
+        },
+        {
+          "id": "super-loaded-large",
+          "name": "Super Loaded Large (super loaded large pizza + 1.5L drink)",
+          "description": "Any extra-loaded large pizza bundled with a 1.5L cold drink.",
+          "price": 2000,
+          "badges": [],
+          "image": "pizza_pepperoni",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "we-box",
+      "name": "WE-BOX",
+      "items": [
+        {
+          "id": "we-box-feast",
+          "name": "WE-BOX (half & half medium pizza + oven-baked fries + 6 kickers + 2 dips)",
+          "description": "All-in-one sharing box with a half & half medium pizza, oven-baked fries, six kickers, and two dips.",
+          "price": 2000,
+          "badges": ["new"],
+          "image": "deal_family",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "classic-loaded-pizza-rolls",
+      "name": "Classic Loaded Pizza Rolls",
+      "items": [
+        {
+          "id": "alfredo-pizza-roll-dip",
+          "name": "Alfredo Pizza Roll + Dip",
+          "description": "Soft baked dough rolled with creamy Alfredo chicken and mozzarella, served with a dip.",
+          "price": 500,
+          "badges": ["new"],
+          "image": "wrap_zinger",
+          "variants": []
+        },
+        {
+          "id": "peri-peri-pizza-roll-dip",
+          "name": "Peri Peri Pizza Roll + Dip",
+          "description": "Zesty peri peri chicken and melted cheese wrapped in golden crust with a dipping sauce.",
+          "price": 500,
+          "badges": [],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "chicken-tikka-pizza-roll-dip",
+          "name": "Chicken Tikka Pizza Roll + Dip",
+          "description": "Smoky tikka chicken and gooey cheese baked in a hand-rolled pocket with a side dip.",
+          "price": 500,
+          "badges": [],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "secret-sauce-boss-pizza-roll-dip",
+          "name": "Secret Sauce Boss Pizza Roll + Dip",
+          "description": "Seasoned chicken, melted cheese, and our tangy signature sauce rolled and baked with a dip.",
+          "price": 500,
+          "badges": [],
+          "image": "wrap_zinger",
+          "variants": []
+        },
+        {
+          "id": "only-veggie-pizza-roll-dip",
+          "name": "Only Veggie Pizza Roll + Dip",
+          "description": "Crisp peppers, mushrooms, olives, and melted cheese rolled warm with a creamy dip.",
+          "price": 500,
+          "badges": ["new", "vegetarian"],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "chicken-seekh-kebab-pizza-roll-dip",
+          "name": "Chicken Seekh Kebab Pizza Roll + Dip",
+          "description": "Spiced chicken seekh kebab and mozzarella baked inside a golden roll with a dip.",
+          "price": 500,
+          "badges": [],
+          "image": "wrap_zinger",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "favorite-loaded-pizza-rolls",
+      "name": "Favorite Loaded Pizza Rolls",
+      "items": [
+        {
+          "id": "chicken-supreme-pizza-roll-dip",
+          "name": "Chicken Supreme Pizza Roll + Dip",
+          "description": "Loaded supreme chicken, veggies, and melted cheese rolled warm with a dipping cup.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "flaming-chicken-cheese-pizza-roll",
+          "name": "Flaming Chicken Cheese Pizza Roll",
+          "description": "Fiery spiced chicken and bubbling cheddar-mozzarella sealed inside a golden baked roll.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "wrap_zinger",
+          "variants": []
+        },
+        {
+          "id": "mushroom-and-pepperoni-pizza-roll",
+          "name": "Mushroom and Pepperoni Pizza Roll",
+          "description": "Savory pepperoni slices, roasted mushrooms, and stretchy mozzarella baked in a warm roll.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "smoked-sausage-pizza-roll-dip",
+          "name": "Smoked Sausage Pizza Roll + Dip",
+          "description": "Smoky sliced chicken sausages and melted cheese baked to golden perfection with a dip.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "wrap_zinger",
+          "variants": []
+        },
+        {
+          "id": "american-bbq-chicken-pizza-roll-dip",
+          "name": "American BBQ Chicken Pizza Roll + Dip",
+          "description": "Sweet-smoky BBQ chicken and gooey mozzarella rolled hot with a complimentary dip.",
+          "price": 550,
+          "badges": ["new", "hot"],
+          "image": "wrap_tikka",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "fries",
+      "name": "Fries",
+      "items": [
+        {
+          "id": "crinkle-oven-baked-fries",
+          "name": "Crinkle Oven Baked Fries",
+          "description": "Golden crinkle-cut fries baked crisp and lightly dusted with savoury house seasoning.",
+          "price": 400,
+          "badges": [],
+          "image": "fries_regular",
+          "variants": []
+        },
+        {
+          "id": "potato-wedges",
+          "name": "Potato Wedges",
+          "description": "Thick-cut herb-seasoned potato wedges baked crispy outside and fluffy inside.",
+          "price": 450,
+          "badges": ["best_seller"],
+          "image": "fries_loaded",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "breads",
+      "name": "Breads",
+      "items": [
+        {
+          "id": "parmesan-bread-bites",
+          "name": "Parmesan Bread Bites",
+          "description": "Warm bite-sized dough knots brushed with garlic butter and dusted with aged parmesan.",
+          "price": 600,
+          "badges": ["new"],
+          "image": "bread_garlic",
+          "variants": []
+        },
+        {
+          "id": "garlic-bread-sticks",
+          "name": "Garlic Bread Sticks",
+          "description": "Freshly baked soft breadsticks glazed with aromatic roasted garlic herb butter.",
+          "price": 400,
+          "badges": ["new"],
+          "image": "starter_cheese_sticks",
+          "variants": []
+        },
+        {
+          "id": "cheesy-garlic-bread",
+          "name": "Cheesy Garlic Bread",
+          "description": "Oven-toasted garlic bread blanketed in melted mozzarella and oregano.",
+          "price": 600,
+          "badges": [],
+          "image": "bread_garlic",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "chicken-corner",
+      "name": "Chicken Corner",
+      "items": [
+        {
+          "id": "chicken-and-chips",
+          "name": "Chicken and Chips",
+          "description": "Crispy seasoned chicken pieces served alongside a generous portion of golden fries.",
+          "price": 850,
+          "badges": ["new"],
+          "image": "starter_strips",
+          "variants": []
+        },
+        {
+          "id": "4-pcs-chicken-wings",
+          "name": "4 Pcs Chicken Wings",
+          "description": "Four juicy oven-roasted chicken wings coated in savoury spiced glaze.",
+          "price": 450,
+          "badges": [],
+          "image": "starter_wings",
+          "variants": []
+        },
+        {
+          "id": "6-pcs-chicken-wings",
+          "name": "6 Pcs Chicken Wings",
+          "description": "Six tender glazed chicken wings baked crisp and bursting with smoky flavour.",
+          "price": 650,
+          "badges": ["new"],
+          "image": "starter_wings",
+          "variants": []
+        },
+        {
+          "id": "12-pcs-chicken-wings",
+          "name": "12 Pcs Chicken Wings",
+          "description": "Twelve shareable glazed chicken wings roasted until golden and juicy.",
+          "price": 1150,
+          "badges": ["new"],
+          "image": "starter_wings",
+          "variants": []
+        },
+        {
+          "id": "4-pcs-chicken-kickers",
+          "name": "4 Pcs Chicken Kickers",
+          "description": "Four spicy breaded boneless chicken bites with a bold peppery crunch.",
+          "price": 450,
+          "badges": ["hot", "best_seller"],
+          "image": "starter_nuggets",
+          "variants": []
+        },
+        {
+          "id": "6-pcs-chicken-kickers",
+          "name": "6 Pcs Chicken Kickers",
+          "description": "Six crispy fiery chicken kickers seasoned for a bold, satisfying kick.",
+          "price": 650,
+          "badges": ["hot"],
+          "image": "starter_nuggets",
+          "variants": []
+        },
+        {
+          "id": "12-pcs-chicken-kickers",
+          "name": "12 Pcs Chicken Kickers",
+          "description": "Twelve crunchy spiced chicken kickers ideal for sharing with friends.",
+          "price": 1150,
+          "badges": [],
+          "image": "starter_nuggets",
+          "variants": []
+        },
+        {
+          "id": "4-pcs-chicken-strips",
+          "name": "4 Pcs Chicken Strips",
+          "description": "Four golden breaded boneless chicken tender strips cooked crisp and juicy.",
+          "price": 600,
+          "badges": ["new"],
+          "image": "starter_strips",
+          "variants": []
+        },
+        {
+          "id": "6-pcs-chicken-strips",
+          "name": "6 Pcs Chicken Strips",
+          "description": "Six crunchy seasoned chicken strips served hot and tender inside.",
+          "price": 750,
+          "badges": [],
+          "image": "starter_strips",
+          "variants": []
+        },
+        {
+          "id": "8-pcs-chicken-strips",
+          "name": "8 Pcs Chicken Strips",
+          "description": "Eight crispy golden chicken tender strips made for big appetites or sharing.",
+          "price": 1150,
+          "badges": ["new"],
+          "image": "starter_strips",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "mybox-pizza",
+      "name": "MyBox Pizza (build your own combo)",
+      "items": [
+        {
+          "id": "mybox-pizza-1-side",
+          "name": "MyBox Pizza + 1 Side",
+          "description": "Personal pizza paired with your choice of one savoury oven-baked side.",
+          "price": 750,
+          "badges": [],
+          "image": "deal_burger",
+          "variants": []
+        },
+        {
+          "id": "mybox-pizza-1-side-drink",
+          "name": "MyBox Pizza + 1 Side + Drink",
+          "description": "Personal pizza with one savoury side and an ice-cold drink.",
+          "price": 850,
+          "badges": [],
+          "image": "deal_burger",
+          "variants": []
+        },
+        {
+          "id": "mybox-pizza-2-sides",
+          "name": "MyBox Pizza + 2 Sides",
+          "description": "Personal pizza boxed with any two sides of your choice.",
+          "price": 1050,
+          "badges": [],
+          "image": "deal_family",
+          "variants": []
+        },
+        {
+          "id": "mybox-pizza-2-sides-drink",
+          "name": "MyBox Pizza + 2 Sides + Drink",
+          "description": "Complete personal feast: pizza, two sides, and a chilled drink.",
+          "price": 1150,
+          "badges": [],
+          "image": "deal_family",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "mybox-meltz",
+      "name": "MyBox Meltz (build your own combo)",
+      "items": [
+        {
+          "id": "mybox-meltz-1-side-dip",
+          "name": "MyBox Meltz + 1 Side + Dip",
+          "description": "Crispy folded Meltz paired with one side and your favourite dipping sauce.",
+          "price": 750,
+          "badges": [],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "mybox-meltz-1-side-dip-drink",
+          "name": "MyBox Meltz + 1 Side + Dip + Drink",
+          "description": "Golden Meltz with one side, a signature dip, and a chilled drink.",
+          "price": 850,
+          "badges": [],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "mybox-meltz-2-sides-dip",
+          "name": "MyBox Meltz + 2 Sides + Dip",
+          "description": "Folded cheesy Meltz bundled with two savoury sides and a dipping cup.",
+          "price": 1050,
+          "badges": [],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "mybox-meltz-2-sides-dip-drink",
+          "name": "MyBox Meltz + 2 Sides + Dip + Drink",
+          "description": "Full Meltz combo box with two sides, dipping sauce, and a cold drink.",
+          "price": 1150,
+          "badges": [],
+          "image": "meltz_fold",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "mybox-pizza-rolls",
+      "name": "MyBox Pizza Rolls (build your own combo)",
+      "items": [
+        {
+          "id": "mybox-loaded-pizza-roll-1-side-dip",
+          "name": "MyBox Loaded Pizza Roll + 1 Side + Dip",
+          "description": "One loaded pizza roll boxed with one savoury side and a dipping cup.",
+          "price": 750,
+          "badges": [],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "mybox-loaded-pizza-roll-1-side-dip-drink",
+          "name": "MyBox Loaded Pizza Roll + 1 Side + Dip + Drink",
+          "description": "Loaded pizza roll with one side, signature dip, and a refreshing drink.",
+          "price": 850,
+          "badges": [],
+          "image": "wrap_tikka",
+          "variants": []
+        },
+        {
+          "id": "mybox-loaded-pizza-roll-2-sides-dip",
+          "name": "MyBox Loaded Pizza Roll + 2 Sides + Dip",
+          "description": "Loaded pizza roll paired with two oven-baked sides and a dipping sauce.",
+          "price": 1050,
+          "badges": [],
+          "image": "wrap_zinger",
+          "variants": []
+        },
+        {
+          "id": "mybox-loaded-pizza-roll-2-sides-dip-drink",
+          "name": "MyBox Loaded Pizza Roll + 2 Sides + Dip + Drink",
+          "description": "Complete pizza roll box with two sides, dip, and a chilled drink.",
+          "price": 1150,
+          "badges": [],
+          "image": "wrap_zinger",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "meltz-favorite",
+      "name": "Meltz Favorite",
+      "items": [
+        {
+          "id": "meltz-alfredo",
+          "name": "Meltz Alfredo",
+          "description": "Crispy thin-crust pocket stuffed with creamy Alfredo chicken and melted mozzarella.",
+          "price": 500,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-smokey-chicken-tikka",
+          "name": "Meltz Smokey Chicken Tikka",
+          "description": "Folded golden crust filled with smoky chicken tikka, onions, and stretchy cheese.",
+          "price": 500,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-creamy-peri",
+          "name": "Meltz Creamy Peri",
+          "description": "Toasted Meltz loaded with creamy peri peri chicken and molten cheese.",
+          "price": 500,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-only-veggie",
+          "name": "Meltz Only Veggie",
+          "description": "Crunchy folded crust packed with fresh peppers, mushrooms, olives, and mozzarella.",
+          "price": 500,
+          "badges": ["new", "vegetarian"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-flaming-cheese-burger",
+          "name": "Meltz Flaming Cheese Burger",
+          "description": "Spicy burger-style chicken, fiery sauce, and melted cheese inside a crispy fold.",
+          "price": 500,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-legend-ranch",
+          "name": "Meltz Legend Ranch",
+          "description": "Roasted chicken, zesty ranch dressing, and melted mozzarella baked crisp.",
+          "price": 500,
+          "badges": ["new", "hot"],
+          "image": "meltz_fold",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "meltz-premium",
+      "name": "Meltz Premium",
+      "items": [
+        {
+          "id": "meltz-pepperoni",
+          "name": "Meltz Pepperoni",
+          "description": "Crispy folded pocket packed with smoky pepperoni slices and rich mozzarella.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-chicken-supreme",
+          "name": "Meltz Chicken Supreme",
+          "description": "Loaded supreme chicken, bell peppers, olives, and cheese sealed in a crispy fold.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-four-cheese",
+          "name": "Meltz Four Cheese",
+          "description": "Four melted cheeses folded into a golden, crunchy thin-crust melt.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-beef-cheese-burger",
+          "name": "Meltz Beef Cheese Burger",
+          "description": "Savory spiced beef, tangy burger sauce, and melted cheddar-mozzarella in a crisp fold.",
+          "price": 550,
+          "badges": ["new"],
+          "image": "meltz_fold",
+          "variants": []
+        },
+        {
+          "id": "meltz-pakistani-hot",
+          "name": "Meltz Pakistani Hot",
+          "description": "Desi-spiced chicken, green chillies, onions, and molten cheese in a toasted fold.",
+          "price": 550,
+          "badges": ["new", "hot"],
+          "image": "meltz_fold",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "items": [
+        {
+          "id": "choco-crunchy-fold",
+          "name": "Choco Crunchy Fold",
+          "description": "Warm crisp pastry folded around rich hazelnut-chocolate filling with a crunchy finish.",
+          "price": 600,
+          "badges": ["new"],
+          "image": "dessert_cinna",
+          "variants": []
+        },
+        {
+          "id": "lava-cake-1-pc",
+          "name": "Lava Cake, 1 pc",
+          "description": "Warm dark chocolate cake with an irresistible flowing molten chocolate centre.",
+          "price": 400,
+          "badges": ["best_seller"],
+          "image": "dessert_lava",
+          "variants": []
+        },
+        {
+          "id": "lava-cake-2-pcs",
+          "name": "Lava Cake, 2 pcs",
+          "description": "Two freshly baked molten chocolate lava cakes served warm and gooey.",
+          "price": 750,
+          "badges": ["best_seller"],
+          "image": "dessert_lava",
+          "variants": []
+        },
+        {
+          "id": "lava-cake-3-pcs",
+          "name": "Lava Cake, 3 pcs",
+          "description": "Three warm molten chocolate lava cakes ideal for sharing after dinner.",
+          "price": 1100,
+          "badges": ["new"],
+          "image": "dessert_lava",
+          "variants": []
+        },
+        {
+          "id": "cinna-bites",
+          "name": "Cinna Bites",
+          "description": "Soft warm dough bites tossed in sweet cinnamon sugar with a creamy vanilla dip.",
+          "price": 400,
+          "badges": ["new"],
+          "image": "dessert_cinna",
+          "variants": []
+        },
+        {
+          "id": "choco-bread",
+          "name": "Choco Bread",
+          "description": "Oven-warm sweet bread drizzled generously with silky melted chocolate.",
+          "price": 400,
+          "badges": [],
+          "image": "dessert_cinna",
+          "variants": []
+        },
+        {
+          "id": "choco-bread-twists",
+          "name": "Choco Bread Twists",
+          "description": "Golden hand-twisted pastry strips finished with rich chocolate glaze.",
+          "price": 400,
+          "badges": ["new"],
+          "image": "dessert_cinna",
+          "variants": []
+        },
+        {
+          "id": "8-pop-dots",
+          "name": "8 Pop Dots",
+          "description": "Eight fluffy bite-sized glazed sweet dough pops served warm.",
+          "price": 400,
+          "badges": ["new"],
+          "image": "dessert_cinna",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "dips",
+      "name": "Dips",
+      "items": [
+        {
+          "id": "dip-hot",
+          "name": "Hot",
+          "description": "Fiery red chilli dipping sauce for an instant spicy kick.",
+          "price": 85,
+          "badges": ["hot"],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-thai-sweet-chili",
+          "name": "Thai Sweet Chili",
+          "description": "Glossy sweet-and-spicy chilli dip with a subtle garlic finish.",
+          "price": 85,
+          "badges": ["new"],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-bbq",
+          "name": "BBQ",
+          "description": "Rich hickory-smoked sweet barbecue dipping sauce.",
+          "price": 85,
+          "badges": [],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-marinara",
+          "name": "Marinara",
+          "description": "Zesty Italian-style spiced tomato and basil dipping sauce.",
+          "price": 85,
+          "badges": ["hot"],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-ranch",
+          "name": "Ranch",
+          "description": "Cool, creamy herb-and-buttermilk ranch dip.",
+          "price": 85,
+          "badges": ["best_seller"],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-garlic-mayo",
+          "name": "Garlic Mayo",
+          "description": "Velvety roasted garlic mayonnaise made for crusts and fries.",
+          "price": 85,
+          "badges": [],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-peri-peri",
+          "name": "Peri Peri",
+          "description": "Tangy spiced peri peri cream dip with bright citrus heat.",
+          "price": 85,
+          "badges": ["hot"],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-ketchup",
+          "name": "Ketchup",
+          "description": "Classic smooth tomato ketchup dipping cup.",
+          "price": 50,
+          "badges": [],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "dip-chili-garlic",
+          "name": "Chili Garlic",
+          "description": "Tangy tomato chilli-garlic sauce with a warm spiced kick.",
+          "price": 50,
+          "badges": [],
+          "image": "dips_trio",
+          "variants": []
+        },
+        {
+          "id": "condiment-bag",
+          "name": "Condiment Bag (ketchup, chili garlic, chili flakes sachets)",
+          "description": "Handy seasoning pack with ketchup, chilli garlic, and crushed red chilli sachets.",
+          "price": 25,
+          "badges": [],
+          "image": "dips_trio",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "pepsi",
+          "name": "Pepsi",
+          "description": "Chilled classic cola served crisp and refreshing.",
+          "price": 130,
+          "badges": [],
+          "image": "drinks_soda",
+          "variants": []
+        },
+        {
+          "id": "sting",
+          "name": "Sting",
+          "description": "Chilled berry-flavoured energy drink with a bold fizzy punch.",
+          "price": 150,
+          "badges": ["new"],
+          "image": "drinks_soda",
+          "variants": []
+        },
+        {
+          "id": "7up",
+          "name": "7UP",
+          "description": "Crisp, clear lemon-lime soda served ice-cold.",
+          "price": 130,
+          "badges": [],
+          "image": "bev_mint",
+          "variants": []
+        },
+        {
+          "id": "mirinda",
+          "name": "Mirinda",
+          "description": "Bright, bubbly orange-flavoured soda served chilled.",
+          "price": 130,
+          "badges": [],
+          "image": "drinks_soda",
+          "variants": []
+        },
+        {
+          "id": "mountain-dew",
+          "name": "Mountain Dew",
+          "description": "Bold citrus-charged carbonated drink served ice-cold.",
+          "price": 130,
+          "badges": [],
+          "image": "bev_mint",
+          "variants": []
+        },
+        {
+          "id": "aquafina",
+          "name": "Aquafina",
+          "description": "Pure, chilled bottled drinking water.",
+          "price": 50,
+          "badges": [],
+          "image": "bev_water_small",
+          "variants": []
+        },
+        {
+          "id": "pepsi-zero",
+          "name": "Pepsi Zero",
+          "description": "Zero-sugar crisp cola flavour served ice-cold.",
+          "price": 130,
+          "badges": ["new"],
+          "image": "drinks_soda",
+          "variants": []
+        },
+        {
+          "id": "7up-mint-lemonade",
+          "name": "7UP Mint Lemonade",
+          "description": "Sparkling lemon-lime refreshment infused with cool mint.",
+          "price": 130,
+          "badges": ["new"],
+          "image": "bev_mint",
+          "variants": []
+        }
+      ]
+    }
+  ]
+}

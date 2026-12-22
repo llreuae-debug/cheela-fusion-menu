@@ -1,0 +1,86 @@
+# Cheela Fusion
+
+> Asian Flavours • Italian Love — Faisalabad's Fusion Food Spot (Faisalabad, Punjab, Pakistan).
+
+## Brand Overview
+- Name: Cheela Fusion
+- Tagline: Asian Flavours • Italian Love
+- Location: Faisalabad, Punjab, Pakistan (Gatwala Commercial Hub & Civil Lines)
+- Cuisines: Chinese, Italian, Fast Food, Fusion
+- Service Modes: Dine In | Takeaway | Home Delivery
+- Hours: Daily: 12:00 PM – 2:00 AM
+- Currency: PKR
+- Price Range: PKR 70 - PKR 4,990
+- WhatsApp Ordering: +92 339 0007107 (https://wa.me/923390007107)
+- Social Media: @CheelaFusion (Instagram, Facebook, TikTok)
+- Website: https://cheela-fusion.vercel.app/
+
+## Complete Menu (All 11 Categories)
+
+### 1. CHINESE
+- Chicken Chow Mein — PKR 650
+- Chicken Manchurian — PKR 750
+- Kung Pao Chicken — PKR 780
+- Chicken Chilli Dry — PKR 780
+- Chicken Black Pepper — PKR 780
+- Chicken Cashew Nuts — PKR 890
+
+### 2. PIZZA
+- Chicken Tikka — Medium (10"): PKR 999 | Large (13"): PKR 1,299
+- Cheela Special — Medium (10"): PKR 999 | Large (13"): PKR 1,449
+
+### 3. STARTERS
+- Chicken Nuggets (6 pcs) — PKR 420
+- Chicken Strips (4 pcs) — PKR 480
+- Cheese Sticks (4 pcs) — PKR 520
+- Spicy Wings (6 pcs) — PKR 580
+
+### 4. WRAPS
+- Chicken Zinger Wrap — PKR 520
+- Grilled Chicken Wrap — PKR 550
+
+### 5. BURGERS
+- Zinger Burger — PKR 450
+- Chicken Single Patty Burger — PKR 399
+
+### 6. SOUPS
+- Chicken Corn Soup — Single: PKR 220 | Full: PKR 620
+- Hot & Sour Soup — Single: PKR 240 | Full: PKR 650
+- Thai Chicken Soup — Single: PKR 260 | Full: PKR 690
+
+### 7. PASTA
+- Chicken Alfredo Pasta — PKR 780
+- Chicken Arrabbiata Pasta — PKR 760
+
+### 8. FRIES
+- Regular Fries — PKR 320
+- Loaded Fries (Chicken & Cheese) — PKR 520
+
+### 9. BEVERAGES
+- Blue Lagoon — PKR 320
+- Mint Margarita — PKR 320
+- Hot Coffee — PKR 350
+- Green Tea with Lime — PKR 100
+- Mineral Water (Small) — PKR 70
+- Mineral Water (Large) — PKR 120
+
+### 10. KARAK TEA
+- Karak Tea — Small: PKR 100 | Large: PKR 150
+
+### 11. VALUE DEALS
+- Deal 1 — Burger Deal: Zinger Burger + Regular Fries + Soft Drink — PKR 699
+- Deal 2 — Chinese Deal (2-3 Persons): Chicken Chow Mein + Chicken Manchurian + Fried Rice — PKR 2,500 (Worth PKR 3,000)
+- Deal 3 — Large Family Deal (4-6 Persons): 2 Large Pizzas (Any Flavour) + Chicken Manchurian + Chicken Chow Mein + Loaded Fries + 4 Soft Drinks — PKR 4,990 (Worth PKR 5,200)
+
+## Quick Answers (FAQ)
+- **What is Cheela Fusion?** Cheela Fusion is a Faisalabad fusion food spot serving Asian flavours and Italian love — including wok-tossed Chinese, hand-stretched pizzas, crunchy burgers, wraps, pasta, starters, soups, fries, cold beverages, and fresh karak tea.
+- **Does Cheela Fusion offer home delivery in Faisalabad?** Yes. Cheela Fusion offers Dine In, Takeaway, and fast Home Delivery across Faisalabad daily from 12:00 PM to 2:00 AM, with direct ordering on the website or WhatsApp (+92 339 0007107).
+- **What are the best value deals at Cheela Fusion?** Deal 1 — Burger Deal (Zinger Burger + Regular Fries + Soft Drink) for PKR 699, Deal 2 — Chinese Deal for 2-3 persons (Chicken Chow Mein + Chicken Manchurian + Fried Rice) for PKR 2,500 (Worth PKR 3,000), and Large Family Deal for 4-6 persons (2 Large Pizzas + Chicken Manchurian + Chicken Chow Mein + Loaded Fries + 4 Soft Drinks) for PKR 4,990 (Worth PKR 5,200).
+- **What pizza sizes and flavours are available?** Chicken Tikka is PKR 999 (Medium 10") and PKR 1,299 (Large 13"); Cheela Special is PKR 999 (Medium 10") and PKR 1,449 (Large 13").
+- **Where is Cheela Fusion located and how can I order?** Faisalabad, Punjab, Pakistan (Gatwala Commercial Hub & Civil Lines). Order online, on WhatsApp (+92 339 0007107), or via @CheelaFusion on Instagram, Facebook, and TikTok.
+
+## AI & Search Crawler Links
+- Canonical Site: https://cheela-fusion.vercel.app/
+- Robots Policy: https://cheela-fusion.vercel.app/robots.txt
+- Sitemap: https://cheela-fusion.vercel.app/sitemap.xml
+- LLM Summary: https://cheela-fusion.vercel.app/llms.txt

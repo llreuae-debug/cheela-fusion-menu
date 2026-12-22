@@ -1,0 +1,6 @@
+{
+  "name": "Cheela Fusion",
+  "description": "Asian Flavours, Italian Love — Order wood-fired fusion pizzas, crispy zinger burgers, wok-tossed Chinese, wraps, pasta, and karak chai in Faisalabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
