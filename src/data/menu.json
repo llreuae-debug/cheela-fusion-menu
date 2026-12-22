@@ -1527,7 +1527,7 @@
           "description": "Four juicy oven-roasted chicken wings coated in savoury spiced glaze.",
           "price": 450,
           "badges": [],
-          "image": "starter_wings",
+          "image": "wings_4pcs",
           "variants": []
         },
         {
@@ -1549,7 +1549,7 @@
           "badges": [
             "new"
           ],
-          "image": "starter_wings",
+          "image": "wings_12pcs",
           "variants": []
         },
         {
@@ -1561,7 +1561,7 @@
             "hot",
             "best_seller"
           ],
-          "image": "starter_nuggets",
+          "image": "kickers_4pcs",
           "variants": []
         },
         {
@@ -1581,7 +1581,7 @@
           "description": "Twelve crunchy spiced chicken kickers ideal for sharing with friends.",
           "price": 1150,
           "badges": [],
-          "image": "starter_nuggets",
+          "image": "kickers_12pcs",
           "variants": []
         },
         {
@@ -1601,7 +1601,7 @@
           "description": "Six crunchy seasoned chicken strips served hot and tender inside.",
           "price": 750,
           "badges": [],
-          "image": "starter_strips",
+          "image": "strips_6pcs",
           "variants": []
         },
         {
@@ -1612,7 +1612,7 @@
           "badges": [
             "new"
           ],
-          "image": "starter_strips",
+          "image": "strips_8pcs",
           "variants": []
         }
       ]
@@ -1913,7 +1913,7 @@
           "badges": [
             "best_seller"
           ],
-          "image": "dessert_lava",
+          "image": "lava_cake_2pcs",
           "variants": []
         },
         {
@@ -1924,7 +1924,7 @@
           "badges": [
             "new"
           ],
-          "image": "dessert_lava",
+          "image": "lava_cake_3pcs",
           "variants": []
         },
         {

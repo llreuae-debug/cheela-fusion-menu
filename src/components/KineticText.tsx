@@ -85,7 +85,7 @@ export const KineticCategoryHeading: React.FC<KineticCategoryHeadingProps> = ({
   const prefersReduced = useReducedMotion();
 
   return (
-    <div className="mb-5 flex items-end justify-between gap-4 border-b border-[#111111]/12 pb-3 text-left">
+    <div className="mb-5 flex items-end justify-between gap-4 rounded-[20px] bg-[#fffdf5]/95 border-[1.5px] border-[#111111]/15 px-4 sm:px-5 py-3.5 shadow-[0_6px_18px_rgba(17,17,17,0.08)] text-left">
       <div className="min-w-0">
         <div className="inline-block">
           <KineticHeadline
@@ -93,7 +93,7 @@ export const KineticCategoryHeading: React.FC<KineticCategoryHeadingProps> = ({
             as="h2"
             splitBy="word"
             inView
-            className="font-display font-black text-[1.55rem] sm:text-[1.75rem] text-[#111111] leading-none tracking-[-0.02em]"
+            className="font-display font-black text-[1.45rem] sm:text-[1.7rem] text-[#111111] leading-none tracking-[-0.02em]"
           />
           {!prefersReduced ? (
             <motion.div
@@ -108,12 +108,12 @@ export const KineticCategoryHeading: React.FC<KineticCategoryHeadingProps> = ({
           )}
         </div>
         {subtitle && (
-          <p className="text-xs sm:text-sm text-[#5c534d] mt-1.5 font-medium">
+          <p className="text-xs sm:text-sm text-[#38332e] mt-1.5 font-semibold">
             {subtitle}
           </p>
         )}
       </div>
-      <span className="text-xs font-black text-[#e0521f] whitespace-nowrap tabular-nums px-2.5 py-1 rounded-full bg-[#FFD400]/25 border border-[#111111]/15">
+      <span className="text-xs font-black text-[#111111] whitespace-nowrap tabular-nums px-3 py-1 rounded-full bg-[#FFD400] border-[1.5px] border-[#111111]">
         {countLabel}
       </span>
     </div>

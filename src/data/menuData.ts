@@ -36,6 +36,14 @@ import dealMeltzDuoImg from '../assets/images/deal_meltz_duo.jpg';
 import chickenAndChipsImg from '../assets/images/chicken_and_chips.jpg';
 import dealMyboxMeltzImg from '../assets/images/deal_mybox_meltz.jpg';
 import dealMyboxRollsImg from '../assets/images/deal_mybox_rolls.jpg';
+import wings4Img from '../assets/images/wings_4pcs.jpg';
+import wings12Img from '../assets/images/wings_12pcs.jpg';
+import kickers4Img from '../assets/images/kickers_4pcs.jpg';
+import kickers12Img from '../assets/images/kickers_12pcs.jpg';
+import strips6Img from '../assets/images/strips_6pcs.jpg';
+import strips8Img from '../assets/images/strips_8pcs.jpg';
+import lavaCake2Img from '../assets/images/lava_cake_2pcs.jpg';
+import lavaCake3Img from '../assets/images/lava_cake_3pcs.jpg';
 import bevMintImg from '../assets/images/bev_mint_margarita_1797620882669.jpg';
 import bevWaterSmallImg from '../assets/images/bev_mineral_water_small.jpg';
 import dessertLavaImg from '../assets/images/dessert_lava_cake.jpg';
@@ -310,6 +318,14 @@ export const PHOTO_ASSETS: Record<string, string> = {
   chicken_and_chips: chickenAndChipsImg,
   deal_mybox_meltz: dealMyboxMeltzImg,
   deal_mybox_rolls: dealMyboxRollsImg,
+  wings_4pcs: wings4Img,
+  wings_12pcs: wings12Img,
+  kickers_4pcs: kickers4Img,
+  kickers_12pcs: kickers12Img,
+  strips_6pcs: strips6Img,
+  strips_8pcs: strips8Img,
+  lava_cake_2pcs: lavaCake2Img,
+  lava_cake_3pcs: lavaCake3Img,
   bev_mint: bevMintImg,
   bev_water_small: bevWaterSmallImg,
   dessert_lava: dessertLavaImg,
