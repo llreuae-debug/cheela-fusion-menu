@@ -21,9 +21,8 @@ import {
 } from './utils/whatsapp';
 import { applyHeadSeo } from './utils/seo';
 import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
+import { CinematicHomeExperience } from './components/cinematic/CinematicHomeExperience';
 import {
-  FeaturedCategoriesSection,
   GuestReviewsSection,
   WhyChooseSection,
 } from './components/HomeSections';
@@ -31,10 +30,7 @@ import { CategoryStrip } from './components/CategoryStrip';
 import { MenuCard } from './components/MenuCard';
 import { ValueDealsSection } from './components/ValueDealsSection';
 import { QuickAnswersSection } from './components/QuickAnswersSection';
-import {
-  SocialCommunitySection,
-  WeeklySpecialPoster,
-} from './components/SocialCommunitySection';
+import { SocialCommunitySection } from './components/SocialCommunitySection';
 import {
   DesktopCartPanel,
   MobileCartDrawer,
@@ -128,7 +124,7 @@ export default function App() {
         return 'menu';
       }
     }
-    return 'menu';
+    return 'home';
   });
   const [activeCategory, setActiveCategory] = useState<CategoryId>('pasta');
   const [dietFilter, setDietFilter] = useState<'all' | 'popular' | 'veg' | 'spicy'>('all');
@@ -687,88 +683,35 @@ export default function App() {
         {/* ================= HOME VIEW ================= */}
         {activePage === 'home' && (
           <>
-            {/* B. Hero Section */}
-            <HeroSection
-              heroImage={liveHeroImage}
-              onOrderNow={handleOrderNow}
+            {/* Apple-Inspired Cinematic Scroll Experience */}
+            <CinematicHomeExperience
+              menuItems={liveMenuItems}
+              deals={liveDeals}
+              recentlyAddedDealId={recentlyAddedDealId}
+              onAddToCart={(it, vid, q) => addProductToCart(it, vid, q)}
+              onOpenDetail={(it, vid) =>
+                setDetailTarget({ item: it, variantId: vid })
+              }
+              onSelectDeal={handleSelectDeal}
+              onSelectCategory={handleSelectCategory}
+              onViewFullMenu={() => handleNavigate('menu')}
               onOrderWhatsApp={() =>
                 setCheckoutState({ isOpen: true, mode: 'whatsapp' })
               }
             />
 
-            {/* C. Featured Categories Showcase */}
-            <FeaturedCategoriesSection
-              menuItems={liveMenuItems}
-              onSelectCategory={handleSelectCategory}
-              onViewDeals={handleScrollToDeals}
-              onViewFullMenu={() => handleNavigate('menu')}
-            />
-
-            {/* C2. Asymmetric Yellow + Sky Blue Weekly Specials Poster */}
-            <WeeklySpecialPoster
-              onOrderAlfredo={() => {
-                const it = liveMenuItems.find((i) => i.id === 'creamy-chicken-alfredo-pasta');
-                if (it) setDetailTarget({ item: it, variantId: it.defaultVariantId });
-              }}
-              onOrderTikka={() => {
-                const it = liveMenuItems.find((i) => i.id === 'chicken-tikka');
-                if (it) setDetailTarget({ item: it, variantId: it.defaultVariantId });
-              }}
-            />
-
-            {/* D–G. Full-Width Main Storefront (Cart floats at bottom) */}
+            {/* Full-Width Interactive Storefront Continuation */}
             <div
               ref={menuAnchorRef}
-              className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 pt-8 pb-6 scroll-mt-20"
+              className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 pt-14 pb-6 scroll-mt-20"
             >
               {/* Main Content Column */}
               <div className="w-full min-w-0">
-                {/* D. Best Sellers Section */}
-                <section aria-labelledby="best-sellers-heading">
-                  <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-                    <div className="space-y-1.5 text-left">
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e0521f]">
-                        Faisalabad Favourites
-                      </p>
-                      <h2
-                        id="best-sellers-heading"
-                        className="font-display font-bold text-[1.65rem] sm:text-[1.9rem] leading-tight text-[#181412]"
-                      >
-                        Best Sellers
-                      </h2>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleNavigate('menu')}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#e0521f] hover:text-[#181412] transition-colors cursor-pointer"
-                    >
-                      <span>Full Menu ({liveMenuItems.length} items)</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-                    {bestSellerItems.map((item) => (
-                      <MenuCard
-                        key={item.id}
-                        item={item}
-                        getVariantCartQty={getProductCartQty}
-                        onAddToCart={(it, vid, q) => addProductToCart(it, vid, q)}
-                        onUpdateCartQuantity={handleCardCartDelta}
-                        onOpenDetail={(it, vid) =>
-                          setDetailTarget({ item: it, variantId: vid })
-                        }
-                      />
-                    ))}
-                  </div>
-                </section>
-
                 {/* Interactive Menu Browser by Category */}
                 <section
                   ref={categoryBrowserRef}
                   aria-labelledby="browse-category-heading"
-                  className="mt-14 pt-12 border-t border-white/50 scroll-mt-24"
+                  className="scroll-mt-24"
                 >
                   <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
                     <div className="space-y-1 text-left">
@@ -785,10 +728,20 @@ export default function App() {
                         {activeCategoryMeta.tagline}
                       </p>
                     </div>
-                    <span className="text-xs font-semibold text-[#5c534d] tabular-nums">
-                      {homeCategoryItems.length}{' '}
-                      {homeCategoryItems.length === 1 ? 'dish' : 'dishes'}
-                    </span>
+                    <div className="flex items-center gap-4">
+                      <span className="text-xs font-semibold text-[#5c534d] tabular-nums">
+                        {homeCategoryItems.length}{' '}
+                        {homeCategoryItems.length === 1 ? 'dish' : 'dishes'}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate('menu')}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#e0521f] hover:text-[#181412] transition-colors cursor-pointer"
+                      >
+                        <span>Full Menu ({liveMenuItems.length} items)</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
 
                   <div className="mb-6">
@@ -813,13 +766,6 @@ export default function App() {
                     ))}
                   </div>
                 </section>
-
-                {/* E. Special Deals Section */}
-                <ValueDealsSection
-                  deals={liveDeals}
-                  onSelectDeal={handleSelectDeal}
-                  recentlyAddedDealId={recentlyAddedDealId}
-                />
 
                 {/* F. Why Choose Cheela? */}
                 <WhyChooseSection />
