@@ -47,22 +47,32 @@ export const CategoryStrip: React.FC<CategoryStripProps> = ({
   activeCategory,
   onSelectCategory,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Partial<Record<CategoryId, HTMLButtonElement | null>>>({});
+  const hasMountedRef = useRef(false);
 
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
     if (activeCategory === 'all') return;
+    const container = containerRef.current;
     const el = tabRefs.current[activeCategory];
-    if (el) {
-      el.scrollIntoView({
+    if (container && el) {
+      // Scroll ONLY horizontally inside the strip — never move window vertical scroll
+      const targetLeft =
+        el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2;
+      container.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
       });
     }
   }, [activeCategory]);
 
   return (
     <div
+      ref={containerRef}
       className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 pt-0.5 snap-x"
       role="tablist"
       aria-label="Menu categories"
