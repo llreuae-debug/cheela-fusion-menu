@@ -104,6 +104,28 @@ describe('menu.json integrity (27 categories, 133 items, no Chinese)', () => {
     expect(byName.get('Condiment Bag (ketchup, chili garlic, chili flakes sachets)')?.price).toBe(25);
     expect(byName.get('7UP Mint Lemonade')?.price).toBe(130);
   });
+  it('achieves 100% image coverage and full multi-size pizza variants across all 133 items', () => {
+    const allItems = menuJson.categories.flatMap((c) => c.items);
+    for (const item of allItems) {
+      expect(typeof item.image).toBe('string');
+      expect(item.image.trim().length).toBeGreaterThan(0);
+    }
+    const pizzaCats = [
+      'classic-flavors',
+      'favorite-flavors',
+      'premium-flavors',
+      'super-loaded-pizzas',
+      'half-n-half',
+    ];
+    const pizzaItems = menuJson.categories
+      .filter((c) => pizzaCats.includes(c.id))
+      .flatMap((c) => c.items);
+    expect(pizzaItems.length).toBe(37);
+    for (const p of pizzaItems) {
+      expect(p.variants.length).toBeGreaterThanOrEqual(2);
+      expect(p.variants[0].price).toBe(p.price);
+    }
+  });
 });
 
 describe('cart math (add, quantity stepper, remove, totals, Rs. formatting)', () => {

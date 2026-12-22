@@ -50,6 +50,11 @@ import {
 import { AboutPage, ContactPage } from './components/Pages';
 import { Footer } from './components/Footer';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
+import {
+  KineticCategoryHeading,
+  KineticHeadline,
+  KineticMarqueeBanner,
+} from './components/KineticText';
 import { AdminStudioView } from './components/admin/AdminStudioView';
 import {
   DineInFloatingAssist,
@@ -127,6 +132,7 @@ export default function App() {
   });
   const [activeCategory, setActiveCategory] = useState<CategoryId>('pasta');
   const [dietFilter, setDietFilter] = useState<'all' | 'popular' | 'veg' | 'spicy'>('all');
+  const [priceSort, setPriceSort] = useState<'default' | 'asc' | 'desc'>('default');
   const [menuSearchQuery, setMenuSearchQuery] = useState('');
 
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -836,8 +842,21 @@ export default function App() {
 
         {/* ================= FULL MENU PAGE ================= */}
         {activePage === 'menu' && (
-          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-10">
-            <div className="w-full min-w-0 space-y-6">
+          <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8">
+            <div className="w-full min-w-0 space-y-5">
+              {/* Kinetic Promotional Marquee Banner */}
+              <KineticMarqueeBanner
+                items={[
+                  '27 CATEGORIES · 133 ITEMS',
+                  'SMALL / MEDIUM / LARGE PIZZAS',
+                  'DUO DEALS FROM RS. 550',
+                  'WE-BOX RS. 2,000',
+                  'LOADED FEAST RS. 2,250',
+                  'MELTZ FROM RS. 500',
+                  'MOLTEN LAVA CAKE RS. 400',
+                ]}
+              />
+
               <div className="glass-card-static rounded-[20px] p-6 md:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5 bg-[#f8f1e7]">
                 <div className="text-left space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -867,37 +886,55 @@ export default function App() {
                       ))}
                     </div>
                   </div>
-                  <h1 className="font-display font-bold text-3xl sm:text-4xl leading-tight text-[#181412]">
-                    Pizza, Meltz &amp; Loaded Sides
-                  </h1>
+                  <KineticHeadline
+                    text="Pizza, Meltz & Loaded Sides"
+                    as="h1"
+                    splitBy="word"
+                    className="font-display font-black text-3xl sm:text-4xl leading-tight text-[#111111] tracking-[-0.025em]"
+                  />
                   <p className="text-[13.5px] text-[#5c534d] max-w-lg leading-relaxed">
                     Choose Small, Medium, or Large sizes on every pizza, customize your crust,
                     and explore all 27 categories with instant Rs. totals.
                   </p>
                 </div>
 
-                {/* Live Search + Clean Filter Controls */}
+                {/* Live Search + Price Sort + Filter Controls */}
                 <div className="flex flex-col sm:items-end gap-2.5 shrink-0 w-full sm:w-auto">
-                  <div className="relative w-full sm:w-72">
-                    <Search className="w-4 h-4 text-[#5c534d] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    <input
-                      type="search"
-                      value={menuSearchQuery}
-                      onChange={(e) => setMenuSearchQuery(e.target.value)}
-                      placeholder="Search pizzas, meltz, deals, dips..."
-                      aria-label="Search menu items"
-                      className="w-full h-10 pl-10 pr-9 rounded-full bg-white border-[1.5px] border-[#111111]/25 text-xs font-semibold text-[#111111] placeholder:text-[#6b615a] focus:outline-none focus:border-[#111111] focus:ring-2 focus:ring-[#FFD400]"
-                    />
-                    {menuSearchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setMenuSearchQuery('')}
-                        aria-label="Clear search"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#f4efe9] hover:bg-[#e5dfd6] flex items-center justify-center text-[#111111] cursor-pointer"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    )}
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+                    <div className="relative flex-1 sm:w-64">
+                      <Search className="w-4 h-4 text-[#5c534d] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <input
+                        type="search"
+                        value={menuSearchQuery}
+                        onChange={(e) => setMenuSearchQuery(e.target.value)}
+                        placeholder="Search pizzas, meltz, deals, dips..."
+                        aria-label="Search menu items"
+                        className="w-full h-10 pl-10 pr-9 rounded-full bg-white border-[1.5px] border-[#111111]/25 text-xs font-semibold text-[#111111] placeholder:text-[#6b615a] focus:outline-none focus:border-[#111111] focus:ring-2 focus:ring-[#FFD400]"
+                      />
+                      {menuSearchQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setMenuSearchQuery('')}
+                          aria-label="Clear search"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#f4efe9] hover:bg-[#e5dfd6] flex items-center justify-center text-[#111111] cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    <select
+                      aria-label="Sort menu by price"
+                      value={priceSort}
+                      onChange={(e) =>
+                        setPriceSort(e.target.value as 'default' | 'asc' | 'desc')
+                      }
+                      className="h-10 px-3.5 rounded-full bg-white border-[1.5px] border-[#111111]/25 text-xs font-bold text-[#111111] focus:outline-none focus:border-[#111111] focus:ring-2 focus:ring-[#FFD400] cursor-pointer"
+                    >
+                      <option value="default">Sort: Featured</option>
+                      <option value="asc">Price: Low → High</option>
+                      <option value="desc">Price: High → Low</option>
+                    </select>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
@@ -956,28 +993,28 @@ export default function App() {
                     return true;
                   });
                   if (items.length === 0) return null;
+                  const sortedItems =
+                    priceSort === 'default'
+                      ? items
+                      : [...items].sort((a, b) => {
+                          const pa = a.variants[0]?.price ?? 0;
+                          const pb = b.variants[0]?.price ?? 0;
+                          return priceSort === 'asc' ? pa - pb : pb - pa;
+                        });
                   return (
                     <section
                       key={cat.id}
                       id={`cat-${cat.id}`}
                       className="scroll-mt-40"
                     >
-                      <div className="mb-5 flex items-end justify-between gap-4 border-b border-white/50 pb-3 text-left">
-                        <div>
-                          <h2 className="font-display font-bold text-[1.6rem] text-[#181412] leading-none">
-                            {cat.heading}
-                          </h2>
-                          <p className="text-xs sm:text-sm text-[#5c534d] mt-1.5">
-                            {cat.tagline}
-                          </p>
-                        </div>
-                        <span className="text-xs font-semibold text-[#e0521f] whitespace-nowrap tabular-nums">
-                          {items.length} {items.length === 1 ? 'item' : 'items'}
-                        </span>
-                      </div>
+                      <KineticCategoryHeading
+                        title={cat.heading}
+                        subtitle={cat.tagline}
+                        countLabel={`${sortedItems.length} ${sortedItems.length === 1 ? 'item' : 'items'}`}
+                      />
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
-                        {items.map((item) => (
+                        {sortedItems.map((item) => (
                           <MenuCard
                             key={item.id}
                             item={item}

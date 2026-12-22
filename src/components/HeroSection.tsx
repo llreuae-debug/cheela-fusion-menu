@@ -8,6 +8,7 @@ import {
   SquiggleDoodle,
   StarburstPrice,
 } from './CampaignAccents';
+import { KineticButtonLabel, KineticHeadline } from './KineticText';
 
 interface HeroSectionProps {
   heroImage?: string;
@@ -65,21 +66,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </span>
               </div>
 
-              <h1
+              <div
                 className="font-black uppercase tracking-[-0.035em] text-[#111111] leading-[0.94]"
                 style={{
                   fontSize: 'clamp(2.55rem, 5.4vw, 4.35rem)',
                   textWrap: 'balance',
                 }}
               >
-                Big Flavours.{' '}
-                <span className="block text-[#ffffff] [text-shadow:3px_3px_0px_#111111]">
-                  Bold Cravings.
-                </span>
+                <KineticHeadline text="Big Flavours." as="h1" splitBy="word" delay={0.05} />
+                <KineticHeadline
+                  text="Bold Cravings."
+                  as="span"
+                  splitBy="word"
+                  delay={0.2}
+                  className="block text-[#ffffff] [text-shadow:3px_3px_0px_#111111]"
+                />
                 <span className="inline-block mt-1 px-3 py-0.5 rounded-xl bg-[#111111] text-[#FFD400] -rotate-1">
-                  Pure Cheela.
+                  <KineticHeadline text="Pure Cheela." as="span" splitBy="char" delay={0.34} />
                 </span>
-              </h1>
+              </div>
 
               <p className="text-[15px] sm:text-[16.5px] font-medium text-[#111111]/88 leading-relaxed max-w-lg mx-auto lg:mx-0">
                 Discover a delicious fusion of flavours, freshly prepared to make every bite unforgettable.
@@ -90,19 +95,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="button"
                   onClick={onOrderNow}
-                  className="btn-red min-h-[50px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-black uppercase tracking-wide text-[14px] whitespace-nowrap cursor-pointer"
+                  className="group/btn btn-red min-h-[50px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-black uppercase tracking-wide text-[14px] whitespace-nowrap cursor-pointer"
                 >
-                  <span>Explore Menu</span>
+                  <KineticButtonLabel label="Explore Menu" />
                   <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.6} />
                 </button>
 
                 <button
                   type="button"
                   onClick={onOrderWhatsApp}
-                  className="btn-green min-h-[50px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-black uppercase tracking-wide text-[14px] whitespace-nowrap cursor-pointer"
+                  className="group/btn btn-green min-h-[50px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-black uppercase tracking-wide text-[14px] whitespace-nowrap cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2.4} />
-                  <span>Order Now</span>
+                  <KineticButtonLabel label="Order Now" />
                 </button>
               </div>
 

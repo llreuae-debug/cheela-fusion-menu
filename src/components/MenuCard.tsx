@@ -4,6 +4,7 @@ import { ItemBadge, MenuItem } from '../data/menuData';
 import { formatPKR } from '../utils/whatsapp';
 import { DishArtwork } from './Doodles';
 import { StarburstPrice } from './CampaignAccents';
+import { KineticButtonLabel, KineticPrice } from './KineticText';
 
 interface MenuCardProps {
   item: MenuItem;
@@ -168,11 +169,12 @@ export const MenuCard: React.FC<MenuCardProps> = ({
             {item.description}
           </p>
 
-          {/* Prominent Rs. Price Readout */}
+          {/* Prominent Animated Rs. Price Readout */}
           <div className="flex items-baseline gap-2 pt-0.5">
-            <span className="text-[1.18rem] font-black text-[#111111] tabular-nums">
-              {formatPKR(selectedVariant.price)}
-            </span>
+            <KineticPrice
+              formattedPrice={formatPKR(selectedVariant.price)}
+              className="text-[1.18rem] font-black text-[#111111]"
+            />
             {hasSale && (
               <span className="text-xs font-bold line-through text-[#6b615a] tabular-nums">
                 {formatPKR(item.compareAtPrice!)}
@@ -265,7 +267,7 @@ export const MenuCard: React.FC<MenuCardProps> = ({
           <button
             type="button"
             onClick={handleAdd}
-            className={`w-full h-10 px-4 rounded-full text-[12.5px] font-black uppercase tracking-wide inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${
+            className={`group/btn w-full h-10 px-4 rounded-full text-[12.5px] font-black uppercase tracking-wide inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] ${
               justAdded ? 'btn-green' : 'btn-yellow-pop'
             }`}
           >
@@ -277,7 +279,7 @@ export const MenuCard: React.FC<MenuCardProps> = ({
             ) : (
               <>
                 <ShoppingBag className="w-3.5 h-3.5" strokeWidth={2.5} />
-                <span>Add</span>
+                <KineticButtonLabel label="Add" />
               </>
             )}
           </button>
