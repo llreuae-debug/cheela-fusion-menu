@@ -91,18 +91,18 @@ export const AboutPage: React.FC<{
         {[
           {
             icon: Flame,
-            title: 'High-Heat Freshness',
-            desc: 'Our pizza dough ferments daily, while every Chinese dish hits the roaring wok to order — never pre-cooked.',
+            title: 'Stone-Baked Freshness',
+            desc: 'Our pizza dough ferments daily and bakes to order at high heat for a crisp golden crust and stretchy mozzarella.',
           },
           {
             icon: Utensils,
-            title: 'True Fusion Craft',
-            desc: 'From Chicken Tikka and Cheela Special pizzas to Chicken Manchurian, crispy wraps, pasta, and karak tea.',
+            title: '27 Categories of Craft',
+            desc: 'From Classic, Favorite & Premium pizzas to crispy Meltz, Loaded Pizza Rolls, oven-baked pasta, wings, and molten lava cakes.',
           },
           {
             icon: Bike,
             title: 'Hot Across Faisalabad',
-            desc: 'Insulated delivery bags and two Faisalabad hubs keep crusts crisp and wok noodles steaming to your doorstep.',
+            desc: 'Insulated delivery bags and two Faisalabad hubs keep every pizza crust crisp and every side piping hot to your doorstep.',
           },
         ].map((pillar) => {
           const Icon = pillar.icon;
@@ -145,34 +145,34 @@ export const AboutPage: React.FC<{
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {[
             {
-              img: PHOTO_ASSETS.kungPaoChicken,
-              title: 'Wok-Tossed Asian',
-              note: 'Roasted peanuts, dried chilies & glossy savory glaze.',
+              img: PHOTO_ASSETS.pizza_half_n_half,
+              title: 'Handcrafted Pizzas',
+              note: 'Small, Medium & Large crusts across Classic, Favorite, Premium & Super Loaded.',
             },
             {
-              img: PHOTO_ASSETS.arrabbiataPasta,
-              title: 'Italian Pasta Bowls',
-              note: 'Creamy Alfredo and spiced Arrabbiata with tender chicken.',
+              img: PHOTO_ASSETS.pasta_alfredo,
+              title: 'Oven-Baked Pasta',
+              note: 'Creamy Chicken Alfredo and Signature Red Sauce Pasta baked fresh.',
             },
             {
-              img: PHOTO_ASSETS.cheeseSticks,
-              title: 'Crispy Starters',
-              note: 'Golden mozzarella cheese sticks, wings, nuggets & strips.',
+              img: PHOTO_ASSETS.meltz_fold,
+              title: 'Crispy Cheese Meltz',
+              note: 'Golden folded thin-crust pockets packed with melted mozzarella & dips.',
             },
             {
-              img: PHOTO_ASSETS.chickenCornSoup,
-              title: 'Steaming Soups',
-              note: 'Velvety Chicken Corn, Hot & Sour, and Thai Chicken broths.',
+              img: PHOTO_ASSETS.starter_wings,
+              title: 'Chicken Corner & Sides',
+              note: 'Glazed wings, spicy kickers, tender strips, cheesy garlic bread & fries.',
             },
             {
-              img: PHOTO_ASSETS.blueLagoon,
-              title: 'Chilled Beverages',
-              note: 'Blue Lagoon, Mint Margarita, hot coffee & karak tea.',
+              img: PHOTO_ASSETS.dessert_lava,
+              title: 'Warm Molten Desserts',
+              note: 'Flowing dark chocolate lava cakes, cinna bites, choco folds & pop dots.',
             },
             {
-              img: PHOTO_ASSETS.dealBurgerCombo,
+              img: PHOTO_ASSETS.deal_loaded_feast,
               title: 'Value Combo Feasts',
-              note: 'Crispy zinger burgers, fries, pizzas & sharing Chinese sets.',
+              note: 'Loaded Feast, WE-BOX, Duo Deals, MyBox combos & Gathering For Four.',
             },
           ].map((card) => (
             <div
