@@ -19,8 +19,12 @@ import starterWingsImg from '../assets/images/starter_crispy_wings_1797620881267
 import starterNuggetsImg from '../assets/images/starter_chicken_nuggets.jpg';
 import starterStripsImg from '../assets/images/starter_chicken_strips.jpg';
 import starterCheeseSticksImg from '../assets/images/starter_cheese_sticks_1797629379969.jpg';
-import dealFamilyImg from '../assets/images/deal_family_feast_1797621684520.jpg';
-import dealBurgerImg from '../assets/images/deal_burger_combo_1797629376253.jpg';
+import dealLoadedFeastImg from '../assets/images/deal_loaded_feast.jpg';
+import dealWeBoxImg from '../assets/images/deal_we_box.jpg';
+import dealGatheringFourImg from '../assets/images/deal_gathering_four.jpg';
+import dealMyboxPizzaImg from '../assets/images/deal_mybox_pizza.jpg';
+import dealTooLoadedTwoImg from '../assets/images/deal_too_loaded_two.jpg';
+import pizzaHalfNHalfImg from '../assets/images/pizza_half_n_half.jpg';
 import bevMintImg from '../assets/images/bev_mint_margarita_1797620882669.jpg';
 import bevWaterSmallImg from '../assets/images/bev_mineral_water_small.jpg';
 import dessertLavaImg from '../assets/images/dessert_lava_cake.jpg';
@@ -276,8 +280,14 @@ export const PHOTO_ASSETS: Record<string, string> = {
   starter_nuggets: starterNuggetsImg,
   starter_strips: starterStripsImg,
   starter_cheese_sticks: starterCheeseSticksImg,
-  deal_family: dealFamilyImg,
-  deal_burger: dealBurgerImg,
+  deal_family: dealGatheringFourImg,
+  deal_burger: dealMyboxPizzaImg,
+  deal_loaded_feast: dealLoadedFeastImg,
+  deal_we_box: dealWeBoxImg,
+  deal_gathering_four: dealGatheringFourImg,
+  deal_mybox_pizza: dealMyboxPizzaImg,
+  deal_too_loaded_two: dealTooLoadedTwoImg,
+  pizza_half_n_half: pizzaHalfNHalfImg,
   bev_mint: bevMintImg,
   bev_water_small: bevWaterSmallImg,
   dessert_lava: dessertLavaImg,
@@ -452,7 +462,7 @@ export const VALUE_DEALS: DealItem[] = [
     price: 2250,
     originalWorth: 0,
     badgeColor: 'red',
-    image: dealFamilyImg,
+    image: dealLoadedFeastImg,
     imagePosition: 'center',
     imageSurface: 'dark',
     artKey: 'deal-loaded-feast',
@@ -475,7 +485,7 @@ export const VALUE_DEALS: DealItem[] = [
     price: 2000,
     originalWorth: 0,
     badgeColor: 'amber',
-    image: dealBurgerImg,
+    image: dealWeBoxImg,
     imagePosition: 'center',
     imageSurface: 'dark',
     artKey: 'deal-we-box',
@@ -495,7 +505,7 @@ export const VALUE_DEALS: DealItem[] = [
     price: 3200,
     originalWorth: 0,
     badgeColor: 'red',
-    image: dealFamilyImg,
+    image: dealGatheringFourImg,
     imagePosition: 'center',
     imageSurface: 'dark',
     artKey: 'deal-gathering-four',

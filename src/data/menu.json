@@ -1077,7 +1077,7 @@
           "description": "Combine any two favourite pizza flavours on one fresh hand-stretched crust.",
           "price": 1250,
           "badges": [],
-          "image": "hero_pizza",
+          "image": "pizza_half_n_half",
           "variants": [
             {
               "id": "md",
@@ -1105,7 +1105,7 @@
           "description": "Complete celebration box with a medium pizza, loaded roll, two warm lava cakes, and a 1.5L drink.",
           "price": 2250,
           "badges": [],
-          "image": "deal_family",
+          "image": "deal_loaded_feast",
           "variants": []
         }
       ]
@@ -1129,7 +1129,7 @@
           "description": "Two cheesy pizza rolls paired with two chilled drinks and a molten lava cake to share.",
           "price": 1350,
           "badges": [],
-          "image": "deal_burger",
+          "image": "deal_too_loaded_two",
           "variants": []
         },
         {
@@ -1138,7 +1138,7 @@
           "description": "Ultimate party bundle featuring four large pizzas and two 1.5L cold drinks.",
           "price": 6200,
           "badges": [],
-          "image": "deal_family",
+          "image": "deal_gathering_four",
           "variants": []
         }
       ]
@@ -1162,7 +1162,7 @@
           "description": "Personal freshly baked small pizza paired with an ice-cold 345ml drink.",
           "price": 550,
           "badges": [],
-          "image": "pizza_cheela",
+          "image": "deal_mybox_pizza",
           "variants": []
         },
         {
@@ -1210,7 +1210,7 @@
           "description": "Two freshly baked medium pizzas accompanied by a complimentary 1.5L drink.",
           "price": 2500,
           "badges": [],
-          "image": "deal_family",
+          "image": "deal_gathering_four",
           "variants": []
         },
         {
@@ -1219,7 +1219,7 @@
           "description": "Two full-size large pizzas with a complimentary 1.5L drink for the group.",
           "price": 3400,
           "badges": [],
-          "image": "deal_family",
+          "image": "deal_gathering_four",
           "variants": []
         }
       ]
@@ -1234,7 +1234,7 @@
           "description": "Built for four: two medium pizzas, two savoury sides, and a 1.5L cold drink.",
           "price": 3200,
           "badges": [],
-          "image": "deal_family",
+          "image": "deal_gathering_four",
           "variants": []
         },
         {
@@ -1311,7 +1311,7 @@
           "badges": [
             "new"
           ],
-          "image": "deal_family",
+          "image": "deal_we_box",
           "variants": []
         }
       ]
@@ -1627,7 +1627,7 @@
           "description": "Personal pizza paired with your choice of one savoury oven-baked side.",
           "price": 750,
           "badges": [],
-          "image": "deal_burger",
+          "image": "deal_mybox_pizza",
           "variants": []
         },
         {
@@ -1636,7 +1636,7 @@
           "description": "Personal pizza with one savoury side and an ice-cold drink.",
           "price": 850,
           "badges": [],
-          "image": "deal_burger",
+          "image": "deal_mybox_pizza",
           "variants": []
         },
         {
@@ -1645,7 +1645,7 @@
           "description": "Personal pizza boxed with any two sides of your choice.",
           "price": 1050,
           "badges": [],
-          "image": "deal_family",
+          "image": "deal_mybox_pizza",
           "variants": []
         },
         {
@@ -1654,7 +1654,7 @@
           "description": "Complete personal feast: pizza, two sides, and a chilled drink.",
           "price": 1150,
           "badges": [],
-          "image": "deal_family",
+          "image": "deal_mybox_pizza",
           "variants": []
         }
       ]
