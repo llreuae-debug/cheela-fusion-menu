@@ -126,6 +126,26 @@ describe('menu.json integrity (27 categories, 133 items, no Chinese)', () => {
       expect(p.variants[0].price).toBe(p.price);
     }
   });
+  it('maps every deal, veggie pizza, Hawaiian pizza, and combo to its exact accurate photo key', () => {
+    const byId = new Map(
+      menuJson.categories.flatMap((c) => c.items.map((i) => [i.id, i]))
+    );
+    expect(byId.get('only-veggie')?.image).toBe('pizza_veggie');
+    expect(byId.get('hawaiian-chicken')?.image).toBe('pizza_hawaiian');
+    expect(byId.get('half-n-half-pizza')?.image).toBe('pizza_half_n_half');
+    expect(byId.get('loaded-feast-combo')?.image).toBe('deal_loaded_feast');
+    expect(byId.get('we-box-feast')?.image).toBe('deal_we_box');
+    expect(byId.get('small-pizzas-special')?.image).toBe('deal_two_pizzas');
+    expect(byId.get('big-table-combo')?.image).toBe('deal_big_table');
+    expect(byId.get('pizza-n-wings')?.image).toBe('deal_pizza_n_wings');
+    expect(byId.get('loaded-duo-deal')?.image).toBe('deal_loaded_duo');
+    expect(byId.get('meltz-duo-deal')?.image).toBe('deal_meltz_duo');
+    expect(byId.get('chicken-and-chips')?.image).toBe('chicken_and_chips');
+    // Ensure burger-flavoured pizzas never show hamburger bun photos
+    expect(byId.get('crispy-chicken-cheese-burger')?.image).not.toContain('burger_');
+    expect(byId.get('flaming-crispy-chicken-cheese-burger')?.image).not.toContain('burger_');
+    expect(byId.get('beef-cheese-burger')?.image).not.toContain('burger_');
+  });
 });
 
 describe('cart math (add, quantity stepper, remove, totals, Rs. formatting)', () => {

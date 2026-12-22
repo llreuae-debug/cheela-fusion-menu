@@ -25,6 +25,17 @@ import dealGatheringFourImg from '../assets/images/deal_gathering_four.jpg';
 import dealMyboxPizzaImg from '../assets/images/deal_mybox_pizza.jpg';
 import dealTooLoadedTwoImg from '../assets/images/deal_too_loaded_two.jpg';
 import pizzaHalfNHalfImg from '../assets/images/pizza_half_n_half.jpg';
+import pizzaVeggieImg from '../assets/images/pizza_veggie.jpg';
+import pizzaHawaiianImg from '../assets/images/pizza_hawaiian.jpg';
+import dealTwoPizzasImg from '../assets/images/deal_two_pizzas.jpg';
+import dealBigTableImg from '../assets/images/deal_big_table_four_pizzas.jpg';
+import dealPizzaNWingsImg from '../assets/images/deal_pizza_n_wings.jpg';
+import dealPizzaWithDrinkImg from '../assets/images/deal_pizza_with_drink.jpg';
+import dealLoadedDuoImg from '../assets/images/deal_loaded_duo.jpg';
+import dealMeltzDuoImg from '../assets/images/deal_meltz_duo.jpg';
+import chickenAndChipsImg from '../assets/images/chicken_and_chips.jpg';
+import dealMyboxMeltzImg from '../assets/images/deal_mybox_meltz.jpg';
+import dealMyboxRollsImg from '../assets/images/deal_mybox_rolls.jpg';
 import bevMintImg from '../assets/images/bev_mint_margarita_1797620882669.jpg';
 import bevWaterSmallImg from '../assets/images/bev_mineral_water_small.jpg';
 import dessertLavaImg from '../assets/images/dessert_lava_cake.jpg';
@@ -288,6 +299,17 @@ export const PHOTO_ASSETS: Record<string, string> = {
   deal_mybox_pizza: dealMyboxPizzaImg,
   deal_too_loaded_two: dealTooLoadedTwoImg,
   pizza_half_n_half: pizzaHalfNHalfImg,
+  pizza_veggie: pizzaVeggieImg,
+  pizza_hawaiian: pizzaHawaiianImg,
+  deal_two_pizzas: dealTwoPizzasImg,
+  deal_big_table: dealBigTableImg,
+  deal_pizza_n_wings: dealPizzaNWingsImg,
+  deal_pizza_with_drink: dealPizzaWithDrinkImg,
+  deal_loaded_duo: dealLoadedDuoImg,
+  deal_meltz_duo: dealMeltzDuoImg,
+  chicken_and_chips: chickenAndChipsImg,
+  deal_mybox_meltz: dealMyboxMeltzImg,
+  deal_mybox_rolls: dealMyboxRollsImg,
   bev_mint: bevMintImg,
   bev_water_small: bevWaterSmallImg,
   dessert_lava: dessertLavaImg,

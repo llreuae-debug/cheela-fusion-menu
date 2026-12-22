@@ -246,7 +246,7 @@
           "badges": [
             "vegetarian"
           ],
-          "image": "pizza_fajita",
+          "image": "pizza_veggie",
           "variants": [
             {
               "id": "sm",
@@ -605,7 +605,7 @@
           "description": "Sweet golden pineapple chunks balanced with smoky chicken and rich cheese.",
           "price": 750,
           "badges": [],
-          "image": "pizza_cheela",
+          "image": "pizza_hawaiian",
           "variants": [
             {
               "id": "sm",
@@ -665,7 +665,7 @@
           "badges": [
             "new"
           ],
-          "image": "burger_zinger",
+          "image": "pizza_cheela",
           "variants": [
             {
               "id": "sm",
@@ -695,7 +695,7 @@
           "badges": [
             "new"
           ],
-          "image": "burger_patty",
+          "image": "pizza_bbq",
           "variants": [
             {
               "id": "sm",
@@ -905,7 +905,7 @@
           "badges": [
             "new"
           ],
-          "image": "burger_patty",
+          "image": "pizza_bbq",
           "variants": [
             {
               "id": "sm",
@@ -1120,7 +1120,7 @@
           "description": "Two freshly baked small pizzas in your choice of classic flavours.",
           "price": 850,
           "badges": [],
-          "image": "pizza_tikka",
+          "image": "deal_two_pizzas",
           "variants": []
         },
         {
@@ -1138,7 +1138,7 @@
           "description": "Ultimate party bundle featuring four large pizzas and two 1.5L cold drinks.",
           "price": 6200,
           "badges": [],
-          "image": "deal_gathering_four",
+          "image": "deal_big_table",
           "variants": []
         }
       ]
@@ -1153,7 +1153,7 @@
           "description": "One oven-baked loaded pizza roll served with a signature dip and chilled 345ml drink.",
           "price": 550,
           "badges": [],
-          "image": "wrap_tikka",
+          "image": "deal_loaded_duo",
           "variants": []
         },
         {
@@ -1171,7 +1171,7 @@
           "description": "Crispy folded cheese meltz served alongside a refreshing 345ml drink.",
           "price": 550,
           "badges": [],
-          "image": "meltz_fold",
+          "image": "deal_meltz_duo",
           "variants": []
         }
       ]
@@ -1186,7 +1186,7 @@
           "description": "One flavour-packed medium pizza paired with two chilled small drinks.",
           "price": 1350,
           "badges": [],
-          "image": "pizza_fajita",
+          "image": "deal_pizza_with_drink",
           "variants": []
         },
         {
@@ -1195,7 +1195,7 @@
           "description": "One generous large pizza served with a 1.5L family-size cold drink.",
           "price": 1800,
           "badges": [],
-          "image": "pizza_bbq",
+          "image": "deal_pizza_with_drink",
           "variants": []
         }
       ]
@@ -1243,7 +1243,7 @@
           "description": "One medium pizza paired with six crispy chicken wings and two cold drinks.",
           "price": 1700,
           "badges": [],
-          "image": "starter_wings",
+          "image": "deal_pizza_n_wings",
           "variants": []
         }
       ]
@@ -1258,7 +1258,7 @@
           "description": "Melted mozzarella baked right into the crust rim, paired with a 1.5L drink.",
           "price": 2000,
           "badges": [],
-          "image": "hero_pizza",
+          "image": "deal_pizza_with_drink",
           "variants": []
         },
         {
@@ -1267,7 +1267,7 @@
           "description": "Spiced chicken kebab and creamy cheese tucked inside the crust with a 1.5L drink.",
           "price": 2000,
           "badges": [],
-          "image": "pizza_bbq",
+          "image": "deal_pizza_with_drink",
           "variants": []
         },
         {
@@ -1276,7 +1276,7 @@
           "description": "Large pizza with a liquid molten cheese core served alongside a large cold drink.",
           "price": 2300,
           "badges": [],
-          "image": "hero_pizza",
+          "image": "deal_pizza_with_drink",
           "variants": []
         },
         {
@@ -1285,7 +1285,7 @@
           "description": "Double-layered cheesy crust large pizza paired with a large chilled drink.",
           "price": 2900,
           "badges": [],
-          "image": "pizza_cheela",
+          "image": "deal_pizza_with_drink",
           "variants": []
         },
         {
@@ -1294,7 +1294,7 @@
           "description": "Any extra-loaded large pizza bundled with a 1.5L cold drink.",
           "price": 2000,
           "badges": [],
-          "image": "pizza_pepperoni",
+          "image": "deal_pizza_with_drink",
           "variants": []
         }
       ]
@@ -1464,7 +1464,7 @@
           "badges": [
             "best_seller"
           ],
-          "image": "fries_loaded",
+          "image": "fries_regular",
           "variants": []
         }
       ]
@@ -1518,7 +1518,7 @@
           "badges": [
             "new"
           ],
-          "image": "starter_strips",
+          "image": "chicken_and_chips",
           "variants": []
         },
         {
@@ -1669,7 +1669,7 @@
           "description": "Crispy folded Meltz paired with one side and your favourite dipping sauce.",
           "price": 750,
           "badges": [],
-          "image": "meltz_fold",
+          "image": "deal_mybox_meltz",
           "variants": []
         },
         {
@@ -1678,7 +1678,7 @@
           "description": "Golden Meltz with one side, a signature dip, and a chilled drink.",
           "price": 850,
           "badges": [],
-          "image": "meltz_fold",
+          "image": "deal_mybox_meltz",
           "variants": []
         },
         {
@@ -1687,7 +1687,7 @@
           "description": "Folded cheesy Meltz bundled with two savoury sides and a dipping cup.",
           "price": 1050,
           "badges": [],
-          "image": "meltz_fold",
+          "image": "deal_mybox_meltz",
           "variants": []
         },
         {
@@ -1696,7 +1696,7 @@
           "description": "Full Meltz combo box with two sides, dipping sauce, and a cold drink.",
           "price": 1150,
           "badges": [],
-          "image": "meltz_fold",
+          "image": "deal_mybox_meltz",
           "variants": []
         }
       ]
@@ -1711,7 +1711,7 @@
           "description": "One loaded pizza roll boxed with one savoury side and a dipping cup.",
           "price": 750,
           "badges": [],
-          "image": "wrap_tikka",
+          "image": "deal_mybox_rolls",
           "variants": []
         },
         {
@@ -1720,7 +1720,7 @@
           "description": "Loaded pizza roll with one side, signature dip, and a refreshing drink.",
           "price": 850,
           "badges": [],
-          "image": "wrap_tikka",
+          "image": "deal_mybox_rolls",
           "variants": []
         },
         {
@@ -1729,7 +1729,7 @@
           "description": "Loaded pizza roll paired with two oven-baked sides and a dipping sauce.",
           "price": 1050,
           "badges": [],
-          "image": "wrap_zinger",
+          "image": "deal_mybox_rolls",
           "variants": []
         },
         {
@@ -1738,7 +1738,7 @@
           "description": "Complete pizza roll box with two sides, dip, and a chilled drink.",
           "price": 1150,
           "badges": [],
-          "image": "wrap_zinger",
+          "image": "deal_mybox_rolls",
           "variants": []
         }
       ]
