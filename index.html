@@ -41,6 +41,8 @@
     <meta name="twitter:image" content="https://cheela-fusion.vercel.app/assets/cheela-logo-transparent.png" />
 
     <meta name="theme-color" content="#FFD400" />
+    <!-- Google Search Console Verification Ready: replace content with verified token when claiming property -->
+    <!-- <meta name="google-site-verification" content="YOUR_GSC_VERIFICATION_TOKEN" /> -->
     <link rel="icon" type="image/png" href="/assets/cheela-logo-transparent.png" />
     <link rel="shortcut icon" type="image/png" href="/assets/cheela-logo-transparent.png" />
     <link rel="apple-touch-icon" href="/assets/cheela-logo-transparent.png" />
@@ -51,21 +53,22 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": ["Restaurant", "FoodEstablishment"],
+            "@type": ["Restaurant", "FoodEstablishment", "LocalBusiness"],
             "@id": "https://cheela-fusion.vercel.app/#restaurant",
             "name": "Cheela Fusion",
             "alternateName": "Cheela – Fusion of Taste",
-            "slogan": "Asian Flavours • Italian Love",
+            "slogan": "Handcrafted Pizzas, Meltz & Loaded Sides",
             "url": "https://cheela-fusion.vercel.app/",
             "image": "https://cheela-fusion.vercel.app/assets/cheela-logo-transparent.png",
             "telephone": "+92 339 0007107",
-            "servesCuisine": ["Chinese", "Italian", "Fast Food", "Fusion"],
-            "priceRange": "PKR 70 - PKR 4,990",
+            "servesCuisine": ["Pizza", "Italian", "Fast Food", "Fusion"],
+            "priceRange": "PKR 25 - PKR 6,200",
             "currenciesAccepted": "PKR",
             "acceptsReservations": true,
             "openingHours": "Mo-Su 12:00-02:00",
             "address": {
               "@type": "PostalAddress",
+              "streetAddress": "Main Sheikhupura Road, Gatwala Commercial Hub, Faisalabad",
               "addressLocality": "Faisalabad",
               "addressRegion": "Punjab",
               "addressCountry": "PK"
@@ -85,7 +88,7 @@
                 "name": "What is Cheela Fusion?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Cheela Fusion (Cheela – Fusion of Taste) is a Faisalabad fusion restaurant serving Asian flavours and Italian love — including wok-tossed Chinese, hand-stretched pizzas, crunchy burgers, wraps, pasta, starters, soups, fries, cold beverages, and fresh karak tea."
+                  "text": "Cheela Fusion (Cheela – Fusion of Taste) is Faisalabad's handcrafted pizza and sides kitchen serving 27 categories of Classic, Favorite, Premium, and Super Loaded pizzas, crispy Meltz, Loaded Pizza Rolls, oven-baked pasta, glazed wings, fries, warm lava cakes, dips, and chilled drinks."
                 }
               },
               {
@@ -101,7 +104,7 @@
                 "name": "What are the best value deals at Cheela Fusion?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Deal 1 — Burger Deal (PKR 699), Deal 2 — Chinese Deal for 2-3 persons (PKR 2,500, Worth PKR 3,000), and Large Family Deal for 4-6 persons (PKR 4,990, Worth PKR 5,200)."
+                  "text": "Popular sharing bundles include Loaded Feast (Rs. 2,250), WE-BOX (Rs. 2,000), Gathering For Four (Rs. 3,200), plus Duo Deals starting at Rs. 550 and Daily Deals from Rs. 850."
                 }
               }
             ]
@@ -114,21 +117,21 @@
     <div id="root"></div>
     <noscript>
       <main>
-        <h1>Cheela – Fusion of Taste | Best Restaurant &amp; Fast Food in Faisalabad</h1>
-        <p>Dine In | Takeaway | Home Delivery across Faisalabad, Punjab, Pakistan. WhatsApp: +92 339 0007107. Social: @CheelaFusion (Instagram, Facebook, TikTok).</p>
-        <h2>Full Menu (PKR)</h2>
+        <h1>Cheela – Fusion of Taste | Handcrafted Pizzas, Meltz &amp; Loaded Sides in Faisalabad</h1>
+        <p>Dine In | Takeaway | Home Delivery across Faisalabad, Punjab, Pakistan (Gatwala Commercial Hub &amp; Civil Lines). Open Daily: 12:00 PM – 2:00 AM. WhatsApp: +92 339 0007107. Social: @CheelaFusion (Instagram, Facebook, TikTok).</p>
+        <h2>Full Menu Highlights (27 Categories · 133 Items · Prices in Rs.)</h2>
         <ul>
-          <li>Chinese: Chicken Chow Mein PKR 650, Chicken Manchurian PKR 750, Kung Pao Chicken PKR 780, Chicken Chilli Dry PKR 780, Chicken Black Pepper PKR 780, Chicken Cashew Nuts PKR 890</li>
-          <li>Pizza: Chicken Tikka (Medium 10&quot; PKR 999 / Large 13&quot; PKR 1,299), Cheela Special (Medium 10&quot; PKR 999 / Large 13&quot; PKR 1,449)</li>
-          <li>Starters: Chicken Nuggets (6 pcs) PKR 420, Chicken Strips (4 pcs) PKR 480, Cheese Sticks (4 pcs) PKR 520, Spicy Wings (6 pcs) PKR 580</li>
-          <li>Wraps: Chicken Zinger Wrap PKR 520, Grilled Chicken Wrap PKR 550</li>
-          <li>Burgers: Zinger Burger PKR 450, Chicken Single Patty Burger PKR 399</li>
-          <li>Soups: Chicken Corn Soup (Single PKR 220 / Full PKR 620), Hot &amp; Sour Soup (Single PKR 240 / Full PKR 650), Thai Chicken Soup (Single PKR 260 / Full PKR 690)</li>
-          <li>Pasta: Chicken Alfredo Pasta PKR 780, Chicken Arrabbiata Pasta PKR 760</li>
-          <li>Fries: Regular Fries PKR 320, Loaded Fries (Chicken &amp; Cheese) PKR 520</li>
-          <li>Beverages: Blue Lagoon PKR 320, Mint Margarita PKR 320, Hot Coffee PKR 350, Green Tea with Lime PKR 100, Mineral Water (Small) PKR 70, Mineral Water (Large) PKR 120</li>
-          <li>Karak Tea: Small PKR 100 / Large PKR 150</li>
-          <li>Value Deals: Deal 1 Burger Deal PKR 699, Deal 2 Chinese Deal (2-3 Persons) PKR 2,500 (Worth PKR 3,000), Large Family Deal (4-6 Persons) PKR 4,990 (Worth PKR 5,200)</li>
+          <li>Pasta: Creamy Chicken Alfredo Pasta Rs. 850, Signature Red Sauce Pasta Rs. 850</li>
+          <li>Classic Flavors Pizza: Chicken Tikka, Malai Melt, Crispy Chicken Crunch, Smoky Chicken Qeema — Small Rs. 650 / Medium Rs. 1,199 / Large Rs. 1,599</li>
+          <li>Favorite Flavors Pizza: Tex-Mex, Peri Peri, Four Cheese, Legend Dynamite — Small Rs. 750 / Medium Rs. 1,349 / Large Rs. 1,799</li>
+          <li>Premium Flavors Pizza: Pepperoni Passion, Pepperoni Hot, Mushroom &amp; Pepperoni — Small Rs. 850 / Medium Rs. 1,499 / Large Rs. 1,999</li>
+          <li>Super Loaded Pizzas: Super Loaded Seekh Kebab, Super Loaded Fajita, Super Loaded Peri Peri — Large Rs. 2,000 / Party Rs. 2,599</li>
+          <li>Half n Half Pizza: Medium Rs. 1,250 / Large Rs. 1,750</li>
+          <li>Crispy Meltz: Meltz Alfredo, Meltz Smokey Chicken Tikka, Meltz Creamy Peri (from Rs. 500), Meltz Pepperoni, Meltz Four Cheese</li>
+          <li>Loaded Pizza Rolls: Classic &amp; Favorite Loaded Pizza Rolls (from Rs. 500)</li>
+          <li>Chicken Corner: 4 Pcs &amp; 6 Pcs Chicken Wings, Chicken Kickers, Crispy Strips, Chicken and Chips</li>
+          <li>Desserts: Lava Cake 1 pc Rs. 400, Lava Cake 2 pcs, Choco Crunchy Fold, Cinna Bites</li>
+          <li>Value Deals: Duo Deals from Rs. 550, WE-BOX Rs. 2,000, Loaded Feast Rs. 2,250, Gathering For Four Rs. 3,200, Big Table Combo Rs. 6,200</li>
         </ul>
       </main>
     </noscript>

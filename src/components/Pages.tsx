@@ -37,17 +37,18 @@ export const AboutPage: React.FC<{
                 textWrap: 'balance',
               }}
             >
-              Where the Wok Meets the{' '}
-              <span className="text-[#e0521f] italic">Wood-Fired Oven.</span>
+              Handcrafted Pizzas, Crispy Meltz &amp;{' '}
+              <span className="text-[#e0521f] italic">Loaded Sides.</span>
             </h1>
             <HandDrawnUnderline className="w-36 h-3 text-[#e0521f]/75" />
           </div>
           <p className="text-[#5c534d] text-base md:text-[17px] leading-relaxed max-w-2xl">
             Born in Faisalabad, Cheela – Fusion of Taste started with a simple
             belief: great food brings everyone to the same table. Whether you
-            are craving wok-fired Chicken Chow Mein, stone-baked Cheela Special
-            pizza, a crunchy Zinger wrap, or slow-brewed karak chai, our kitchen
-            cooks every order fresh from scratch.
+            are craving stone-baked Pepperoni Passion or Chicken Tikka pizza,
+            crispy folded Meltz, oven-baked Creamy Chicken Alfredo Pasta, glazed
+            wings, or warm molten lava cakes, our kitchen crafts every order
+            fresh from scratch.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <button

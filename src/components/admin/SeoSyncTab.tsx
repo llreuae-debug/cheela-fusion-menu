@@ -30,17 +30,17 @@ export const SeoSyncTab: React.FC<SeoSyncTabProps> = ({ onShowToast }) => {
   const origin = getCanonicalOrigin();
 
   const jsonLdString = useMemo(() => {
-    const graph = generateJsonLdGraph(state.menuItems, VALUE_DEALS, origin);
+    const graph = generateJsonLdGraph(state.menuItems, state.deals, origin);
     return JSON.stringify(graph, null, 2);
-  }, [state.menuItems, origin]);
+  }, [state.menuItems, state.deals, origin]);
 
   const llmsTxt = useMemo(() => {
-    return generateLlmsTxt(state.menuItems, VALUE_DEALS, origin);
-  }, [state.menuItems, origin]);
+    return generateLlmsTxt(state.menuItems, state.deals, origin);
+  }, [state.menuItems, state.deals, origin]);
 
   const bounds = useMemo(
-    () => getPriceBounds(state.menuItems, VALUE_DEALS),
-    [state.menuItems]
+    () => getPriceBounds(state.menuItems, state.deals),
+    [state.menuItems, state.deals]
   );
 
   const copyText = async (text: string, target: 'schema' | 'llms') => {
@@ -85,7 +85,7 @@ export const SeoSyncTab: React.FC<SeoSyncTabProps> = ({ onShowToast }) => {
         {[
           { label: 'Schema Sections', value: `${CATEGORIES.length + 1}`, accent: 'border-[#FFD400]/45 text-[#c64112]' },
           { label: 'Synced Dishes', value: `${state.menuItems.length}`, accent: 'border-[#00C48C]/45 text-[#15803d]' },
-          { label: 'Value Deals', value: `${VALUE_DEALS.length}`, accent: 'border-[#60A5FA]/45 text-[#1d4ed8]' },
+          { label: 'Value Deals', value: `${state.deals.length}`, accent: 'border-[#60A5FA]/45 text-[#1d4ed8]' },
           { label: 'Price Range', value: `${bounds.min}–${bounds.max.toLocaleString('en-PK')}`, accent: 'border-[#d5ccc2] text-[#111111]' },
         ].map((card) => (
           <div

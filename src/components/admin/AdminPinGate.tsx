@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Delete, Lock, Sparkles } from 'lucide-react';
 import { BRAND_LOGO_URL } from '../../data/menuData';
 
@@ -47,6 +47,30 @@ export const AdminPinGate: React.FC<AdminPinGateProps> = ({
     setPin('');
     setError(false);
   };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key >= '0' && e.key <= '9') {
+        e.preventDefault();
+        setPin((prev) => {
+          if (prev.length >= PIN_LENGTH) return prev;
+          const next = prev + e.key;
+          trySubmit(next);
+          return next;
+        });
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        setPin((prev) => prev.slice(0, -1));
+        setError(false);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        setPin('');
+        setError(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#fffdf5] text-[#111111] flex flex-col items-center justify-center px-4 py-10">

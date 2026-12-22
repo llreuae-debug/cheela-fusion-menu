@@ -222,3 +222,26 @@ describe('live menu search', () => {
     expect(searchMenuItems(items, 'nonexistent-dish-xyz')).toEqual([]);
   });
 });
+
+describe('SEO, AEO & GEO consistency', () => {
+  it('keeps public/llms.txt synced to all 27 categories and zero outdated Chinese prices', async () => {
+    const fs = await import('fs');
+    const llms = fs.readFileSync('./public/llms.txt', 'utf8');
+    expect(llms).toContain('All 27 Categories · 133 Items');
+    expect(llms).toContain('Loaded Feast');
+    expect(llms).toContain('WE-BOX');
+    expect(llms).toContain('Gathering For Four');
+    expect(llms).toContain('Main Sheikhupura Road, Gatwala Commercial Hub, Faisalabad');
+    expect(llms).not.toContain('Chicken Chow Mein');
+    expect(llms).not.toContain('PKR 699');
+  });
+
+  it('keeps index.html static JSON-LD synced to Rs. 25 – Rs. 6,200 and live deals', async () => {
+    const fs = await import('fs');
+    const html = fs.readFileSync('./index.html', 'utf8');
+    expect(html).toContain('PKR 25 - PKR 6,200');
+    expect(html).toContain('Loaded Feast (Rs. 2,250)');
+    expect(html).not.toContain('Burger Deal (PKR 699)');
+    expect(html).not.toContain('Chicken Chow Mein');
+  });
+});

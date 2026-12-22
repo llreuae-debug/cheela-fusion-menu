@@ -108,7 +108,7 @@ export const FeaturedCategoriesSection: React.FC<
           onClick={onViewFullMenu}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#e0521f] hover:text-[#181412] transition-colors cursor-pointer"
         >
-          <span>View All 10 Categories</span>
+          <span>View All 27 Categories</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -164,15 +164,15 @@ const WHY_PILLARS = [
   },
   {
     icon: Flame,
-    title: 'Delicious Fusion Flavours',
+    title: 'Handcrafted Fusion Flavours',
     description:
-      'High-flame Asian wok favourites and stone-baked Italian comfort crafted together under one Faisalabad kitchen.',
+      'Stone-baked pizzas, crispy folded Meltz, loaded pizza rolls, oven-baked pasta, and glazed wings crafted under one Faisalabad kitchen.',
   },
   {
     icon: BadgePercent,
     title: 'Affordable Prices',
     description:
-      'Honest everyday PKR rates and generous combo bundles starting at PKR 699 with zero hidden surprises.',
+      'Honest everyday Rs. rates and generous combo bundles starting from Rs. 550 with zero hidden surprises.',
   },
   {
     icon: MessageCircle,

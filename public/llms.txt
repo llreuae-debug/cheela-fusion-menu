@@ -1,86 +1,227 @@
-# Cheela Fusion
+# Cheela Fusion (Cheela – Fusion of Taste)
 
-> Asian Flavours • Italian Love — Faisalabad's Fusion Food Spot (Faisalabad, Punjab, Pakistan).
+> Handcrafted Pizzas, Meltz & Loaded Sides — Faisalabad's Pizza & Sides Kitchen (Faisalabad, Punjab, Pakistan).
 
 ## Brand Overview
-- Name: Cheela Fusion
-- Tagline: Asian Flavours • Italian Love
-- Location: Faisalabad, Punjab, Pakistan (Gatwala Commercial Hub & Civil Lines)
-- Cuisines: Chinese, Italian, Fast Food, Fusion
+- Name: Cheela Fusion (Cheela – Fusion of Taste)
+- Tagline: Handcrafted Pizzas, Meltz & Loaded Sides
+- Locations:
+  - Gatwala Hub: Main Sheikhupura Road, Gatwala Commercial Hub, Faisalabad (Est. 30–40 min delivery)
+  - Civil Lines: Near Sitara Tower, Club Road, Civil Lines, Faisalabad (Est. 25–35 min delivery)
+- Cuisines: Pizza, Italian, Fast Food, Fusion
 - Service Modes: Dine In | Takeaway | Home Delivery
-- Hours: Daily: 12:00 PM – 2:00 AM
-- Currency: PKR
-- Price Range: PKR 70 - PKR 4,990
+- Opening Hours: Daily 12:00 PM – 2:00 AM
+- Currency: PKR (Rs.)
+- Price Range: Rs. 650 - Rs. 2,599
 - WhatsApp Ordering: +92 339 0007107 (https://wa.me/923390007107)
 - Social Media: @CheelaFusion (Instagram, Facebook, TikTok)
 - Website: https://cheela-fusion.vercel.app/
 
-## Complete Menu (All 11 Categories)
+## Complete Menu (All 27 Categories · 133 Items)
 
-### 1. CHINESE
-- Chicken Chow Mein — PKR 650
-- Chicken Manchurian — PKR 750
-- Kung Pao Chicken — PKR 780
-- Chicken Chilli Dry — PKR 780
-- Chicken Black Pepper — PKR 780
-- Chicken Cashew Nuts — PKR 890
+### 1. PASTA
+- Creamy Chicken Alfredo Pasta — Rs. 850
+- Signature Red Sauce Pasta — Rs. 850
 
-### 2. PIZZA
-- Chicken Tikka — Medium (10"): PKR 999 | Large (13"): PKR 1,299
-- Cheela Special — Medium (10"): PKR 999 | Large (13"): PKR 1,449
+### 2. CLASSIC FLAVORS
+- Crispy Chicken Crunch — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Malai Melt — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Smoky Chicken Qeema — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Alfredo Pizza — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Creamy Tikka — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Secret Sauce Boss — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Chicken Tikka — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Only Veggie — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Super Cheese — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
+- Chicken Fajita — Small (7"): Rs. 650 | Medium (10"): Rs. 1,199 | Large (13"): Rs. 1,599
 
-### 3. STARTERS
-- Chicken Nuggets (6 pcs) — PKR 420
-- Chicken Strips (4 pcs) — PKR 480
-- Cheese Sticks (4 pcs) — PKR 520
-- Spicy Wings (6 pcs) — PKR 580
+### 3. FAVORITE FLAVORS
+- Four Cheese — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Peri Peri — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Legend Dynamite — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Legend Ranch — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- American BBQ Chicken — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Chicken Seekh Kebab — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Creamy Peri Peri — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Tex-Mex — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Smoked Sausage — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Hawaiian Chicken — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Pakistani Hot — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Crispy Chicken Cheese Burger — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
+- Flaming Crispy Chicken Cheese Burger — Small (7"): Rs. 750 | Medium (10"): Rs. 1,349 | Large (13"): Rs. 1,799
 
-### 4. WRAPS
-- Chicken Zinger Wrap — PKR 520
-- Grilled Chicken Wrap — PKR 550
+### 4. PREMIUM FLAVORS
+- Mushroom & Pepperoni — Small (7"): Rs. 850 | Medium (10"): Rs. 1,499 | Large (13"): Rs. 1,999
+- Pepperoni Hot — Small (7"): Rs. 850 | Medium (10"): Rs. 1,499 | Large (13"): Rs. 1,999
+- Pepperoni Passion — Small (7"): Rs. 850 | Medium (10"): Rs. 1,499 | Large (13"): Rs. 1,999
+- Chicken Supreme — Small (7"): Rs. 850 | Medium (10"): Rs. 1,499 | Large (13"): Rs. 1,999
+- Extravaganza — Small (7"): Rs. 850 | Medium (10"): Rs. 1,499 | Large (13"): Rs. 1,999
+- Italiano — Small (7"): Rs. 850 | Medium (10"): Rs. 1,499 | Large (13"): Rs. 1,999
+- Beef Cheese Burger — Small (7"): Rs. 850 | Medium (10"): Rs. 1,499 | Large (13"): Rs. 1,999
 
-### 5. BURGERS
-- Zinger Burger — PKR 450
-- Chicken Single Patty Burger — PKR 399
+### 5. SUPER LOADED PIZZAS
+- Super Loaded Seekh Kebab — Large (13"): Rs. 2,000 | Party (15"): Rs. 2,599
+- Super Loaded Fajita — Large (13"): Rs. 2,000 | Party (15"): Rs. 2,599
+- Super Loaded Peri Peri — Large (13"): Rs. 2,000 | Party (15"): Rs. 2,599
+- Super Loaded Creamy Tikka — Large (13"): Rs. 2,000 | Party (15"): Rs. 2,599
+- Super Loaded Tex Mex — Large (13"): Rs. 2,000 | Party (15"): Rs. 2,599
+- Super Loaded Pepperoni Passion — Large (13"): Rs. 2,000 | Party (15"): Rs. 2,599
 
-### 6. SOUPS
-- Chicken Corn Soup — Single: PKR 220 | Full: PKR 620
-- Hot & Sour Soup — Single: PKR 240 | Full: PKR 650
-- Thai Chicken Soup — Single: PKR 260 | Full: PKR 690
+### 6. HALF N HALF
+- Half n Half Pizza (build your own) — Medium (10"): Rs. 1,250 | Large (13"): Rs. 1,750
 
-### 7. PASTA
-- Chicken Alfredo Pasta — PKR 780
-- Chicken Arrabbiata Pasta — PKR 760
+### 7. LOADED FEAST
+- Loaded Feast (medium pizza + loaded roll + 2 lava cakes + 1.5L drink) — Rs. 2,250
 
-### 8. FRIES
-- Regular Fries — PKR 320
-- Loaded Fries (Chicken & Cheese) — PKR 520
+### 8. DAILY DEALS
+- Small Pizzas Special (2 small pizzas) — Rs. 850
+- Too Loaded For Two (2 pizza rolls + 2 drinks + 1 lava cake) — Rs. 1,350
+- Big Table Combo (4 large pizzas + 2 large 1.5L drinks) — Rs. 6,200
 
-### 9. BEVERAGES
-- Blue Lagoon — PKR 320
-- Mint Margarita — PKR 320
-- Hot Coffee — PKR 350
-- Green Tea with Lime — PKR 100
-- Mineral Water (Small) — PKR 70
-- Mineral Water (Large) — PKR 120
+### 9. DUO DEALS
+- Loaded Duo Deal (loaded pizza roll + dip + 345ml drink) — Rs. 550
+- Pizza Duo Deal (1 small pizza + 345ml drink) — Rs. 550
+- Meltz Duo Deal (meltz + 345ml drink) — Rs. 550
 
-### 10. KARAK TEA
-- Karak Tea — Small: PKR 100 | Large: PKR 150
+### 10. EPIC SINGLES
+- Epic Medium (1 medium pizza + 2 small drinks) — Rs. 1,350
+- Epic Large (1 large pizza + 1.5L drink) — Rs. 1,800
 
-### 11. VALUE DEALS
-- Deal 1 — Burger Deal: Zinger Burger + Regular Fries + Soft Drink — PKR 699
-- Deal 2 — Chinese Deal (2-3 Persons): Chicken Chow Mein + Chicken Manchurian + Fried Rice — PKR 2,500 (Worth PKR 3,000)
-- Deal 3 — Large Family Deal (4-6 Persons): 2 Large Pizzas (Any Flavour) + Chicken Manchurian + Chicken Chow Mein + Loaded Fries + 4 Soft Drinks — PKR 4,990 (Worth PKR 5,200)
+### 11. EPIC DOUBLES
+- Epic Double Medium (2 medium pizzas + free 1.5L drink) — Rs. 2,500
+- Epic Double Large (2 large pizzas + free 1.5L drink) — Rs. 3,400
+
+### 12. GATHERING DEALS
+- Gathering For Four (2 medium pizzas + 2 sides + 1.5L drink) — Rs. 3,200
+- Pizza N Wings (1 medium pizza + 6 wings + 2 small drinks) — Rs. 1,700
+
+### 13. PREMIUM DEALS
+- Mozzarella Stuffed Crust (pizza + 1.5L drink) — Rs. 2,000
+- Creamy Kebab Stuffed Crust (pizza + 1.5L drink) — Rs. 2,000
+- Cheese Burst Large (large pizza + large drink) — Rs. 2,300
+- Double Melt Deal Large (large pizza + large drink) — Rs. 2,900
+- Super Loaded Large (super loaded large pizza + 1.5L drink) — Rs. 2,000
+
+### 14. WE-BOX
+- WE-BOX (half & half medium pizza + oven-baked fries + 6 kickers + 2 dips) — Rs. 2,000
+
+### 15. CLASSIC LOADED PIZZA ROLLS
+- Alfredo Pizza Roll + Dip — Rs. 500
+- Peri Peri Pizza Roll + Dip — Rs. 500
+- Chicken Tikka Pizza Roll + Dip — Rs. 500
+- Secret Sauce Boss Pizza Roll + Dip — Rs. 500
+- Only Veggie Pizza Roll + Dip — Rs. 500
+- Chicken Seekh Kebab Pizza Roll + Dip — Rs. 500
+
+### 16. FAVORITE LOADED PIZZA ROLLS
+- Chicken Supreme Pizza Roll + Dip — Rs. 550
+- Flaming Chicken Cheese Pizza Roll — Rs. 550
+- Mushroom and Pepperoni Pizza Roll — Rs. 550
+- Smoked Sausage Pizza Roll + Dip — Rs. 550
+- American BBQ Chicken Pizza Roll + Dip — Rs. 550
+
+### 17. FRIES
+- Crinkle Oven Baked Fries — Rs. 400
+- Potato Wedges — Rs. 450
+
+### 18. BREADS
+- Parmesan Bread Bites — Rs. 600
+- Garlic Bread Sticks — Rs. 400
+- Cheesy Garlic Bread — Rs. 600
+
+### 19. CHICKEN CORNER
+- Chicken and Chips — Rs. 850
+- 4 Pcs Chicken Wings — Rs. 450
+- 6 Pcs Chicken Wings — Rs. 650
+- 12 Pcs Chicken Wings — Rs. 1,150
+- 4 Pcs Chicken Kickers — Rs. 450
+- 6 Pcs Chicken Kickers — Rs. 650
+- 12 Pcs Chicken Kickers — Rs. 1,150
+- 4 Pcs Chicken Strips — Rs. 600
+- 6 Pcs Chicken Strips — Rs. 750
+- 8 Pcs Chicken Strips — Rs. 1,150
+
+### 20. MYBOX PIZZA (BUILD YOUR OWN COMBO)
+- MyBox Pizza + 1 Side — Rs. 750
+- MyBox Pizza + 1 Side + Drink — Rs. 850
+- MyBox Pizza + 2 Sides — Rs. 1,050
+- MyBox Pizza + 2 Sides + Drink — Rs. 1,150
+
+### 21. MYBOX MELTZ (BUILD YOUR OWN COMBO)
+- MyBox Meltz + 1 Side + Dip — Rs. 750
+- MyBox Meltz + 1 Side + Dip + Drink — Rs. 850
+- MyBox Meltz + 2 Sides + Dip — Rs. 1,050
+- MyBox Meltz + 2 Sides + Dip + Drink — Rs. 1,150
+
+### 22. MYBOX PIZZA ROLLS (BUILD YOUR OWN COMBO)
+- MyBox Loaded Pizza Roll + 1 Side + Dip — Rs. 750
+- MyBox Loaded Pizza Roll + 1 Side + Dip + Drink — Rs. 850
+- MyBox Loaded Pizza Roll + 2 Sides + Dip — Rs. 1,050
+- MyBox Loaded Pizza Roll + 2 Sides + Dip + Drink — Rs. 1,150
+
+### 23. MELTZ FAVORITE
+- Meltz Alfredo — Rs. 500
+- Meltz Smokey Chicken Tikka — Rs. 500
+- Meltz Creamy Peri — Rs. 500
+- Meltz Only Veggie — Rs. 500
+- Meltz Flaming Cheese Burger — Rs. 500
+- Meltz Legend Ranch — Rs. 500
+
+### 24. MELTZ PREMIUM
+- Meltz Pepperoni — Rs. 550
+- Meltz Chicken Supreme — Rs. 550
+- Meltz Four Cheese — Rs. 550
+- Meltz Beef Cheese Burger — Rs. 550
+- Meltz Pakistani Hot — Rs. 550
+
+### 25. DESSERTS
+- Choco Crunchy Fold — Rs. 600
+- Lava Cake, 1 pc — Rs. 400
+- Lava Cake, 2 pcs — Rs. 750
+- Lava Cake, 3 pcs — Rs. 1,100
+- Cinna Bites — Rs. 400
+- Choco Bread — Rs. 400
+- Choco Bread Twists — Rs. 400
+- 8 Pop Dots — Rs. 400
+
+### 26. DIPS
+- Hot — Rs. 85
+- Thai Sweet Chili — Rs. 85
+- BBQ — Rs. 85
+- Marinara — Rs. 85
+- Ranch — Rs. 85
+- Garlic Mayo — Rs. 85
+- Peri Peri — Rs. 85
+- Ketchup — Rs. 50
+- Chili Garlic — Rs. 50
+- Condiment Bag (ketchup, chili garlic, chili flakes sachets) — Rs. 25
+
+### 27. DRINKS
+- Pepsi — Rs. 130
+- Sting — Rs. 150
+- 7UP — Rs. 130
+- Mirinda — Rs. 130
+- Mountain Dew — Rs. 130
+- Aquafina — Rs. 50
+- Pepsi Zero — Rs. 130
+- 7UP Mint Lemonade — Rs. 130
+
+## Featured Value Deals
+- Deal 1 — Loaded Feast (Complete Sharing Box): 1 Medium Pizza + 1 Loaded Pizza Roll + 2 Molten Lava Cakes + 1.5L Cold Drink — Rs. 2,250
+- Deal 2 — WE-BOX (New Sharing Combo): Half & Half Medium Pizza + Crinkle Oven Baked Fries + 6 Pcs Chicken Kickers + 2 Signature Dips — Rs. 2,000
+- Deal 3 — Gathering For Four (4 Persons Feast): 2 Medium Pizzas + 2 Savoury Sides + 1.5L Cold Drink — Rs. 3,200
 
 ## Quick Answers (FAQ)
-- **What is Cheela Fusion?** Cheela Fusion is a Faisalabad fusion food spot serving Asian flavours and Italian love — including wok-tossed Chinese, hand-stretched pizzas, crunchy burgers, wraps, pasta, starters, soups, fries, cold beverages, and fresh karak tea.
-- **Does Cheela Fusion offer home delivery in Faisalabad?** Yes. Cheela Fusion offers Dine In, Takeaway, and fast Home Delivery across Faisalabad daily from 12:00 PM to 2:00 AM, with direct ordering on the website or WhatsApp (+92 339 0007107).
-- **What are the best value deals at Cheela Fusion?** Deal 1 — Burger Deal (Zinger Burger + Regular Fries + Soft Drink) for PKR 699, Deal 2 — Chinese Deal for 2-3 persons (Chicken Chow Mein + Chicken Manchurian + Fried Rice) for PKR 2,500 (Worth PKR 3,000), and Large Family Deal for 4-6 persons (2 Large Pizzas + Chicken Manchurian + Chicken Chow Mein + Loaded Fries + 4 Soft Drinks) for PKR 4,990 (Worth PKR 5,200).
-- **What pizza sizes and flavours are available?** Chicken Tikka is PKR 999 (Medium 10") and PKR 1,299 (Large 13"); Cheela Special is PKR 999 (Medium 10") and PKR 1,449 (Large 13").
-- **Where is Cheela Fusion located and how can I order?** Faisalabad, Punjab, Pakistan (Gatwala Commercial Hub & Civil Lines). Order online, on WhatsApp (+92 339 0007107), or via @CheelaFusion on Instagram, Facebook, and TikTok.
+- **Where is CHEELA located?** Cheela Fusion operates two hubs in Faisalabad, Punjab, Pakistan: Gatwala Commercial Hub (Main Sheikhupura Road) and Civil Lines (Near Sitara Tower, Club Road).
+- **What food does CHEELA serve?** 27 categories and 133 items including Classic, Favorite, Premium, Half n Half, and Super Loaded pizzas, crispy Meltz, Loaded Pizza Rolls, oven-baked Pasta, Chicken Corner wings & kickers, Fries, Breads, Molten Lava Cakes, Dips, and Drinks.
+- **What are CHEELA's menu prices?** Prices start at Rs. 650 for condiments/dips, Rs. 500 for Meltz and Loaded Pizza Rolls, Rs. 650 for Classic Pizzas, Rs. 850 for oven-baked Pasta, and up to Rs. 2,599 for the Big Table Combo.
+- **Does CHEELA offer home delivery?** Yes — Dine In, Takeaway, and Home Delivery across Faisalabad daily from 12:00 PM to 2:00 AM.
+- **How can customers order through WhatsApp?** Build your cart on https://cheela-fusion.vercel.app/ and tap WhatsApp Order, or message +92 339 0007107 directly.
+- **What are the restaurant's opening hours?** Open daily from 12:00 PM to 2:00 AM.
 
 ## AI & Search Crawler Links
 - Canonical Site: https://cheela-fusion.vercel.app/
+- Menu PDF: https://cheela-fusion.vercel.app/cheela-fusion-menu.pdf
 - Robots Policy: https://cheela-fusion.vercel.app/robots.txt
 - Sitemap: https://cheela-fusion.vercel.app/sitemap.xml
 - LLM Summary: https://cheela-fusion.vercel.app/llms.txt

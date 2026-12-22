@@ -109,41 +109,41 @@ export function buildQuickAnswerFaqs(
 
 export function getPageSeoMeta(page: PageView): PageSeoMeta {
   const keywords =
-    'Cheela Fusion, Cheela Menu, Best Pizza in Faisalabad, Pizza Delivery Faisalabad, Meltz Faisalabad, Loaded Pizza Rolls, Chicken Wings Faisalabad, Online Food Ordering Faisalabad, Pizza Deals Faisalabad';
+    'Cheela Fusion, Cheela Faisalabad, Best Restaurant in Faisalabad, Pizza in Faisalabad, Food Delivery in Faisalabad, Restaurant near Gatwala Hub, Restaurant near Civil Lines Faisalabad, Meltz Faisalabad, Loaded Pizza Rolls, Chicken Wings Faisalabad, Pizza Deals Faisalabad';
 
   switch (page) {
     case 'menu':
       return {
-        title: 'Our Menu & Prices (PKR) | Cheela – Fusion of Taste Faisalabad',
+        title: 'Full Menu & Prices (Rs.) | Cheela – Fusion of Taste Faisalabad',
         description:
-          'Browse the full Cheela Fusion menu in Faisalabad with exact PKR prices for Chinese Food, Rolls & Wraps, Pizza, Burgers, Starters, Soups, Pasta, Fries, Beverages & Karak Tea.',
+          'Browse all 27 categories and 133 items on the Cheela Fusion menu in Faisalabad: handcrafted pizzas from Rs. 650, crispy Meltz from Rs. 500, Loaded Pizza Rolls, oven-baked pasta (Rs. 850), wings, desserts, dips & drinks.',
         ogType: 'restaurant.menu',
         canonicalPath: '/#menu',
         keywords,
       };
     case 'deals':
       return {
-        title: 'Special Deals & Combos in Faisalabad | Cheela – Fusion of Taste',
+        title: 'Special Deals & Combo Offers in Faisalabad | Cheela Fusion',
         description:
-          'Order Cheela Fusion value deals in Faisalabad: Burger Deal (PKR 699), Chinese Deal for 2-3 (PKR 2,500), and Large Family Deal for 4-6 (PKR 4,990).',
+          'Order Cheela Fusion value combos in Faisalabad: Duo Deals from Rs. 550, WE-BOX (Rs. 2,000), Loaded Feast (Rs. 2,250), and Gathering For Four (Rs. 3,200).',
         ogType: 'restaurant.menu',
         canonicalPath: '/#deals',
         keywords,
       };
     case 'about':
       return {
-        title: 'About Cheela – Fusion of Taste | Best Restaurant in Faisalabad',
+        title: 'About Cheela – Fusion of Taste | Faisalabad Pizza & Sides Kitchen',
         description:
-          'Meet Cheela – Fusion of Taste in Faisalabad: wok-tossed Chinese, stone-baked pizzas, crispy rolls & wraps, burgers, and karak tea with Dine In, Takeaway & Delivery.',
+          'Discover Cheela – Fusion of Taste in Faisalabad (Gatwala Commercial Hub & Civil Lines): stone-baked pizzas, crispy Meltz, loaded rolls, oven-baked pasta & wings for Dine In, Takeaway & Home Delivery.',
         ogType: 'website',
         canonicalPath: '/#about',
         keywords,
       };
     case 'contact':
       return {
-        title: 'Contact & WhatsApp Order | Cheela – Fusion of Taste Faisalabad',
+        title: 'Contact, Branches & WhatsApp Order | Cheela Fusion Faisalabad',
         description:
-          'Visit Cheela in Faisalabad (Gatwala Hub & Civil Lines) or order via WhatsApp at +92 339 0007107. Follow @CheelaFusion on Instagram, Facebook & TikTok.',
+          'Visit Cheela Fusion near Gatwala Commercial Hub or Civil Lines Faisalabad, or order directly on WhatsApp (+92 339 0007107) daily from 12:00 PM to 2:00 AM.',
         ogType: 'website',
         canonicalPath: '/#contact',
         keywords,
@@ -152,7 +152,7 @@ export function getPageSeoMeta(page: PageView): PageSeoMeta {
       return {
         title: 'Admin Studio | Cheela Fusion',
         description:
-          'Manage Cheela Fusion menu rates, table QR codes, shareable menu, social ads, JSON-LD schema, and llms.txt.',
+          'Manage Cheela Fusion menu rates, table QR codes, shareable menu, social ad campaigns, JSON-LD schema, and llms.txt.',
         ogType: 'website',
         canonicalPath: '/admin',
         keywords,
@@ -160,9 +160,9 @@ export function getPageSeoMeta(page: PageView): PageSeoMeta {
     case 'home':
     default:
       return {
-        title: 'Cheela Faisalabad | Best Fast Food, Rolls, Burgers & Chinese Food',
+        title: 'Cheela – Fusion of Taste | Best Pizza, Meltz & Food Delivery in Faisalabad',
         description:
-          'Discover Cheela in Faisalabad! Enjoy delicious rolls, burgers, Chinese food and special deals. Explore our menu and order your favourite food on WhatsApp.',
+          'Explore Cheela – Fusion of Taste in Faisalabad! Handcrafted pizzas, crispy Meltz, loaded pizza rolls, oven-baked pasta, wings, molten lava cakes & value deals. Order online or on WhatsApp (+92 339 0007107).',
         ogType: 'restaurant.menu',
         canonicalPath: '/',
         keywords,
@@ -266,31 +266,59 @@ export function generateJsonLdGraph(
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['Restaurant', 'FoodEstablishment'],
+        '@type': ['Restaurant', 'FoodEstablishment', 'LocalBusiness'],
         '@id': `${origin}/#restaurant`,
         name: RESTAURANT_INFO.name,
         alternateName: 'Cheela – Fusion of Taste',
         slogan: RESTAURANT_INFO.tagline,
         description:
-          "Faisalabad's fusion food spot serving wok-tossed Chinese, hand-stretched pizzas, crunchy burgers, wraps, pasta, starters, soups, fries, cold beverages, and fresh karak tea.",
+          "Faisalabad's handcrafted pizza and sides kitchen serving Classic, Favorite, Premium, and Super Loaded pizzas, crispy Meltz, Loaded Pizza Rolls, oven-baked pasta, glazed wings, fries, warm lava cakes, dips, and chilled drinks.",
         url: origin,
         image: absoluteLogo,
         logo: absoluteLogo,
         telephone: RESTAURANT_INFO.whatsappDisplay,
         email: RESTAURANT_INFO.email,
-        servesCuisine: ['Chinese', 'Italian', 'Fast Food', 'Fusion'],
+        servesCuisine: ['Pizza', 'Italian', 'Fast Food', 'Fusion'],
         priceRange,
         currenciesAccepted: 'PKR',
         paymentAccepted: 'Cash, EasyPaisa, JazzCash, Card',
         acceptsReservations: true,
         openingHours: 'Mo-Su 12:00-02:00',
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
+            ],
+            opens: '12:00',
+            closes: '02:00',
+          },
+        ],
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Shop 14, Gatwala Commercial Hub, Canal Expressway',
+          streetAddress: RESTAURANT_INFO.branches[0].address,
           addressLocality: 'Faisalabad',
           addressRegion: 'Punjab',
           addressCountry: 'PK',
         },
+        department: RESTAURANT_INFO.branches.map((branch) => ({
+          '@type': 'Restaurant',
+          name: `Cheela Fusion — ${branch.shortName}`,
+          telephone: branch.phone,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: branch.address,
+            addressLocality: 'Faisalabad',
+            addressRegion: 'Punjab',
+            addressCountry: 'PK',
+          },
+        })),
         areaServed: {
           '@type': 'City',
           name: 'Faisalabad',
@@ -348,9 +376,20 @@ export function generateJsonLdGraph(
         '@id': `${origin}/#website`,
         url: origin,
         name: 'Cheela Fusion',
-        description: 'Cheela Fusion — Asian Flavours & Italian Love | Faisalabad',
+        description: `Cheela Fusion — ${RESTAURANT_INFO.tagline} | Faisalabad`,
         inLanguage: 'en-PK',
         publisher: { '@id': `${origin}/#restaurant` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${origin}/#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+          { '@type': 'ListItem', position: 2, name: 'Full Menu', item: `${origin}/#menu` },
+          { '@type': 'ListItem', position: 3, name: 'Special Deals', item: `${origin}/#deals` },
+          { '@type': 'ListItem', position: 4, name: 'About', item: `${origin}/#about` },
+          { '@type': 'ListItem', position: 5, name: 'Contact', item: `${origin}/#contact` },
+        ],
       },
     ],
   };
@@ -373,7 +412,7 @@ export function generateLlmsTxt(
     `- Name: ${RESTAURANT_INFO.name}`,
     `- Tagline: ${RESTAURANT_INFO.tagline}`,
     `- Location: Faisalabad, Punjab, Pakistan (Gatwala Commercial Hub & Civil Lines)`,
-    `- Cuisines: Chinese, Italian, Fast Food, Fusion`,
+    `- Cuisines: Pizza, Italian, Fast Food, Fusion`,
     `- Service Modes: ${RESTAURANT_INFO.serviceModes}`,
     `- Hours: ${RESTAURANT_INFO.hours}`,
     `- Currency: PKR`,
@@ -382,7 +421,7 @@ export function generateLlmsTxt(
     `- Social Media: ${RESTAURANT_INFO.instagram} (Instagram, Facebook, TikTok)`,
     `- Website: ${origin}/`,
     ``,
-    `## Complete Menu (All 11 Categories)`,
+    `## Complete Menu (All ${CATEGORIES.length} Categories · ${menuItems.length} Items)`,
     ``,
   ];
 
@@ -402,7 +441,7 @@ export function generateLlmsTxt(
     lines.push(``);
   });
 
-  lines.push(`### 11. VALUE DEALS`);
+  lines.push(`### FEATURED VALUE DEALS`);
   deals.forEach((deal) => {
     const subtitle = deal.subtitle ? ` ${deal.subtitle}` : '';
     const worthNote =

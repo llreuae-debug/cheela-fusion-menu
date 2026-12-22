@@ -523,18 +523,26 @@ export default function App() {
   };
 
   const getProductCartQty = (itemId: string, variantId: string): number => {
-    const targetId = `product-${itemId}-${variantId}`;
-    return cart.find((c) => c.cartId === targetId)?.quantity ?? 0;
+    const exactBaseId = `${itemId}:${variantId}::`;
+    const exactMatch = cart.find((c) => c.cartId === exactBaseId);
+    if (exactMatch) return exactMatch.quantity;
+    return cart
+      .filter((c) => c.type === 'product' && c.itemId === itemId && c.cartId.startsWith(`${itemId}:${variantId}:`))
+      .reduce((sum, c) => sum + c.quantity, 0);
   };
 
   const handleCardCartDelta = (item: MenuItem, variantId: string, delta: number) => {
-    const targetId = `product-${item.id}-${variantId}`;
-    const existing = cart.find((c) => c.cartId === targetId);
+    const targetId = `${item.id}:${variantId}::`;
+    const existing =
+      cart.find((c) => c.cartId === targetId) ||
+      cart.find((c) => c.type === 'product' && c.itemId === item.id && c.cartId.startsWith(`${item.id}:${variantId}:`));
     if (!existing && delta > 0) {
       addProductToCart(item, variantId, delta);
       return;
     }
-    handleUpdateQty(targetId, delta);
+    if (existing) {
+      handleUpdateQty(existing.cartId, delta);
+    }
   };
 
   // Scroll-spy: highlight active category tab while scrolling the full menu
@@ -994,8 +1002,9 @@ export default function App() {
                   <span className="text-[#e0521f]">Value.</span>
                 </h1>
                 <p className="text-sm md:text-[15px] text-[#5c534d] max-w-xl leading-relaxed">
-                  Order solo burger combos, sharing Chinese feasts, or our
-                  signature Large Family Deal with any two 13&quot; pizzas.
+                  Order solo Duo Deals from Rs. 550, our signature WE-BOX (Rs.
+                  2,000), Loaded Feast (Rs. 2,250), or Gathering For Four (Rs.
+                  3,200) for family and friends.
                 </p>
               </div>
 

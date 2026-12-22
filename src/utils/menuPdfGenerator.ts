@@ -202,13 +202,13 @@ function drawHeroHeader(
   ctx.fillText('CHEELA FULL MENU', 48, 186);
 
   // Tagline pill
-  roundRectPath(ctx, 48, 278, 520, 48, 24);
+  roundRectPath(ctx, 48, 278, 640, 48, 24);
   ctx.fillStyle = '#111111';
   ctx.fill();
   ctx.fillStyle = '#FFD400';
-  ctx.font = `800 22px ${FONT_STACK}`;
+  ctx.font = `800 20px ${FONT_STACK}`;
   ctx.textBaseline = 'middle';
-  ctx.fillText('ASIAN FLAVOURS  •  ITALIAN LOVE  •  FAISALABAD', 72, 302);
+  ctx.fillText('HANDCRAFTED PIZZAS • MELTZ • LOADED SIDES • FAISALABAD', 70, 302);
 
   // WhatsApp badge top-right
   roundRectPath(ctx, PAGE_W - 390, 56, 342, 76, 20);

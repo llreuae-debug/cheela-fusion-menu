@@ -81,12 +81,115 @@ const AD_THEMES: ThemeOption[] = [
   },
 ];
 
-const PROMO_BADGES = ['NEW DROP', 'BESTSELLER', '20% OFF', 'LIMITED'];
+const PROMO_BADGES = ['NEW DROP', 'BESTSELLER', 'FRESH BAKED', 'LIMITED'];
+
+interface CampaignPreset {
+  id: string;
+  label: string;
+  headline: string;
+  badge: string;
+  themeId: string;
+  aspect: AspectId;
+  productHint: string;
+}
+
+const CAMPAIGN_PRESETS: CampaignPreset[] = [
+  {
+    id: 'brand-awareness',
+    label: 'Brand Awareness',
+    headline: 'PURE CHEELA CRAFT',
+    badge: 'FRESH BAKED',
+    themeId: 'special-wave',
+    aspect: '1:1',
+    productHint: 'pepperoni-passion',
+  },
+  {
+    id: 'signature-pasta',
+    label: 'Signature Pasta',
+    headline: 'CREAMY ALFREDO NIGHT',
+    badge: 'BESTSELLER',
+    themeId: 'turmeric',
+    aspect: '1:1',
+    productHint: 'creamy-chicken-alfredo-pasta',
+  },
+  {
+    id: 'pizza-promo',
+    label: 'Pizza Promo',
+    headline: 'STONE-BAKED PERFECTION',
+    badge: 'BESTSELLER',
+    themeId: 'chili',
+    aspect: '1:1',
+    productHint: 'tex-mex',
+  },
+  {
+    id: 'meltz-craze',
+    label: 'Crispy Meltz',
+    headline: 'STRETCH. PULL. REPEAT.',
+    badge: 'NEW DROP',
+    themeId: 'sky',
+    aspect: '9:16',
+    productHint: 'meltz-alfredo',
+  },
+  {
+    id: 'combo-deals',
+    label: 'Special Combos',
+    headline: 'ALL-IN-ONE WE-BOX',
+    badge: 'BESTSELLER',
+    themeId: 'special-wave',
+    aspect: '1:1',
+    productHint: 'we-box-feast',
+  },
+  {
+    id: 'family-feast',
+    label: 'Family Feast',
+    headline: 'BUILT FOR THE TABLE',
+    badge: 'LIMITED',
+    themeId: 'chili',
+    aspect: '9:16',
+    productHint: 'gathering-for-four',
+  },
+  {
+    id: 'home-delivery',
+    label: 'Home Delivery',
+    headline: 'HOT TO YOUR DOOR',
+    badge: 'FRESH BAKED',
+    themeId: 'mint',
+    aspect: '9:16',
+    productHint: 'loaded-feast-combo',
+  },
+  {
+    id: 'weekend-cravings',
+    label: 'Weekend Special',
+    headline: 'WEEKEND FLAVOUR DROP',
+    badge: 'BESTSELLER',
+    themeId: 'turmeric',
+    aspect: '9:16',
+    productHint: '6-pcs-chicken-wings',
+  },
+  {
+    id: 'new-launch',
+    label: 'New Drop',
+    headline: 'JUST LANDED AT CHEELA',
+    badge: 'NEW DROP',
+    themeId: 'sky',
+    aspect: '1:1',
+    productHint: 'malai-melt',
+  },
+  {
+    id: 'whatsapp-order',
+    label: 'WhatsApp Order',
+    headline: 'TAP. ORDER. ENJOY.',
+    badge: 'FRESH BAKED',
+    themeId: 'cream',
+    aspect: '9:16',
+    productHint: 'lava-cake-1-pc',
+  },
+];
 
 const ASPECT_DIMS: Record<AspectId, { w: number; h: number; label: string; sub: string }> = {
-  '1:1': { w: 1080, h: 1080, label: 'IG Post', sub: '1:1 Square' },
-  '9:16': { w: 1080, h: 1920, label: 'Story / TikTok', sub: '9:16 Vertical' },
-  '16:9': { w: 1200, h: 675, label: 'Promo Banner', sub: '16:9 Wide' },
+  '1:1': { w: 1080, h: 1080, label: 'IG / FB Post', sub: '1080×1080' },
+  '9:16': { w: 1080, h: 1920, label: 'Story / Reels / TikTok', sub: '1080×1920' },
+  '16:9': { w: 1200, h: 675, label: 'Promo Banner', sub: '1200×675' },
 };
 
 function drawRoundRect(
@@ -996,7 +1099,7 @@ export const SocialAdStudioTab: React.FC<SocialAdStudioTabProps> = ({
       `WhatsApp Order: ${RESTAURANT_INFO.whatsappDisplay}`,
       `Location: ${RESTAURANT_INFO.city} • Dine In | Takeaway | Delivery`,
       '',
-      `#CheelaFusion #AsianFlavours #ItalianLove #FaisalabadFood #FoodiePK`,
+      `#CheelaFusion #CheelaFaisalabad #FaisalabadFood #PizzaFaisalabad #Meltz`,
     ].join('\n');
   }, [product, headline, subCaption]);
 
@@ -1082,6 +1185,38 @@ export const SocialAdStudioTab: React.FC<SocialAdStudioTabProps> = ({
           <h2 className="font-display font-bold text-3xl leading-none text-[#111111]">
             Ad Controls
           </h2>
+        </div>
+
+        {/* 10 One-Click Campaign Concept Presets */}
+        <div>
+          <span className="block text-xs font-black uppercase tracking-wider text-[#c64112] mb-1.5">
+            10 Ready Campaign Concepts
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {CAMPAIGN_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => {
+                  setHeadline(preset.headline);
+                  setBadgeText(preset.badge);
+                  setThemeId(preset.themeId);
+                  setAspect(preset.aspect);
+                  const matched = unifiedProducts.find(
+                    (p) => p.id === preset.productHint || p.uid.includes(preset.productHint)
+                  );
+                  if (matched) {
+                    setSelectedUid(matched.uid);
+                    setSubCaption(matched.description);
+                  }
+                  onShowToast(`Loaded "${preset.label}" campaign preset`);
+                }}
+                className="px-2.5 py-1.5 rounded-full bg-[#f4efe9] hover:bg-[#FFD400] border border-[#d5ccc2] hover:border-[#111111] text-[11px] font-extrabold text-[#111111] transition-colors cursor-pointer"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Product Picker */}

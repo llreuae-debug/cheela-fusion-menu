@@ -10,7 +10,7 @@ interface CinematicCraftShowcaseProps {
 
 const STATEMENT_LINES = [
   'Hand-stretched dough.',
-  'High-flame Asian wok.',
+  'Crispy folded Meltz.',
   'Molten Italian comfort.',
 ];
 
