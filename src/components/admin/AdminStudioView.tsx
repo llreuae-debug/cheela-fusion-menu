@@ -12,7 +12,6 @@ import {
   RotateCcw,
   Loader2,
   Armchair,
-  Globe,
 } from 'lucide-react';
 import { DineInTable, UnifiedStudioProduct, useStore } from '../../context/StoreContext';
 import {
@@ -27,11 +26,10 @@ import { MenuRatesTab } from './MenuRatesTab';
 import { ShareableMenuTab } from './ShareableMenuTab';
 import { SocialAdStudioTab } from './SocialAdStudioTab';
 import { TableQrTab } from './TableQrTab';
-import { SeoSyncTab } from './SeoSyncTab';
 import { DishArtwork } from '../Doodles';
 import { compressImageFile, formatFileSize } from '../../utils/imageUpload';
 
-type AdminTab = 'rates' | 'tables' | 'share' | 'ads' | 'seo' | 'preview';
+type AdminTab = 'rates' | 'tables' | 'share' | 'ads' | 'preview';
 
 interface AdminStudioViewProps {
   onExit: () => void;
@@ -51,7 +49,6 @@ const ADMIN_TABS: {
   { id: 'tables', label: 'Table QR', shortLabel: 'Table QR', icon: Armchair },
   { id: 'share', label: 'Shareable Menu', shortLabel: 'Share', icon: QrCode },
   { id: 'ads', label: 'Social Ad Studio', shortLabel: 'Ads', icon: Megaphone },
-  { id: 'seo', label: 'SEO & AI Sync', shortLabel: 'SEO', icon: Globe },
   { id: 'preview', label: 'Live Preview', shortLabel: 'Preview', icon: Eye },
 ];
 
@@ -298,8 +295,6 @@ export const AdminStudioView: React.FC<AdminStudioViewProps> = ({
               onShowToast={onShowToast}
             />
           )}
-
-          {activeTab === 'seo' && <SeoSyncTab onShowToast={onShowToast} />}
 
           {activeTab === 'preview' && (
             <div className="space-y-6">
@@ -551,7 +546,7 @@ export const AdminStudioView: React.FC<AdminStudioViewProps> = ({
         aria-label="Admin mobile tabs"
         className="lg:hidden fixed bottom-0 inset-x-0 z-40 glass-elevated border-x-0 border-b-0 px-2 pt-1.5 pb-safe print:hidden"
       >
-        <div className="grid grid-cols-6 gap-1">
+        <div className="grid grid-cols-5 gap-1">
           {ADMIN_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
