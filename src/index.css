@@ -495,6 +495,220 @@
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
+/* ==================== CHEELA LIQUID GLASS FOOTER SYSTEM ==================== */
+.cheela-footer-shell {
+  --cf-yellow: #f9d548;
+  --cf-blue: #2a8bf2;
+  --cf-orange: #e8733a;
+  --cf-bg: #0e0f0f;
+  --cf-white: #ffffff;
+  --cf-muted: #b8b8b8;
+  --cf-wa-grad: linear-gradient(135deg, #16c76d 0%, #0f9d58 100%);
+
+  --cf-glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  --cf-glass-card-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  --cf-glass-blur: blur(12px) saturate(140%);
+  --cf-glass-border: 1px solid rgba(255, 255, 255, 0.18);
+  --cf-glass-border-hover: rgba(255, 255, 255, 0.3);
+  --cf-glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  --cf-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  position: relative;
+  background-color: var(--cf-bg);
+  color: var(--cf-white);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cheela-footer-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 14% 24%, rgba(232, 115, 58, 0.32) 0%, transparent 65%),
+    radial-gradient(660px circle at 86% 78%, rgba(42, 139, 242, 0.30) 0%, transparent 65%),
+    radial-gradient(480px circle at 52% 10%, rgba(249, 213, 72, 0.12) 0%, transparent 60%);
+}
+
+.cheela-footer-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.cheela-footer-glass,
+.cheela-footer-card {
+  position: relative;
+  background: var(--cf-glass-bg);
+  backdrop-filter: var(--cf-glass-blur);
+  -webkit-backdrop-filter: var(--cf-glass-blur);
+  border: var(--cf-glass-border);
+  box-shadow: var(--cf-glass-shadow), var(--cf-glass-highlight);
+}
+
+.cheela-footer-glass {
+  border-radius: 28px;
+}
+
+.cheela-footer-card {
+  background: var(--cf-glass-card-bg);
+  border-radius: 20px;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease;
+}
+
+.cheela-footer-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cf-glass-border-hover);
+}
+
+.cheela-footer-glass::before,
+.cheela-footer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.22) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.cheela-footer-glass::after,
+.cheela-footer-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.cheela-footer-link {
+  position: relative;
+  display: inline-block;
+  color: var(--cf-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-bottom: 2px;
+  transition: color 180ms ease;
+}
+
+.cheela-footer-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--cf-yellow);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cheela-footer-link:hover {
+  color: var(--cf-yellow);
+}
+
+.cheela-footer-link:hover::after {
+  transform: scaleX(1);
+}
+
+.cheela-footer-social {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: var(--cf-glass-card-bg);
+  backdrop-filter: var(--cf-glass-blur);
+  -webkit-backdrop-filter: var(--cf-glass-blur);
+  border: var(--cf-glass-border);
+  box-shadow: var(--cf-glass-highlight);
+  color: var(--cf-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+.cheela-footer-social:hover {
+  transform: translateY(-2px);
+  color: var(--cf-yellow);
+  border-color: rgba(249, 213, 72, 0.65);
+  box-shadow: 0 0 22px rgba(249, 213, 72, 0.38), var(--cf-glass-highlight);
+}
+
+.cheela-footer-wa-btn {
+  background: var(--cf-wa-grad);
+  color: #ffffff;
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.cheela-footer-wa-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(22, 199, 109, 0.42);
+  filter: brightness(1.05);
+}
+
+.cheela-footer-pdf-btn {
+  background: var(--cf-yellow);
+  color: #0e0f0f;
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.cheela-footer-pdf-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(249, 213, 72, 0.35);
+  filter: brightness(1.04);
+}
+
+.cheela-footer-shell a:focus-visible,
+.cheela-footer-shell button:focus-visible {
+  outline: 2px solid var(--cf-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheela-footer-card,
+  .cheela-footer-link,
+  .cheela-footer-link::after,
+  .cheela-footer-social,
+  .cheela-footer-wa-btn,
+  .cheela-footer-pdf-btn {
+    transition: none !important;
+  }
+  .cheela-footer-card:hover {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-orb,
   .animate-float-slow,
