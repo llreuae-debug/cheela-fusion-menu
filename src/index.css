@@ -567,6 +567,7 @@
 .cheela-footer-card {
   background: var(--cf-glass-card-bg);
   border-radius: 20px;
+  overflow: hidden;
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 240ms ease;
 }

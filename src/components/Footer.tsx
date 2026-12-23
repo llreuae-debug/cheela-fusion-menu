@@ -149,11 +149,11 @@ export const Footer: React.FC<FooterProps> = ({
 
       <div className="relative z-10 max-w-[1280px] mx-auto cheela-footer-glass overflow-hidden">
         {/* Top Kinetic Typography Brand Statement */}
-        <div className="px-6 sm:px-8 lg:px-10 pt-9 sm:pt-12 pb-6 sm:pb-8 border-b border-white/[0.12]">
+        <div className="px-6 sm:px-8 lg:px-10 pt-8 sm:pt-10 pb-6 border-b border-white/[0.12]">
           <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E8733A] mb-3 text-left"
           >
@@ -162,42 +162,65 @@ export const Footer: React.FC<FooterProps> = ({
 
           <motion.div
             style={{ x: headlineX }}
-            className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-left will-change-transform"
+            className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5 text-left will-change-transform"
             aria-label="Big Flavours. Bold Cravings. Pure Cheela."
           >
-            {STATEMENT_PARTS.map((part, pIdx) => (
-              <span
-                key={part.text}
-                className="inline-flex overflow-hidden py-0.5"
-              >
-                <motion.span
-                  initial={
-                    prefersReduced
-                      ? false
-                      : { opacity: 0, y: '100%', letterSpacing: '0.04em' }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: '0%',
-                    letterSpacing: '-0.04em',
-                  }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{
-                    duration: 0.72,
-                    delay: pIdx * 0.12,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`font-display font-black uppercase leading-[0.95] ${
-                    part.highlight
-                      ? 'cheela-footer-kinetic-grad'
-                      : 'text-[#FFFFFF]'
-                  }`}
-                  style={{ fontSize: 'clamp(1.85rem, 4.7vw, 4.1rem)' }}
+            {STATEMENT_PARTS.map((part, pIdx) =>
+              part.highlight ? (
+                <span
+                  key={part.text}
+                  className="inline-flex flex-wrap overflow-hidden py-0.5"
                 >
-                  {part.text}
-                </motion.span>
-              </span>
-            ))}
+                  {part.text.split('').map((ch, cIdx) => (
+                    <motion.span
+                      key={`${ch}-${cIdx}`}
+                      initial={
+                        prefersReduced ? false : { opacity: 0, y: '100%' }
+                      }
+                      whileInView={{ opacity: 1, y: '0%' }}
+                      viewport={{ once: true, amount: 0.05 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.24 + cIdx * 0.028,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="font-display font-black uppercase leading-[0.95] tracking-[-0.04em] cheela-footer-kinetic-grad"
+                      style={{ fontSize: 'clamp(1.85rem, 4.4vw, 3.85rem)' }}
+                    >
+                      {ch === ' ' ? '\u00A0' : ch}
+                    </motion.span>
+                  ))}
+                </span>
+              ) : (
+                <span
+                  key={part.text}
+                  className="inline-flex overflow-hidden py-0.5"
+                >
+                  <motion.span
+                    initial={
+                      prefersReduced
+                        ? false
+                        : { opacity: 0, y: '100%', letterSpacing: '0.04em' }
+                    }
+                    whileInView={{
+                      opacity: 1,
+                      y: '0%',
+                      letterSpacing: '-0.04em',
+                    }}
+                    viewport={{ once: true, amount: 0.05 }}
+                    transition={{
+                      duration: 0.68,
+                      delay: pIdx * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="font-display font-black uppercase leading-[0.95] text-[#FFFFFF]"
+                    style={{ fontSize: 'clamp(1.85rem, 4.4vw, 3.85rem)' }}
+                  >
+                    {part.text}
+                  </motion.span>
+                </span>
+              )
+            )}
           </motion.div>
         </div>
 
@@ -321,14 +344,14 @@ export const Footer: React.FC<FooterProps> = ({
               <h2 className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
                 Popular Categories
               </h2>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                <ul className="space-y-2.5">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
+                <ul className="space-y-3">
                   {LEFT_CATEGORIES.map((cat) => (
                     <li key={cat.id}>
                       <button
                         type="button"
                         onClick={() => handleCategoryClick(cat.id)}
-                        className="group cheela-footer-link inline-flex items-center gap-1 cursor-pointer text-left"
+                        className="group cheela-footer-link !text-[14px] inline-flex items-center gap-1 cursor-pointer text-left leading-snug"
                       >
                         <span>{cat.label}</span>
                         <ArrowUpRight
@@ -339,13 +362,13 @@ export const Footer: React.FC<FooterProps> = ({
                     </li>
                   ))}
                 </ul>
-                <ul className="space-y-2.5">
+                <ul className="space-y-3">
                   {RIGHT_CATEGORIES.map((cat) => (
                     <li key={cat.id}>
                       <button
                         type="button"
                         onClick={() => handleCategoryClick(cat.id)}
-                        className="group cheela-footer-link inline-flex items-center gap-1 cursor-pointer text-left"
+                        className="group cheela-footer-link !text-[14px] inline-flex items-center gap-1 cursor-pointer text-left leading-snug"
                       >
                         <span>{cat.label}</span>
                         <ArrowUpRight
