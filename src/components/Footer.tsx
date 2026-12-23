@@ -15,6 +15,23 @@ import {
   FileDown,
   Loader2,
   ArrowUpRight,
+  Home,
+  UtensilsCrossed,
+  Tag,
+  Info,
+  PhoneCall,
+  Settings,
+  Pizza,
+  Flame,
+  Sparkles,
+  Award,
+  Layers,
+  Package,
+  Gift,
+  Users,
+  Utensils,
+  Zap,
+  Star,
 } from 'lucide-react';
 import {
   CategoryId,
@@ -31,31 +48,36 @@ interface FooterProps {
   onSelectCategory?: (cat: CategoryId) => void;
 }
 
-const QUICK_LINKS: { id: PageView; label: string }[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'menu', label: 'Menu' },
-  { id: 'deals', label: 'Special Deals' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
-  { id: 'admin', label: 'Admin Studio' },
+const QUICK_LINKS: {
+  id: PageView;
+  label: string;
+  icon: React.FC<{ className?: string }>;
+}[] = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'menu', label: 'Menu', icon: UtensilsCrossed },
+  { id: 'deals', label: 'Special Deals', icon: Tag },
+  { id: 'about', label: 'About', icon: Info },
+  { id: 'contact', label: 'Contact', icon: PhoneCall },
+  { id: 'admin', label: 'Admin Studio', icon: Settings },
 ];
 
-const LEFT_CATEGORIES: { id: CategoryId; label: string }[] = [
-  { id: 'pasta', label: 'Pasta' },
-  { id: 'favorite-flavors', label: 'Favorite Flavors' },
-  { id: 'super-loaded-pizzas', label: 'Super Loaded Pizzas' },
-  { id: 'loaded-feast', label: 'Loaded Feast' },
-  { id: 'duo-deals', label: 'Duo Deals' },
-  { id: 'epic-doubles', label: 'Epic Doubles' },
-];
-
-const RIGHT_CATEGORIES: { id: CategoryId; label: string }[] = [
-  { id: 'classic-flavors', label: 'Classic Flavors' },
-  { id: 'premium-flavors', label: 'Premium Flavors' },
-  { id: 'half-n-half', label: 'Half n Half' },
-  { id: 'daily-deals', label: 'Daily Deals' },
-  { id: 'epic-singles', label: 'Epic Singles' },
-  { id: 'gathering-deals', label: 'Gathering Deals' },
+const POPULAR_CATEGORIES: {
+  id: CategoryId;
+  label: string;
+  icon: React.FC<{ className?: string }>;
+}[] = [
+  { id: 'pasta', label: 'Pasta', icon: Utensils },
+  { id: 'classic-flavors', label: 'Classic Flavors', icon: Pizza },
+  { id: 'favorite-flavors', label: 'Favorite Flavors', icon: Star },
+  { id: 'premium-flavors', label: 'Premium Flavors', icon: Award },
+  { id: 'super-loaded-pizzas', label: 'Super Loaded Pizzas', icon: Flame },
+  { id: 'half-n-half', label: 'Half n Half', icon: Layers },
+  { id: 'loaded-feast', label: 'Loaded Feast', icon: Package },
+  { id: 'daily-deals', label: 'Daily Deals', icon: Zap },
+  { id: 'duo-deals', label: 'Duo Deals', icon: Gift },
+  { id: 'epic-singles', label: 'Epic Singles', icon: Sparkles },
+  { id: 'epic-doubles', label: 'Epic Doubles', icon: Tag },
+  { id: 'gathering-deals', label: 'Gathering Deals', icon: Users },
 ];
 
 const STATEMENT_PARTS = [
@@ -78,7 +100,6 @@ export const Footer: React.FC<FooterProps> = ({
     offset: ['start end', 'end end'],
   });
 
-  // Subtle GPU-only parallax on ambient radial orbs and headline tracking
   const orbOrangeY = useTransform(
     scrollYProgress,
     [0, 1],
@@ -226,11 +247,11 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Main 4-Column Responsive Grid */}
         <div className="p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch text-left">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-5 items-stretch text-left">
             {/* Column 1: Brand Glass Card */}
             <motion.div
               {...colMotion(0)}
-              className="lg:col-span-4 cheela-footer-card p-6 flex flex-col justify-between gap-5"
+              className="lg:col-span-3 cheela-footer-card p-6 flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
                 <motion.button
@@ -246,17 +267,17 @@ export const Footer: React.FC<FooterProps> = ({
                   <CheelaLogo onLight />
                 </motion.button>
 
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#E8733A] leading-snug">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#E8733A] leading-snug">
                   CHEELA – FUSION OF TASTE · HANDCRAFTED PIZZAS, MELTZ &amp; LOADED SIDES
                 </p>
 
-                <p className="text-[15.5px] sm:text-[16px] text-[#B8B8B8] leading-[1.6]">
+                <p className="text-[14.5px] text-[#B8B8B8] leading-[1.6]">
                   Faisalabad&apos;s pizza &amp; sides kitchen serving handcrafted
                   pizzas, crispy Meltz, loaded pizza rolls, chicken wings &amp;
                   kickers, warm lava cakes, dips, and chilled drinks.
                 </p>
 
-                <p className="text-[14px] font-bold text-[#FFFFFF]">
+                <p className="text-[13.5px] font-bold text-[#FFFFFF]">
                   Dine In · Takeaway · Home Delivery
                 </p>
               </div>
@@ -301,85 +322,84 @@ export const Footer: React.FC<FooterProps> = ({
                     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                   </svg>
                 </motion.a>
-                <span className="text-sm font-semibold text-[#B8B8B8] ml-1">
+                <span className="text-xs font-semibold text-[#B8B8B8] ml-0.5">
                   {RESTAURANT_INFO.instagram}
                 </span>
               </div>
             </motion.div>
 
-            {/* Column 2: Navigation Glass Card */}
+            {/* Column 2: Navigation Glass Card (Icon-Anchored Aligned Rows) */}
             <motion.nav
               {...colMotion(1)}
               aria-label="Footer navigation"
               className="lg:col-span-2 cheela-footer-card p-6 flex flex-col gap-4"
             >
-              <h2 className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
+              <h2 className="font-display text-[21px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
                 Navigation
               </h2>
-              <ul className="space-y-2.5">
-                {QUICK_LINKS.map((link) => (
-                  <li key={link.id}>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(link.id)}
-                      className="group cheela-footer-link inline-flex items-center gap-1.5 cursor-pointer text-left"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 opacity-0 -translate-x-1 translate-y-0.5 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 shrink-0"
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </li>
-                ))}
+              <ul className="flex flex-col gap-2">
+                {QUICK_LINKS.map((link) => {
+                  const Icon = link.icon;
+                  return (
+                    <li key={link.id}>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(link.id)}
+                        className="group w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.06] hover:border-white/[0.18] text-[14px] font-medium text-[#D4D4D4] hover:text-[#F9D548] transition-all duration-200 cursor-pointer text-left"
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Icon
+                            className="w-4 h-4 text-[#E8733A] group-hover:text-[#F9D548] transition-colors shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{link.label}</span>
+                        </span>
+                        <ArrowUpRight
+                          className="w-3.5 h-3.5 opacity-0 -translate-x-1 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </motion.nav>
 
-            {/* Column 3: Popular Categories Glass Card */}
+            {/* Column 3: Popular Categories Glass Card (Aligned 2-Col Icon Grid) */}
             <motion.nav
               {...colMotion(2)}
               aria-label="Popular menu categories"
-              className="lg:col-span-3 cheela-footer-card p-6 flex flex-col gap-4"
+              className="lg:col-span-4 cheela-footer-card p-6 flex flex-col gap-4"
             >
-              <h2 className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
+              <h2 className="font-display text-[21px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
                 Popular Categories
               </h2>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
-                <ul className="space-y-3">
-                  {LEFT_CATEGORIES.map((cat) => (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {POPULAR_CATEGORIES.map((cat) => {
+                  const Icon = cat.icon;
+                  return (
                     <li key={cat.id}>
                       <button
                         type="button"
                         onClick={() => handleCategoryClick(cat.id)}
-                        className="group cheela-footer-link !text-[14px] inline-flex items-center gap-1 cursor-pointer text-left leading-snug"
+                        className="group w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.06] hover:border-white/[0.18] text-[13.5px] font-medium text-[#D4D4D4] hover:text-[#F9D548] transition-all duration-200 cursor-pointer text-left"
                       >
-                        <span>{cat.label}</span>
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Icon
+                            className="w-3.5 h-3.5 text-[#E8733A] group-hover:text-[#F9D548] transition-colors shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{cat.label}</span>
+                        </span>
                         <ArrowUpRight
-                          className="w-3 h-3 opacity-0 -translate-x-1 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0"
+                          className="w-3.5 h-3.5 opacity-0 -translate-x-1 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0"
                           aria-hidden="true"
                         />
                       </button>
                     </li>
-                  ))}
-                </ul>
-                <ul className="space-y-3">
-                  {RIGHT_CATEGORIES.map((cat) => (
-                    <li key={cat.id}>
-                      <button
-                        type="button"
-                        onClick={() => handleCategoryClick(cat.id)}
-                        className="group cheela-footer-link !text-[14px] inline-flex items-center gap-1 cursor-pointer text-left leading-snug"
-                      >
-                        <span>{cat.label}</span>
-                        <ArrowUpRight
-                          className="w-3 h-3 opacity-0 -translate-x-1 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  );
+                })}
+              </ul>
             </motion.nav>
 
             {/* Column 4: Visit & Order Glass Card */}
@@ -387,50 +407,52 @@ export const Footer: React.FC<FooterProps> = ({
               {...colMotion(3)}
               className="lg:col-span-3 cheela-footer-card p-6 flex flex-col justify-between gap-5"
             >
-              <div className="space-y-4">
-                <h2 className="font-display text-[22px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
+              <div className="space-y-3.5">
+                <h2 className="font-display text-[21px] font-bold tracking-[-0.03em] text-[#FFFFFF]">
                   Visit &amp; Order
                 </h2>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {RESTAURANT_INFO.branches.map((branch) => (
                     <div
                       key={branch.id}
                       className="rounded-[14px] bg-white/[0.06] border border-white/[0.12] p-3 flex items-start gap-2.5"
                     >
                       <MapPin
-                        className="w-4 h-4 text-[#E8733A] shrink-0 mt-1"
+                        className="w-4 h-4 text-[#E8733A] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
-                      <div>
-                        <p className="font-bold text-[14.5px] text-[#FFFFFF] leading-snug">
+                      <div className="min-w-0">
+                        <p className="font-bold text-[13.5px] text-[#FFFFFF] leading-snug">
                           {branch.name}
                         </p>
-                        <p className="text-[13px] text-[#B8B8B8] mt-0.5 leading-snug">
+                        <p className="text-[12.5px] text-[#B8B8B8] mt-0.5 leading-snug">
                           {branch.address}
                         </p>
                       </div>
                     </div>
                   ))}
 
-                  <p className="flex items-center gap-2.5 text-[14px] text-[#B8B8B8] pt-1">
-                    <Clock
-                      className="w-4 h-4 text-[#E8733A] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{RESTAURANT_INFO.hours}</span>
-                  </p>
+                  <div className="pt-1 space-y-2">
+                    <p className="flex items-center gap-2.5 text-[13.5px] text-[#B8B8B8]">
+                      <Clock
+                        className="w-4 h-4 text-[#E8733A] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{RESTAURANT_INFO.hours}</span>
+                    </p>
 
-                  <a
-                    href={`tel:+${RESTAURANT_INFO.whatsappNumber}`}
-                    className="inline-flex items-center gap-2.5 text-[15px] font-bold text-[#FFFFFF] hover:text-[#F9D548] tabular-nums transition-colors"
-                  >
-                    <Phone
-                      className="w-4 h-4 text-[#22c55e] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{RESTAURANT_INFO.whatsappDisplay}</span>
-                  </a>
+                    <a
+                      href={`tel:+${RESTAURANT_INFO.whatsappNumber}`}
+                      className="inline-flex items-center gap-2.5 text-[14.5px] font-bold text-[#FFFFFF] hover:text-[#F9D548] tabular-nums transition-colors"
+                    >
+                      <Phone
+                        className="w-4 h-4 text-[#22c55e] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{RESTAURANT_INFO.whatsappDisplay}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -441,7 +463,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={buildWhatsAppQuickUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cheela-footer-wa-btn w-full min-h-[46px] px-5 rounded-full inline-flex items-center justify-center gap-2 text-[12.5px] font-black uppercase tracking-[0.1em] whitespace-nowrap"
+                  className="cheela-footer-wa-btn w-full min-h-[46px] px-5 rounded-full inline-flex items-center justify-center gap-2 text-[12px] font-black uppercase tracking-[0.1em] whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>ORDER ON WHATSAPP</span>
@@ -453,7 +475,7 @@ export const Footer: React.FC<FooterProps> = ({
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={generatingPdf}
-                  className="cheela-footer-pdf-btn w-full min-h-[46px] px-5 rounded-full inline-flex items-center justify-center gap-2 text-[12.5px] font-black uppercase tracking-[0.1em] whitespace-nowrap cursor-pointer disabled:opacity-70"
+                  className="cheela-footer-pdf-btn w-full min-h-[46px] px-5 rounded-full inline-flex items-center justify-center gap-2 text-[12px] font-black uppercase tracking-[0.1em] whitespace-nowrap cursor-pointer disabled:opacity-70"
                 >
                   {generatingPdf ? (
                     <>
