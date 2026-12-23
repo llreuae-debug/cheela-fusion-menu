@@ -642,6 +642,32 @@
   transform: scaleX(1);
 }
 
+.cheela-footer-kinetic-grad {
+  background: linear-gradient(
+    95deg,
+    #f9d548 0%,
+    #e8733a 42%,
+    #2a8bf2 76%,
+    #f9d548 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cfGradShift 7s ease-in-out infinite;
+}
+
+@keyframes cfGradShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheela-footer-kinetic-grad {
+    animation: none !important;
+  }
+}
+
 .cheela-footer-social {
   width: 42px;
   height: 42px;

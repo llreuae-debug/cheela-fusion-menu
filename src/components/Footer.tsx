@@ -1,5 +1,10 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import {
   MapPin,
   MessageCircle,
@@ -9,6 +14,7 @@ import {
   Phone,
   FileDown,
   Loader2,
+  ArrowUpRight,
 } from 'lucide-react';
 import {
   CategoryId,
@@ -52,6 +58,12 @@ const RIGHT_CATEGORIES: { id: CategoryId; label: string }[] = [
   { id: 'gathering-deals', label: 'Gathering Deals' },
 ];
 
+const STATEMENT_PARTS = [
+  { text: 'BIG FLAVOURS.', highlight: false },
+  { text: 'BOLD CRAVINGS.', highlight: false },
+  { text: 'PURE CHEELA.', highlight: true },
+];
+
 export const Footer: React.FC<FooterProps> = ({
   onNavigate,
   onSelectCategory,
@@ -59,6 +71,29 @@ export const Footer: React.FC<FooterProps> = ({
   const { state } = useStore();
   const prefersReduced = useReducedMotion();
   const [generatingPdf, setGeneratingPdf] = useState(false);
+  const footerRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ['start end', 'end end'],
+  });
+
+  // Subtle GPU-only parallax on ambient radial orbs and headline tracking
+  const orbOrangeY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReduced ? [0, 0] : [45, -30]
+  );
+  const orbBlueY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReduced ? [0, 0] : [-35, 35]
+  );
+  const headlineX = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReduced ? [0, 0] : [-14, 0]
+  );
 
   const handleDownloadPdf = async () => {
     if (generatingPdf) return;
@@ -84,11 +119,11 @@ export const Footer: React.FC<FooterProps> = ({
     prefersReduced
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
+          initial: { opacity: 0, y: 20 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.15 },
+          viewport: { once: true, amount: 0.12 },
           transition: {
-            duration: 0.5,
+            duration: 0.55,
             delay: idx * 0.08,
             ease: [0.22, 1, 0.36, 1] as const,
           },
@@ -96,10 +131,76 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer
+      ref={footerRef}
       aria-label="Cheela Fusion Footer"
-      className="cheela-footer-shell mt-20 px-4 sm:px-6 lg:px-8 pt-12 pb-28 sm:pb-14"
+      className="cheela-footer-shell mt-20 px-4 sm:px-6 lg:px-8 pt-14 pb-28 sm:pb-16"
     >
+      {/* Scroll-Linked Ambient Glow Accents Behind Glass */}
+      <motion.div
+        aria-hidden="true"
+        style={{ y: orbOrangeY }}
+        className="pointer-events-none absolute -top-24 -left-20 w-[440px] h-[440px] rounded-full bg-[#E8733A]/20 blur-[110px] z-0 will-change-transform"
+      />
+      <motion.div
+        aria-hidden="true"
+        style={{ y: orbBlueY }}
+        className="pointer-events-none absolute -bottom-24 -right-16 w-[480px] h-[480px] rounded-full bg-[#2A8BF2]/20 blur-[120px] z-0 will-change-transform"
+      />
+
       <div className="relative z-10 max-w-[1280px] mx-auto cheela-footer-glass overflow-hidden">
+        {/* Top Kinetic Typography Brand Statement */}
+        <div className="px-6 sm:px-8 lg:px-10 pt-9 sm:pt-12 pb-6 sm:pb-8 border-b border-white/[0.12]">
+          <motion.p
+            initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E8733A] mb-3 text-left"
+          >
+            CHEELA — FUSION OF TASTE · FAISALABAD
+          </motion.p>
+
+          <motion.div
+            style={{ x: headlineX }}
+            className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-left will-change-transform"
+            aria-label="Big Flavours. Bold Cravings. Pure Cheela."
+          >
+            {STATEMENT_PARTS.map((part, pIdx) => (
+              <span
+                key={part.text}
+                className="inline-flex overflow-hidden py-0.5"
+              >
+                <motion.span
+                  initial={
+                    prefersReduced
+                      ? false
+                      : { opacity: 0, y: '100%', letterSpacing: '0.04em' }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    y: '0%',
+                    letterSpacing: '-0.04em',
+                  }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 0.72,
+                    delay: pIdx * 0.12,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={`font-display font-black uppercase leading-[0.95] ${
+                    part.highlight
+                      ? 'cheela-footer-kinetic-grad'
+                      : 'text-[#FFFFFF]'
+                  }`}
+                  style={{ fontSize: 'clamp(1.85rem, 4.7vw, 4.1rem)' }}
+                >
+                  {part.text}
+                </motion.span>
+              </span>
+            ))}
+          </motion.div>
+        </div>
+
         {/* Main 4-Column Responsive Grid */}
         <div className="p-6 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch text-left">
@@ -109,14 +210,18 @@ export const Footer: React.FC<FooterProps> = ({
               className="lg:col-span-4 cheela-footer-card p-6 flex flex-col justify-between gap-5"
             >
               <div className="space-y-4">
-                <button
+                <motion.button
                   type="button"
                   onClick={() => onNavigate('home')}
+                  initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                   className="inline-flex cursor-pointer rounded-2xl"
                   aria-label="Cheela – Fusion of Taste Home"
                 >
                   <CheelaLogo onLight />
-                </button>
+                </motion.button>
 
                 <p className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#E8733A] leading-snug">
                   CHEELA – FUSION OF TASTE · HANDCRAFTED PIZZAS, MELTZ &amp; LOADED SIDES
@@ -134,7 +239,9 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                <a
+                <motion.a
+                  whileHover={prefersReduced ? undefined : { y: -3, scale: 1.06 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.95 }}
                   href="https://www.instagram.com/CheelaFusion/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -142,8 +249,10 @@ export const Footer: React.FC<FooterProps> = ({
                   className="cheela-footer-social"
                 >
                   <Instagram className="w-[18px] h-[18px]" />
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={prefersReduced ? undefined : { y: -3, scale: 1.06 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.95 }}
                   href="https://www.facebook.com/CheelaFusion/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -151,8 +260,10 @@ export const Footer: React.FC<FooterProps> = ({
                   className="cheela-footer-social"
                 >
                   <Facebook className="w-[18px] h-[18px]" />
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={prefersReduced ? undefined : { y: -3, scale: 1.06 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.95 }}
                   href="https://www.tiktok.com/@CheelaFusion"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -166,7 +277,7 @@ export const Footer: React.FC<FooterProps> = ({
                   >
                     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                   </svg>
-                </a>
+                </motion.a>
                 <span className="text-sm font-semibold text-[#B8B8B8] ml-1">
                   {RESTAURANT_INFO.instagram}
                 </span>
@@ -188,9 +299,13 @@ export const Footer: React.FC<FooterProps> = ({
                     <button
                       type="button"
                       onClick={() => onNavigate(link.id)}
-                      className="cheela-footer-link cursor-pointer text-left"
+                      className="group cheela-footer-link inline-flex items-center gap-1.5 cursor-pointer text-left"
                     >
-                      {link.label}
+                      <span>{link.label}</span>
+                      <ArrowUpRight
+                        className="w-3.5 h-3.5 opacity-0 -translate-x-1 translate-y-0.5 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 shrink-0"
+                        aria-hidden="true"
+                      />
                     </button>
                   </li>
                 ))}
@@ -213,9 +328,13 @@ export const Footer: React.FC<FooterProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCategoryClick(cat.id)}
-                        className="cheela-footer-link cursor-pointer text-left"
+                        className="group cheela-footer-link inline-flex items-center gap-1 cursor-pointer text-left"
                       >
-                        {cat.label}
+                        <span>{cat.label}</span>
+                        <ArrowUpRight
+                          className="w-3 h-3 opacity-0 -translate-x-1 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0"
+                          aria-hidden="true"
+                        />
                       </button>
                     </li>
                   ))}
@@ -226,9 +345,13 @@ export const Footer: React.FC<FooterProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCategoryClick(cat.id)}
-                        className="cheela-footer-link cursor-pointer text-left"
+                        className="group cheela-footer-link inline-flex items-center gap-1 cursor-pointer text-left"
                       >
-                        {cat.label}
+                        <span>{cat.label}</span>
+                        <ArrowUpRight
+                          className="w-3 h-3 opacity-0 -translate-x-1 text-[#F9D548] transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 shrink-0"
+                          aria-hidden="true"
+                        />
                       </button>
                     </li>
                   ))}
@@ -289,7 +412,9 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
 
               <div className="space-y-2.5">
-                <a
+                <motion.a
+                  whileHover={prefersReduced ? undefined : { y: -2, scale: 1.01 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   href={buildWhatsAppQuickUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -297,9 +422,11 @@ export const Footer: React.FC<FooterProps> = ({
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>ORDER ON WHATSAPP</span>
-                </a>
+                </motion.a>
 
-                <button
+                <motion.button
+                  whileHover={prefersReduced ? undefined : { y: -2, scale: 1.01 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={generatingPdf}
@@ -316,14 +443,26 @@ export const Footer: React.FC<FooterProps> = ({
                       <span>DOWNLOAD MENU PDF</span>
                     </>
                   )}
-                </button>
+                </motion.button>
               </div>
             </motion.div>
           </div>
         </div>
 
-        {/* Bottom Hairline Bar Inside Glass Panel */}
-        <div className="border-t border-white/[0.15] px-6 sm:px-8 lg:px-10 py-4">
+        {/* Animated Gradient Separator Above Copyright */}
+        <div className="px-6 sm:px-8 lg:px-10" aria-hidden="true">
+          <motion.div
+            initial={prefersReduced ? false : { scaleX: 0, opacity: 0.3 }}
+            whileInView={{ scaleX: 1, opacity: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: '0% 50%' }}
+            className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#F9D548]/60 via-40% to-[#2A8BF2]/50"
+          />
+        </div>
+
+        {/* Bottom Copyright Bar */}
+        <div className="px-6 sm:px-8 lg:px-10 py-5">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[13.5px] text-[#B8B8B8]">
             <p>
               © 2026{' '}
