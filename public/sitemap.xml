@@ -7,10 +7,34 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cheela-fusion.vercel.app/cheela-fusion-menu.pdf</loc>
+    <loc>https://cheela-fusion.vercel.app/menu</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://cheela-fusion.vercel.app/deals</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://cheela-fusion.vercel.app/about</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheela-fusion.vercel.app/contact</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheela-fusion.vercel.app/cheela-fusion-menu.pdf</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://cheela-fusion.vercel.app/llms.txt</loc>

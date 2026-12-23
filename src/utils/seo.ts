@@ -56,52 +56,54 @@ export function buildQuickAnswerFaqs(
 
   return [
     {
-      question: 'What is Cheela Fusion?',
+      question: 'Where is CHEELA located?',
       answer:
-        'Cheela Fusion is Faisalabad’s handcrafted pizza and sides kitchen serving Classic, Favorite, Premium, and Super Loaded pizzas, crispy Meltz, Loaded Pizza Rolls, Chicken Corner wings & kickers, oven-baked pasta, warm molten lava cakes, dips, and chilled drinks.',
-      badge: 'About',
+        'Cheela Fusion operates two locations in Faisalabad, Punjab, Pakistan: Gatwala Hub (Main Sheikhupura Road, Gatwala Commercial Hub) and Civil Lines (Near Sitara Tower, Club Road, Civil Lines).',
+      badge: 'Location',
       accent: '#FFD400',
     },
     {
-      question: 'Does Cheela Fusion offer home delivery in Faisalabad?',
+      question: 'What food does CHEELA serve?',
       answer:
-        'Yes. Cheela Fusion offers Dine In, Takeaway, and fast Home Delivery across Faisalabad daily from 12:00 PM to 2:00 AM, with direct ordering on the website or WhatsApp (+92 339 0007107).',
+        'Cheela Fusion serves 27 categories and 133 items including Classic, Favorite, Premium, Half n Half, and Super Loaded pizzas, crispy folded Meltz, Loaded Pizza Rolls, oven-baked pasta, Chicken Corner wings & kickers, crinkle fries, garlic breads, molten lava cakes, dips, and chilled drinks.',
+      badge: 'Menu',
+      accent: '#2563EB',
+    },
+    {
+      question: "What are CHEELA's menu prices?",
+      answer: `Menu prices range from Rs. 25 for condiment sachets and dips, Rs. 500 for Meltz and Loaded Pizza Rolls, Rs. ${
+        tikka?.variants[0]?.price.toLocaleString('en-PK') ?? '650'
+      } for Classic Pizzas, Rs. ${
+        alfredo?.variants[0]?.price.toLocaleString('en-PK') ?? '850'
+      } for oven-baked Pasta, and sharing deals like WE-BOX (Rs. ${
+        weBox?.price.toLocaleString('en-PK') ?? '2,000'
+      }), Loaded Feast (Rs. ${
+        loadedFeast?.price.toLocaleString('en-PK') ?? '2,250'
+      }), and Gathering For Four (Rs. ${
+        gathering?.price.toLocaleString('en-PK') ?? '3,200'
+      }).`,
+      badge: 'Prices',
+      accent: '#FF3B1D',
+    },
+    {
+      question: 'Does CHEELA offer home delivery?',
+      answer:
+        'Yes. Cheela Fusion offers Dine In, Takeaway, and fast Home Delivery across Faisalabad (estimated 25–40 minutes depending on branch coverage) with a standard Rs. 100 delivery fee.',
       badge: 'Delivery',
       accent: '#00C48C',
     },
     {
-      question: 'What are the best value deals at Cheela Fusion?',
-      answer: `Popular sharing deals include Loaded Feast for Rs. ${
-        loadedFeast?.price.toLocaleString('en-PK') ?? '2,250'
-      }, WE-BOX for Rs. ${
-        weBox?.price.toLocaleString('en-PK') ?? '2,000'
-      }, Gathering For Four for Rs. ${
-        gathering?.price.toLocaleString('en-PK') ?? '3,200'
-      }, plus Duo Deals starting at Rs. 550 and Daily Deals from Rs. 850.`,
-      badge: 'Deals',
-      accent: '#FF3B1D',
-    },
-    {
-      question: 'What pizza flavours and categories are available?',
-      answer: `We offer 27 categories including Classic Flavors from Rs. ${
-        tikka?.variants[0]?.price.toLocaleString('en-PK') ?? '650'
-      }, Favorite Flavors (Rs. 750), Premium Flavors (Rs. 850), Half n Half (Rs. 1,250), and Super Loaded Pizzas (Rs. 2,000).`,
-      badge: 'Pizza',
-      accent: '#2563EB',
-    },
-    {
-      question: 'Where is Cheela Fusion located and how can I order?',
+      question: 'How can customers order through WhatsApp?',
       answer:
-        'Cheela Fusion is located in Faisalabad, Punjab, Pakistan (Gatwala Commercial Hub & Civil Lines). You can order online right here, message us on WhatsApp at +92 339 0007107, or connect with @CheelaFusion on Instagram, Facebook, and TikTok.',
-      badge: 'Order',
-      accent: '#FFD400',
+        'Add your favourite pizzas, Meltz, sides, or deals to your cart on https://cheela-fusion.vercel.app/ and tap WhatsApp Order to send an itemized order directly to +92 339 0007107 — or message us directly on WhatsApp.',
+      badge: 'WhatsApp',
+      accent: '#16A34A',
     },
     {
-      question: 'What pasta, meltz, and desserts are on the menu?',
-      answer: `Pasta includes Creamy Chicken Alfredo Pasta and Signature Red Sauce Pasta at Rs. ${
-        alfredo?.variants[0]?.price.toLocaleString('en-PK') ?? '850'
-      }, crispy Meltz from Rs. 500, Loaded Pizza Rolls from Rs. 500, and warm Lava Cakes starting at Rs. 400.`,
-      badge: 'Sides',
+      question: "What are the restaurant's opening hours?",
+      answer:
+        'Cheela Fusion is open daily from 12:00 PM to 2:00 AM (Monday through Sunday) for Dine In, Takeaway, and Home Delivery across Faisalabad.',
+      badge: 'Hours',
       accent: '#5AA9E6',
     },
   ];
@@ -118,7 +120,7 @@ export function getPageSeoMeta(page: PageView): PageSeoMeta {
         description:
           'Browse all 27 categories and 133 items on the Cheela Fusion menu in Faisalabad: handcrafted pizzas from Rs. 650, crispy Meltz from Rs. 500, Loaded Pizza Rolls, oven-baked pasta (Rs. 850), wings, desserts, dips & drinks.',
         ogType: 'restaurant.menu',
-        canonicalPath: '/#menu',
+        canonicalPath: '/menu',
         keywords,
       };
     case 'deals':
@@ -127,7 +129,7 @@ export function getPageSeoMeta(page: PageView): PageSeoMeta {
         description:
           'Order Cheela Fusion value combos in Faisalabad: Duo Deals from Rs. 550, WE-BOX (Rs. 2,000), Loaded Feast (Rs. 2,250), and Gathering For Four (Rs. 3,200).',
         ogType: 'restaurant.menu',
-        canonicalPath: '/#deals',
+        canonicalPath: '/deals',
         keywords,
       };
     case 'about':
@@ -136,7 +138,7 @@ export function getPageSeoMeta(page: PageView): PageSeoMeta {
         description:
           'Discover Cheela – Fusion of Taste in Faisalabad (Gatwala Commercial Hub & Civil Lines): stone-baked pizzas, crispy Meltz, loaded rolls, oven-baked pasta & wings for Dine In, Takeaway & Home Delivery.',
         ogType: 'website',
-        canonicalPath: '/#about',
+        canonicalPath: '/about',
         keywords,
       };
     case 'contact':
@@ -145,14 +147,14 @@ export function getPageSeoMeta(page: PageView): PageSeoMeta {
         description:
           'Visit Cheela Fusion near Gatwala Commercial Hub or Civil Lines Faisalabad, or order directly on WhatsApp (+92 339 0007107) daily from 12:00 PM to 2:00 AM.',
         ogType: 'website',
-        canonicalPath: '/#contact',
+        canonicalPath: '/contact',
         keywords,
       };
     case 'admin':
       return {
         title: 'Admin Studio | Cheela Fusion',
         description:
-          'Manage Cheela Fusion menu rates, table QR codes, shareable menu, social ad campaigns, JSON-LD schema, and llms.txt.',
+          'Manage Cheela Fusion menu rates, table QR codes, shareable menu, social ad campaigns, and live preview.',
         ogType: 'website',
         canonicalPath: '/admin',
         keywords,
@@ -173,7 +175,8 @@ export function getPageSeoMeta(page: PageView): PageSeoMeta {
 export function generateJsonLdGraph(
   menuItems: MenuItem[],
   deals: DealItem[] = VALUE_DEALS,
-  origin: string = getCanonicalOrigin()
+  origin: string = getCanonicalOrigin(),
+  activePage: PageView = 'home'
 ) {
   const { min, max } = getPriceBounds(menuItems, deals);
   const priceRange = `PKR ${min.toLocaleString('en-PK')} - PKR ${max.toLocaleString('en-PK')}`;
@@ -383,14 +386,46 @@ export function generateJsonLdGraph(
       {
         '@type': 'BreadcrumbList',
         '@id': `${origin}/#breadcrumb`,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-          { '@type': 'ListItem', position: 2, name: 'Full Menu', item: `${origin}/#menu` },
-          { '@type': 'ListItem', position: 3, name: 'Special Deals', item: `${origin}/#deals` },
-          { '@type': 'ListItem', position: 4, name: 'About', item: `${origin}/#about` },
-          { '@type': 'ListItem', position: 5, name: 'Contact', item: `${origin}/#contact` },
-        ],
+        itemListElement:
+          activePage === 'home'
+            ? [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` }]
+            : [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name:
+                    activePage === 'menu'
+                      ? 'Full Menu'
+                      : activePage === 'deals'
+                      ? 'Special Deals'
+                      : activePage === 'about'
+                      ? 'About Cheela'
+                      : activePage === 'contact'
+                      ? 'Contact & Branches'
+                      : 'Admin',
+                  item: `${origin}${getPageSeoMeta(activePage).canonicalPath}`,
+                },
+              ],
       },
+      ...deals.map((deal) => ({
+        '@type': 'Product',
+        name: `${deal.title}${deal.subtitle ? ` — ${deal.subtitle}` : ''}`,
+        description: deal.description,
+        brand: { '@type': 'Brand', name: 'Cheela Fusion' },
+        image: deal.image
+          ? deal.image.startsWith('http') || deal.image.startsWith('data:')
+            ? deal.image
+            : `${origin}${deal.image}`
+          : absoluteLogo,
+        offers: {
+          '@type': 'Offer',
+          price: deal.price,
+          priceCurrency: 'PKR',
+          availability: 'https://schema.org/InStock',
+          url: `${origin}/deals`,
+        },
+      })),
     ],
   };
 }
@@ -503,6 +538,14 @@ export function applyHeadSeo(
 
   document.title = meta.title;
 
+  upsertMetaTag(
+    'meta[name="robots"]',
+    'name',
+    'robots',
+    page === 'admin'
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1'
+  );
   upsertMetaTag('meta[name="description"]', 'name', 'description', meta.description);
   upsertMetaTag('meta[name="keywords"]', 'name', 'keywords', meta.keywords);
   upsertMetaTag('meta[property="og:title"]', 'property', 'og:title', meta.title);
@@ -534,7 +577,7 @@ export function applyHeadSeo(
   }
   canonical.setAttribute('href', canonicalUrl);
 
-  const schemaGraph = generateJsonLdGraph(menuItems, deals, origin);
+  const schemaGraph = generateJsonLdGraph(menuItems, deals, origin, page);
   let ldScript = document.getElementById('cheela-jsonld-graph') as HTMLScriptElement | null;
   if (!ldScript) {
     ldScript = document.createElement('script');

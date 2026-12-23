@@ -19,7 +19,8 @@ import {
   loadOrderHistory,
   saveOrderToHistory,
 } from './utils/whatsapp';
-import { applyHeadSeo } from './utils/seo';
+import { applyHeadSeo, getPageSeoMeta } from './utils/seo';
+import { initAnalyticsAndVerification, trackPageView } from './utils/analytics';
 import { Header } from './components/Header';
 import { CinematicHomeExperience } from './components/cinematic/CinematicHomeExperience';
 import {
@@ -109,23 +110,45 @@ function persistActiveTable(table: ActiveTableState | null) {
   }
 }
 
+function resolvePageFromLocation(): PageView {
+  if (typeof window === 'undefined') return 'home';
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  if (path === '/admin' || hash === '#/admin') return 'admin';
+  if (path === '/menu' || hash === '#menu' || hash.startsWith('#menu-share=')) return 'menu';
+  if (path === '/deals' || hash === '#deals') return 'deals';
+  if (path === '/about' || hash === '#about') return 'about';
+  if (path === '/contact' || hash === '#contact') return 'contact';
+  return 'home';
+}
+
+function pageToPathname(page: PageView): string {
+  switch (page) {
+    case 'menu':
+      return '/menu';
+    case 'deals':
+      return '/deals';
+    case 'about':
+      return '/about';
+    case 'contact':
+      return '/contact';
+    case 'admin':
+      return '/admin';
+    case 'home':
+    default:
+      return '/';
+  }
+}
+
 export default function App() {
   const { state: storeState, addWaiterAlert } = useStore();
   const liveMenuItems = storeState.menuItems;
   const liveDeals = storeState.deals;
   const liveHeroImage = storeState.heroImage;
 
-  const [activePage, setActivePage] = useState<PageView>(() => {
-    if (typeof window !== 'undefined') {
-      if (window.location.pathname === '/admin' || window.location.hash === '#/admin') {
-        return 'admin';
-      }
-      if (window.location.hash.startsWith('#menu-share=')) {
-        return 'menu';
-      }
-    }
-    return 'home';
-  });
+  const [activePage, setActivePage] = useState<PageView>(() =>
+    resolvePageFromLocation()
+  );
   const [activeCategory, setActiveCategory] = useState<CategoryId>('pasta');
   const [dietFilter, setDietFilter] = useState<'all' | 'popular' | 'veg' | 'spicy'>('all');
   const [priceSort, setPriceSort] = useState<'default' | 'asc' | 'desc'>('default');
@@ -244,7 +267,13 @@ export default function App() {
   }, [selectedBranchId]);
 
   useEffect(() => {
+    initAnalyticsAndVerification();
+  }, []);
+
+  useEffect(() => {
     applyHeadSeo(activePage, liveMenuItems, liveDeals, liveHeroImage);
+    const meta = getPageSeoMeta(activePage);
+    trackPageView(meta.canonicalPath, meta.title);
   }, [activePage, liveMenuItems, liveDeals, liveHeroImage]);
 
   useEffect(() => {
@@ -253,13 +282,7 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      if (window.location.pathname === '/admin' || window.location.hash === '#/admin') {
-        setActivePage('admin');
-      } else if (window.location.hash.startsWith('#menu-share=')) {
-        setActivePage('menu');
-      } else if (activePage === 'admin') {
-        setActivePage('home');
-      }
+      setActivePage(resolvePageFromLocation());
       const params = new URLSearchParams(window.location.search);
       const tableParam = params.get('table')?.trim();
       const modeParam = (params.get('mode') || '').toLowerCase();
@@ -320,14 +343,13 @@ export default function App() {
   const handleNavigate = (page: PageView) => {
     setActivePage(page);
     if (typeof window !== 'undefined') {
-      const searchSuffix =
+      const basePath = pageToPathname(page);
+      const nextUrl =
         page !== 'admin' && activeTable && orderType === 'dine-in'
-          ? `/?mode=dinein&table=${encodeURIComponent(activeTable.id)}`
-          : page === 'admin'
-          ? '/admin'
-          : '/';
-      if (`${window.location.pathname}${window.location.search}` !== searchSuffix) {
-        window.history.pushState({}, '', searchSuffix);
+          ? `${basePath}?mode=dinein&table=${encodeURIComponent(activeTable.id)}`
+          : basePath;
+      if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+        window.history.pushState({}, '', nextUrl);
       }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -995,6 +1017,50 @@ export default function App() {
                   );
                 })}
               </div>
+
+              {/* Menu Page AEO / GEO Summary & Internal Links */}
+              <section
+                aria-labelledby="menu-ordering-guide-heading"
+                className="mt-12 glass-card-static rounded-[24px] p-6 sm:p-8 text-left space-y-4"
+              >
+                <h2
+                  id="menu-ordering-guide-heading"
+                  className="font-display font-bold text-2xl text-[#111111]"
+                >
+                  Ordering From Cheela Fusion in Faisalabad
+                </h2>
+                <p className="text-sm text-[#38332e] leading-relaxed max-w-3xl">
+                  Every item on this menu is prepared fresh to order across our two Faisalabad
+                  kitchens — <strong>Gatwala Commercial Hub</strong> (Main Sheikhupura Road) and{' '}
+                  <strong>Civil Lines</strong> (Near Sitara Tower, Club Road). We are open{' '}
+                  <strong>{RESTAURANT_INFO.hours}</strong> for Dine In, Takeaway, and Home Delivery
+                  (Rs. {RESTAURANT_INFO.deliveryCharge} flat delivery fee), with direct WhatsApp
+                  ordering at <strong>{RESTAURANT_INFO.whatsappDisplay}</strong>.
+                </p>
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('deals')}
+                    className="btn-yellow-pop h-10 px-4 rounded-full text-xs font-black uppercase tracking-wide cursor-pointer"
+                  >
+                    View Special Deals
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('about')}
+                    className="glass-pill h-10 px-4 rounded-full text-xs font-bold cursor-pointer"
+                  >
+                    About Cheela
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('contact')}
+                    className="glass-pill h-10 px-4 rounded-full text-xs font-bold cursor-pointer"
+                  >
+                    Branches &amp; Contact
+                  </button>
+                </div>
+              </section>
             </div>
           </div>
         )}
@@ -1031,19 +1097,29 @@ export default function App() {
                     Hosting a Gathering or Office Lunch in Faisalabad?
                   </h2>
                   <p className="text-[13.5px] text-[#5c534d] mt-1">
-                    Message our kitchen on WhatsApp for custom group bundles of
-                    10–50 people.
+                    Message our kitchen on WhatsApp ({RESTAURANT_INFO.whatsappDisplay}) for custom
+                    group bundles, or explore all 27 categories on our full menu. Open{' '}
+                    {RESTAURANT_INFO.hours}.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setCheckoutState({ isOpen: true, mode: 'whatsapp' })
-                  }
-                  className="btn-green min-h-[44px] px-6 py-2.5 rounded-full font-semibold text-sm whitespace-nowrap cursor-pointer"
-                >
-                  Order via WhatsApp
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('menu')}
+                    className="glass-pill min-h-[44px] px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wide whitespace-nowrap cursor-pointer"
+                  >
+                    Full Menu
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCheckoutState({ isOpen: true, mode: 'whatsapp' })
+                    }
+                    className="btn-green min-h-[44px] px-6 py-2.5 rounded-full font-semibold text-sm whitespace-nowrap cursor-pointer"
+                  >
+                    Order via WhatsApp
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1054,9 +1130,16 @@ export default function App() {
           <AboutPage
             heroImage={liveHeroImage}
             onExploreMenu={() => handleNavigate('menu')}
+            onViewDeals={() => handleNavigate('deals')}
+            onContact={() => handleNavigate('contact')}
           />
         )}
-        {activePage === 'contact' && <ContactPage />}
+        {activePage === 'contact' && (
+          <ContactPage
+            onExploreMenu={() => handleNavigate('menu')}
+            onViewDeals={() => handleNavigate('deals')}
+          />
+        )}
       </main>
 
       <Footer

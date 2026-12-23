@@ -19,7 +19,9 @@ import { CheelaLogo, HandDrawnUnderline, SubtleSectionDoodle } from './Doodles';
 export const AboutPage: React.FC<{
   heroImage?: string;
   onExploreMenu: () => void;
-}> = ({ heroImage = HERO_PIZZA_IMAGE, onExploreMenu }) => {
+  onViewDeals?: () => void;
+  onContact?: () => void;
+}> = ({ heroImage = HERO_PIZZA_IMAGE, onExploreMenu, onViewDeals, onContact }) => {
   return (
     <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-14 space-y-14">
       {/* Brand Story Split Showcase */}
@@ -202,12 +204,63 @@ export const AboutPage: React.FC<{
           ))}
         </div>
       </section>
+
+      {/* Local Faisalabad Branches & Quick Facts (GEO / AEO) */}
+      <section className="glass-card-static rounded-[24px] p-6 sm:p-8 text-left space-y-4">
+        <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#181412]">
+          Two Faisalabad Kitchens · Open {RESTAURANT_INFO.hours}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {RESTAURANT_INFO.branches.map((b) => (
+            <div
+              key={b.id}
+              className="rounded-2xl bg-white/75 border border-[#111111]/12 p-4 space-y-1"
+            >
+              <h3 className="font-bold text-base text-[#181412]">{b.name}</h3>
+              <p className="text-xs text-[#5c534d]">{b.address}</p>
+              <p className="text-xs font-semibold text-[#15803d]">
+                Delivery: {b.deliveryTime} · Phone/WhatsApp: {b.phone}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2.5 pt-1">
+          <button
+            type="button"
+            onClick={onExploreMenu}
+            className="btn-yellow-pop h-10 px-4 rounded-full text-xs font-black uppercase tracking-wide cursor-pointer"
+          >
+            Browse Full Menu
+          </button>
+          {onViewDeals && (
+            <button
+              type="button"
+              onClick={onViewDeals}
+              className="glass-pill h-10 px-4 rounded-full text-xs font-bold cursor-pointer"
+            >
+              Special Deals
+            </button>
+          )}
+          {onContact && (
+            <button
+              type="button"
+              onClick={onContact}
+              className="glass-pill h-10 px-4 rounded-full text-xs font-bold cursor-pointer"
+            >
+              Contact &amp; Directions
+            </button>
+          )}
+        </div>
+      </section>
     </div>
   );
 };
 
 /* ==================== CONTACT PAGE ==================== */
-export const ContactPage: React.FC = () => {
+export const ContactPage: React.FC<{
+  onExploreMenu?: () => void;
+  onViewDeals?: () => void;
+}> = ({ onExploreMenu, onViewDeals }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
@@ -377,6 +430,55 @@ export const ContactPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Contact Page Quick Answers & Internal Links (AEO / GEO) */}
+      <section className="glass-card-static rounded-2xl p-6 sm:p-8 text-left space-y-4">
+        <h2 className="font-display font-semibold text-2xl text-[#181412]">
+          Delivery, Takeaway &amp; WhatsApp Ordering Guide
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#5c534d]">
+          <div>
+            <h3 className="font-bold text-[#181412] mb-1">Opening Hours</h3>
+            <p>Open Monday to Sunday, {RESTAURANT_INFO.hours}, across both Faisalabad branches.</p>
+          </div>
+          <div>
+            <h3 className="font-bold text-[#181412] mb-1">Home Delivery</h3>
+            <p>
+              Fast delivery across Gatwala Commercial Hub, Civil Lines, and surrounding Faisalabad
+              sectors (Rs. {RESTAURANT_INFO.deliveryCharge} delivery fee).
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold text-[#181412] mb-1">Direct WhatsApp</h3>
+            <p>
+              Message {RESTAURANT_INFO.whatsappDisplay} anytime or build your cart online to send an
+              instant itemized order.
+            </p>
+          </div>
+        </div>
+        {(onExploreMenu || onViewDeals) && (
+          <div className="flex flex-wrap gap-2.5 pt-1">
+            {onExploreMenu && (
+              <button
+                type="button"
+                onClick={onExploreMenu}
+                className="btn-yellow-pop h-10 px-4 rounded-full text-xs font-black uppercase tracking-wide cursor-pointer"
+              >
+                Explore Full Menu
+              </button>
+            )}
+            {onViewDeals && (
+              <button
+                type="button"
+                onClick={onViewDeals}
+                className="glass-pill h-10 px-4 rounded-full text-xs font-bold cursor-pointer"
+              >
+                View Special Deals
+              </button>
+            )}
+          </div>
+        )}
+      </section>
     </div>
   );
 };

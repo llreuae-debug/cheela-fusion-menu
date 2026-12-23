@@ -244,4 +244,14 @@ describe('SEO, AEO & GEO consistency', () => {
     expect(html).not.toContain('Burger Deal (PKR 699)');
     expect(html).not.toContain('Chicken Chow Mein');
   });
+
+  it('lists all 5 clean indexable main routes in public/sitemap.xml', async () => {
+    const fs = await import('fs');
+    const xml = fs.readFileSync('./public/sitemap.xml', 'utf8');
+    expect(xml).toContain('https://cheela-fusion.vercel.app/</loc>');
+    expect(xml).toContain('https://cheela-fusion.vercel.app/menu</loc>');
+    expect(xml).toContain('https://cheela-fusion.vercel.app/deals</loc>');
+    expect(xml).toContain('https://cheela-fusion.vercel.app/about</loc>');
+    expect(xml).toContain('https://cheela-fusion.vercel.app/contact</loc>');
+  });
 });
