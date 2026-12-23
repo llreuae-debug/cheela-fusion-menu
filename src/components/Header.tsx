@@ -78,8 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e0521f] rounded-[14px] cursor-pointer transition-opacity hover:opacity-90"
           aria-label="Cheela – Fusion of Taste Home"
         >
-          <CheelaLogo compact className="md:hidden" />
-          <CheelaLogo className="hidden md:inline-flex" />
+          <CheelaLogo />
         </button>
 
         {/* Center Navigation */}

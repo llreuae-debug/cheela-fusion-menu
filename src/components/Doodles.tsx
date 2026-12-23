@@ -14,11 +14,11 @@ export const CheelaLogo: React.FC<{
   <div className={`inline-flex items-center justify-center select-none ${className}`}>
     <img
       src={BRAND_LOGO_URL}
-      alt="Cheela Fusion — Asian Flavours, Italian Love"
+      alt="Cheela Fusion — Handcrafted Pizzas, Meltz & Loaded Sides"
       className={
         compact
           ? 'h-10 w-auto object-contain drop-shadow-[0_2px_4px_rgba(17,17,17,0.55)]'
-          : 'h-11 md:h-[48px] w-auto object-contain drop-shadow-[0_2px_5px_rgba(17,17,17,0.55)]'
+          : 'h-10 md:h-[48px] w-auto object-contain drop-shadow-[0_2px_5px_rgba(17,17,17,0.55)]'
       }
       draggable={false}
     />
