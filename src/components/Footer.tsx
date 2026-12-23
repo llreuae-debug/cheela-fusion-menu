@@ -169,80 +169,58 @@ export const Footer: React.FC<FooterProps> = ({
       />
 
       <div className="relative z-10 max-w-[1280px] mx-auto cheela-footer-glass overflow-hidden">
-        {/* Top Kinetic Typography Brand Statement */}
-        <div className="px-6 sm:px-8 lg:px-10 pt-8 sm:pt-10 pb-6 border-b border-white/[0.12]">
-          <motion.p
-            initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E8733A] mb-3 text-left"
-          >
-            CHEELA — FUSION OF TASTE · FAISALABAD
-          </motion.p>
+        {/* Top Kinetic Typography + Logo Reveal Video Banner */}
+        <div className="px-6 sm:px-8 lg:px-10 pt-8 sm:pt-10 pb-7 border-b border-white/[0.12]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="lg:col-span-7 text-left space-y-3">
+              <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.26em] text-[#E8733A]">
+                CHEELA — FUSION OF TASTE · FAISALABAD
+              </p>
 
-          <motion.div
-            style={{ x: headlineX }}
-            className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5 text-left will-change-transform"
-            aria-label="Big Flavours. Bold Cravings. Pure Cheela."
-          >
-            {STATEMENT_PARTS.map((part, pIdx) =>
-              part.highlight ? (
-                <span
-                  key={part.text}
-                  className="inline-flex flex-wrap overflow-hidden py-0.5"
-                >
-                  {part.text.split('').map((ch, cIdx) => (
-                    <motion.span
-                      key={`${ch}-${cIdx}`}
-                      initial={
-                        prefersReduced ? false : { opacity: 0, y: '100%' }
-                      }
-                      whileInView={{ opacity: 1, y: '0%' }}
-                      viewport={{ once: true, amount: 0.05 }}
-                      transition={{
-                        duration: 0.55,
-                        delay: 0.24 + cIdx * 0.028,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="font-display font-black uppercase leading-[0.95] tracking-[-0.04em] cheela-footer-kinetic-grad"
-                      style={{ fontSize: 'clamp(1.85rem, 4.4vw, 3.85rem)' }}
-                    >
-                      {ch === ' ' ? '\u00A0' : ch}
-                    </motion.span>
-                  ))}
-                </span>
-              ) : (
-                <span
-                  key={part.text}
-                  className="inline-flex overflow-hidden py-0.5"
-                >
-                  <motion.span
-                    initial={
-                      prefersReduced
-                        ? false
-                        : { opacity: 0, y: '100%', letterSpacing: '0.04em' }
-                    }
-                    whileInView={{
-                      opacity: 1,
-                      y: '0%',
-                      letterSpacing: '-0.04em',
-                    }}
-                    viewport={{ once: true, amount: 0.05 }}
-                    transition={{
-                      duration: 0.68,
-                      delay: pIdx * 0.12,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="font-display font-black uppercase leading-[0.95] text-[#FFFFFF]"
-                    style={{ fontSize: 'clamp(1.85rem, 4.4vw, 3.85rem)' }}
+              <motion.div
+                style={{ x: headlineX }}
+                className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1 will-change-transform"
+                aria-label="Big Flavours. Bold Cravings. Pure Cheela."
+              >
+                {STATEMENT_PARTS.map((part) => (
+                  <span
+                    key={part.text}
+                    className={`font-display font-black uppercase leading-[0.96] tracking-[-0.04em] ${
+                      part.highlight
+                        ? 'cheela-footer-kinetic-grad'
+                        : 'text-[#FFFFFF]'
+                    }`}
+                    style={{ fontSize: 'clamp(1.85rem, 4vw, 3.45rem)' }}
                   >
                     {part.text}
-                  </motion.span>
-                </span>
-              )
-            )}
-          </motion.div>
+                  </span>
+                ))}
+              </motion.div>
+
+              <p className="text-sm sm:text-[15px] text-[#B8B8B8] max-w-xl leading-relaxed">
+                Handcrafted Pizzas, Crispy Meltz &amp; Loaded Sides · {RESTAURANT_INFO.hours}
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative aspect-video w-full rounded-[20px] overflow-hidden border border-white/[0.2] bg-[#0A0A0B] shadow-[0_18px_48px_rgba(0,0,0,0.5)]">
+                <video
+                  src="/assets/cheela-logo-reveal.mp4"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="Cheela Fusion logo reveal animation"
+                  className="w-full h-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[20px] ring-1 ring-inset ring-white/15"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Main 4-Column Responsive Grid */}
