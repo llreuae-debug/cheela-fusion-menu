@@ -9,7 +9,9 @@ import {
   searchMenuItems,
   updateCartItemQuantity,
 } from '../utils/cartLogic';
-import { CartItem, CategoryId, MenuItem } from '../data/menuData';
+import { CartItem, CategoryId, CHINESE_SPECIALTIES_ITEMS, MenuItem } from '../data/menuData';
+import { calculatePersonsPrice } from '../utils/personsPricing';
+import { buildWhatsAppOrderMessage, calculateOrderTotals } from '../utils/whatsapp';
 
 const EXPECTED_CATEGORY_NAMES = [
   'Pasta',
@@ -253,5 +255,71 @@ describe('SEO, AEO & GEO consistency', () => {
     expect(xml).toContain('https://cheela-fusion.vercel.app/deals</loc>');
     expect(xml).toContain('https://cheela-fusion.vercel.app/about</loc>');
     expect(xml).toContain('https://cheela-fusion.vercel.app/contact</loc>');
+  });
+});
+
+describe('Chinese Specialties dynamic persons pricing (1–6 persons)', () => {
+  it('includes all 10 Chinese Specialties defaulting to 1 Person', () => {
+    expect(CHINESE_SPECIALTIES_ITEMS.length).toBe(10);
+    for (const item of CHINESE_SPECIALTIES_ITEMS) {
+      expect(item.personsPricing?.enabled).toBe(true);
+      expect(item.personsPricing?.defaultPersons).toBe(1);
+      expect(item.personsPricing?.minPersons).toBe(1);
+      expect(item.personsPricing?.maxPersons).toBe(6);
+      expect(item.image).toBeTruthy();
+    }
+  });
+
+  it('calculates exact rounded PKR prices for Chicken Chow Mein (2P base Rs. 1,299)', () => {
+    const chowMein = CHINESE_SPECIALTIES_ITEMS.find((i) => i.id === 'chicken-chow-mein')!;
+    const cfg = chowMein.personsPricing!;
+    expect(calculatePersonsPrice(cfg, 1)).toBe(650);
+    expect(calculatePersonsPrice(cfg, 2)).toBe(1299);
+    expect(calculatePersonsPrice(cfg, 3)).toBe(1949);
+    expect(calculatePersonsPrice(cfg, 4)).toBe(2598);
+    expect(calculatePersonsPrice(cfg, 5)).toBe(3248);
+    expect(calculatePersonsPrice(cfg, 6)).toBe(3897);
+  });
+
+  it('respects admin custom serving overrides and multiplies persons price × cart quantity', () => {
+    const cfg = {
+      enabled: true,
+      baseTwoPersonPrice: 1299,
+      minPersons: 1,
+      maxPersons: 6,
+      defaultPersons: 1,
+      customPrices: { 3: 1900 },
+    };
+    expect(calculatePersonsPrice(cfg, 3)).toBe(1900);
+
+    const cart: CartItem[] = [
+      {
+        cartId: 'chicken-chow-mein:persons-3::',
+        type: 'product',
+        itemId: 'chicken-chow-mein',
+        name: 'Chicken Chow Mein',
+        variantLabel: '3 Persons',
+        unitPrice: 1949,
+        quantity: 2,
+        artKey: 'chinese-specialties-chicken-chow-mein',
+        selectedPersons: 3,
+        pricePerPerson: 650,
+      },
+    ];
+    const totals = calculateOrderTotals(cart, 'takeaway');
+    expect(totals.subtotal).toBe(1949 * 2);
+    expect(totals.total).toBe(3898);
+
+    const msg = buildWhatsAppOrderMessage({
+      items: cart,
+      subtotal: totals.subtotal,
+      deliveryCharge: 0,
+      total: totals.total,
+      orderType: 'takeaway',
+    });
+    expect(msg).toContain('1. Chicken Chow Mein');
+    expect(msg).toContain('Persons: 3');
+    expect(msg).toContain('Quantity: 2');
+    expect(msg).toContain('Price: Rs. 3,898');
   });
 });

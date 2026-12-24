@@ -20,8 +20,9 @@ import {
   SpiceLevel,
   VALUE_DEALS,
 } from '../data/menuData';
+import { calculatePersonsPrice, PersonsPricingConfig } from '../utils/personsPricing';
 
-export const STUDIO_STORE_KEY = 'cheela_fusion_store_v7_portion_photos';
+export const STUDIO_STORE_KEY = 'cheela_fusion_store_v8_chinese_persons';
 export const TABLES_STORE_KEY = 'cheela_fusion_tables_v1';
 export const WAITER_ALERTS_KEY = 'cheela_fusion_waiter_alerts_v1';
 
@@ -32,6 +33,7 @@ const LEGACY_KEYS = [
   'cheela_fusion_store_v4_sizes',
   'cheela_fusion_store_v5_exact_photos',
   'cheela_fusion_store_v6_verified_images',
+  'cheela_fusion_store_v7_portion_photos',
   'cheela_custom_draft_v1',
   'cheela_custom_bag_v1',
 ];
@@ -61,6 +63,7 @@ export interface UnifiedStudioProduct {
   artKey?: string;
   available: boolean;
   variantId?: string;
+  personsPricing?: PersonsPricingConfig;
 }
 
 export type TableZone =
@@ -156,6 +159,7 @@ export interface UpsertProductPayload {
   imageSurface?: ImageSurface;
   artKey?: string;
   available: boolean;
+  personsPricing?: PersonsPricingConfig;
 }
 
 type StudioAction =
@@ -295,6 +299,7 @@ function studioReducer(state: StudioState, action: StudioAction): StudioState {
           artKey: p.artKey || existing.artKey,
           variants: updatedVariants,
           defaultVariantId: defVarId,
+          personsPricing: p.personsPricing,
         };
         return { ...state, menuItems: next };
       }
@@ -335,6 +340,7 @@ function studioReducer(state: StudioState, action: StudioAction): StudioState {
             : undefined,
         spicyLevel: p.spiceLevel,
         prepTime: '15–20 min',
+        personsPricing: p.personsPricing,
       };
       return { ...state, menuItems: [newMenuItem, ...state.menuItems] };
     }
@@ -735,9 +741,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
         category: item.category,
         categoryLabel: getCategoryLabel(item.category),
         description: item.description,
-        price: defVar?.price ?? 0,
+        price:
+          item.personsPricing?.enabled
+            ? calculatePersonsPrice(item.personsPricing, item.personsPricing.defaultPersons || 1)
+            : defVar?.price ?? 0,
         variants: item.variants,
         defaultVariantId: item.defaultVariantId,
+        personsPricing: item.personsPricing,
         compareAtPrice: item.compareAtPrice,
         spiceLevel: (item.spicyLevel ?? 1) as SpiceLevel,
         dietaryTags: Array.from(tags),

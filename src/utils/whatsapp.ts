@@ -98,13 +98,20 @@ export function buildWhatsAppOrderMessage(params: {
   if (items.length === 0) {
     lines.push('Hi Cheela Fusion! I would like to place an order. Please share today’s specials.');
   } else {
-    items.forEach((item) => {
+    items.forEach((item, idx) => {
       const addonSum = (item.addons || []).reduce((s, a) => s + a.price, 0);
       const unitWithAddons = item.unitPrice + addonSum;
       const lineTotal = unitWithAddons * item.quantity;
-      lines.push(
-        `${item.quantity}x ${item.name} (${item.variantLabel}) — ${formatPKR(lineTotal)}`
-      );
+      if (item.selectedPersons) {
+        lines.push(`${idx + 1}. ${item.name}`);
+        lines.push(`   Persons: ${item.selectedPersons}`);
+        lines.push(`   Quantity: ${item.quantity}`);
+        lines.push(`   Price: ${formatPKR(lineTotal)}`);
+      } else {
+        lines.push(
+          `${idx + 1}. ${item.quantity}x ${item.name} (${item.variantLabel}) — ${formatPKR(lineTotal)}`
+        );
+      }
       if (item.selectedFlavors && item.selectedFlavors.length > 0) {
         lines.push(`   Flavours: ${item.selectedFlavors.join(', ')}`);
       }

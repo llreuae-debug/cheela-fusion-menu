@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Save, Sparkles, Camera, Upload, Trash2, Image as ImageIcon, Loader2 } from 'lucide-react';
+import { X, Save, Sparkles, Camera, Upload, Trash2, Image as ImageIcon, Loader2, Users } from 'lucide-react';
 import {
   CATEGORIES,
   CategoryId,
@@ -15,6 +15,11 @@ import {
   UnifiedStudioProduct,
   UpsertProductPayload,
 } from '../../context/StoreContext';
+import {
+  buildPersonsPriceTable,
+  calculatePersonsPrice,
+  PersonsPricingConfig,
+} from '../../utils/personsPricing';
 import { compressImageFile, formatFileSize } from '../../utils/imageUpload';
 import { DishArtwork } from '../Doodles';
 
@@ -69,6 +74,11 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   const [uploadMeta, setUploadMeta] = useState('');
   const [uploadError, setUploadError] = useState('');
   const [available, setAvailable] = useState(true);
+  const [personsEnabled, setPersonsEnabled] = useState(false);
+  const [baseTwoPersonPrice, setBaseTwoPersonPrice] = useState('1299');
+  const [minPersons, setMinPersons] = useState('1');
+  const [maxPersons, setMaxPersons] = useState('6');
+  const [customPersonsPrices, setCustomPersonsPrices] = useState<Record<number, string>>({});
   const [validationError, setValidationError] = useState('');
 
   useEffect(() => {
@@ -92,6 +102,23 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       setImagePosition(initialProduct.imagePosition || 'center');
       setImageSurface(initialProduct.imageSurface || 'dark');
       setAvailable(initialProduct.available);
+      if (initialProduct.personsPricing) {
+        setPersonsEnabled(Boolean(initialProduct.personsPricing.enabled));
+        setBaseTwoPersonPrice(String(initialProduct.personsPricing.baseTwoPersonPrice));
+        setMinPersons(String(initialProduct.personsPricing.minPersons || 1));
+        setMaxPersons(String(initialProduct.personsPricing.maxPersons || 6));
+        const mapped: Record<number, string> = {};
+        Object.entries(initialProduct.personsPricing.customPrices || {}).forEach(([k, v]) => {
+          if (v > 0) mapped[Number(k)] = String(v);
+        });
+        setCustomPersonsPrices(mapped);
+      } else {
+        setPersonsEnabled(false);
+        setBaseTwoPersonPrice(String(Math.round(initialProduct.price * 2)));
+        setMinPersons('1');
+        setMaxPersons('6');
+        setCustomPersonsPrices({});
+      }
     } else {
       setName('');
       setCategory('pasta');
@@ -109,6 +136,11 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       setImagePosition('center');
       setImageSurface('dark');
       setAvailable(true);
+      setPersonsEnabled(false);
+      setBaseTwoPersonPrice('1299');
+      setMinPersons('1');
+      setMaxPersons('6');
+      setCustomPersonsPrices({});
     }
     setUploadMeta('');
     setUploadError('');
@@ -183,10 +215,35 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       ? Number(compareAtPrice)
       : undefined;
 
-    const finalVariants: ProductVariant[] =
-      variants.length > 1
-        ? variants
-        : [{ id: variants[0]?.id || 'std', label: variants[0]?.label || 'Standard', shortLabel: variants[0]?.shortLabel || 'Standard', price: Math.round(numericPrice) }];
+    let builtPersonsPricing: PersonsPricingConfig | undefined;
+    if (personsEnabled) {
+      const base2p = Math.max(1, Math.round(Number(baseTwoPersonPrice) || numericPrice * 2));
+      const minP = Math.max(1, Math.min(6, Math.round(Number(minPersons) || 1)));
+      const maxP = Math.max(minP, Math.min(12, Math.round(Number(maxPersons) || 6)));
+      const parsedCustom: Record<number, number> = {};
+      Object.entries(customPersonsPrices).forEach(([k, val]) => {
+        const num = Number(val);
+        if (!Number.isNaN(num) && num > 0) parsedCustom[Number(k)] = Math.round(num);
+      });
+      builtPersonsPricing = {
+        enabled: true,
+        baseTwoPersonPrice: base2p,
+        minPersons: minP,
+        maxPersons: maxP,
+        defaultPersons: minP,
+        customPrices: Object.keys(parsedCustom).length > 0 ? parsedCustom : undefined,
+      };
+    }
+
+    const effectivePrice = builtPersonsPricing
+      ? calculatePersonsPrice(builtPersonsPricing, builtPersonsPricing.defaultPersons)
+      : Math.round(numericPrice);
+
+    const finalVariants: ProductVariant[] = builtPersonsPricing
+      ? [{ id: `persons-${builtPersonsPricing.defaultPersons}`, label: `${builtPersonsPricing.defaultPersons === 1 ? '1 Person' : `${builtPersonsPricing.defaultPersons} Persons`}`, shortLabel: `${builtPersonsPricing.defaultPersons === 1 ? '1 Person' : `${builtPersonsPricing.defaultPersons} Persons`}`, price: effectivePrice }]
+      : variants.length > 1
+      ? variants
+      : [{ id: variants[0]?.id || 'std', label: variants[0]?.label || 'Standard', shortLabel: variants[0]?.shortLabel || 'Standard', price: effectivePrice }];
 
     const trimmedImg = image.trim() || initialProduct?.image || undefined;
     const nextSurface: ImageSurface = trimmedImg
@@ -203,11 +260,13 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       description:
         description.trim() ||
         'Freshly prepared at Cheela Fusion.',
-      price: Math.round(numericPrice),
+      price: effectivePrice,
       variants: finalVariants,
-      defaultVariantId: initialProduct?.defaultVariantId || finalVariants[0].id,
+      defaultVariantId: builtPersonsPricing
+        ? finalVariants[0].id
+        : initialProduct?.defaultVariantId || finalVariants[0].id,
       compareAtPrice:
-        parsedCompare && parsedCompare > numericPrice
+        parsedCompare && parsedCompare > effectivePrice
           ? Math.round(parsedCompare)
           : undefined,
       spiceLevel,
@@ -223,6 +282,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
       imageSurface: nextSurface,
       artKey: initialProduct?.artKey,
       available,
+      personsPricing: builtPersonsPricing,
     });
     onClose();
   };
@@ -692,6 +752,121 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Dynamic Serving / Persons Pricing Configuration */}
+          <div className="glass-card-sm rounded-2xl p-4 space-y-3 border border-[#FFD400]/50">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Users className="w-4 h-4 text-[#c64112]" />
+                <div>
+                  <p className="text-xs font-black uppercase tracking-wider text-[#111111]">
+                    Dynamic Persons Pricing (1–6 Persons)
+                  </p>
+                  <p className="text-[11px] text-[#5c534d]">
+                    Auto-calculates from 2-person base price (default starts at 1 person).
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPersonsEnabled((v) => !v)}
+                aria-pressed={personsEnabled}
+                className={`min-h-[34px] px-3 rounded-xl border text-xs font-black cursor-pointer ${
+                  personsEnabled
+                    ? 'bg-[#00C48C]/25 text-[#15803d] border-[#00C48C]/60'
+                    : 'bg-[#f4efe9] text-[#3a322d] border-[#e2d8cc]'
+                }`}
+              >
+                {personsEnabled ? '✓ Enabled' : 'Disabled'}
+              </button>
+            </div>
+
+            {personsEnabled && (
+              <div className="space-y-3 pt-1">
+                <div className="grid grid-cols-3 gap-2.5">
+                  <div>
+                    <label className="block text-[10.5px] font-black uppercase text-[#5c534d] mb-1">
+                      2-Person Base (Rs.)
+                    </label>
+                    <input
+                      type="number"
+                      min={100}
+                      value={baseTwoPersonPrice}
+                      onChange={(e) => setBaseTwoPersonPrice(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl glass-input text-sm font-bold tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10.5px] font-black uppercase text-[#5c534d] mb-1">
+                      Min Persons
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={6}
+                      value={minPersons}
+                      onChange={(e) => setMinPersons(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl glass-input text-sm font-bold tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10.5px] font-black uppercase text-[#5c534d] mb-1">
+                      Max Persons
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={12}
+                      value={maxPersons}
+                      onChange={(e) => setMaxPersons(e.target.value)}
+                      className="w-full h-10 px-3 rounded-xl glass-input text-sm font-bold tabular-nums"
+                    />
+                  </div>
+                </div>
+
+                {/* Live Calculated Table + Optional Custom Override per Serving */}
+                <div className="space-y-1.5">
+                  <span className="block text-[10.5px] font-black uppercase text-[#5c534d]">
+                    Live Serving Prices (Optional Custom Override per Size)
+                  </span>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {buildPersonsPriceTable({
+                      enabled: true,
+                      baseTwoPersonPrice: Math.max(1, Number(baseTwoPersonPrice) || 1299),
+                      minPersons: Math.max(1, Number(minPersons) || 1),
+                      maxPersons: Math.max(1, Math.min(12, Number(maxPersons) || 6)),
+                      defaultPersons: 1,
+                    }).map((row) => (
+                      <div
+                        key={row.persons}
+                        className="rounded-xl bg-white border border-[#e2d8cc] p-2 space-y-1"
+                      >
+                        <div className="flex items-center justify-between text-[11px] font-bold">
+                          <span>{row.label}</span>
+                          <span className="text-[#c64112] tabular-nums">
+                            Rs. {row.price.toLocaleString('en-PK')}
+                          </span>
+                        </div>
+                        <input
+                          type="number"
+                          min={0}
+                          placeholder={`Auto (${row.price})`}
+                          value={customPersonsPrices[row.persons] || ''}
+                          onChange={(e) =>
+                            setCustomPersonsPrices((prev) => ({
+                              ...prev,
+                              [row.persons]: e.target.value,
+                            }))
+                          }
+                          className="w-full h-8 px-2 rounded-lg bg-[#fffdf5] border border-[#d5ccc2] text-[11px] font-bold tabular-nums"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Submit Actions */}

@@ -204,7 +204,13 @@ const CartInner: React.FC<CartContentProps> = ({
                       {item.name}
                     </h4>
                     <p className="text-[12px] font-medium text-[#4a413b] truncate mt-0.5">
-                      {item.variantLabel}
+                      {item.selectedPersons
+                        ? `Persons: ${item.selectedPersons}${
+                            item.pricePerPerson
+                              ? ` · ${formatPKR(item.pricePerPerson)}/person`
+                              : ''
+                          }`
+                        : item.variantLabel}
                     </p>
                     {item.selectedFlavors && item.selectedFlavors.length > 0 && (
                       <p className="text-[11px] text-[#c64112] font-semibold mt-0.5 leading-snug">

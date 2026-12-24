@@ -21,6 +21,7 @@ import {
 } from './utils/whatsapp';
 import { applyHeadSeo, getPageSeoMeta } from './utils/seo';
 import { initAnalyticsAndVerification, trackPageView } from './utils/analytics';
+import { calculatePersonsPrice, getPricePerPerson } from './utils/personsPricing';
 import { Header } from './components/Header';
 import { CinematicHomeExperience } from './components/cinematic/CinematicHomeExperience';
 import {
@@ -149,7 +150,7 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageView>(() =>
     resolvePageFromLocation()
   );
-  const [activeCategory, setActiveCategory] = useState<CategoryId>('pasta');
+  const [activeCategory, setActiveCategory] = useState<CategoryId>('chinese-specialties');
   const [dietFilter, setDietFilter] = useState<'all' | 'popular' | 'veg' | 'spicy'>('all');
   const [priceSort, setPriceSort] = useState<'default' | 'asc' | 'desc'>('default');
   const [menuSearchQuery, setMenuSearchQuery] = useState('');
@@ -461,14 +462,42 @@ export default function App() {
     variantId: string,
     quantity: number,
     addons: AddonOption[] = [],
-    note = ''
+    note = '',
+    selectedPersons?: number
   ) => {
+    const personsConfig = item.personsPricing?.enabled ? item.personsPricing : null;
+    const resolvedPersons = personsConfig
+      ? Math.max(
+          personsConfig.minPersons,
+          Math.min(
+            personsConfig.maxPersons,
+            selectedPersons ??
+              (variantId.startsWith('persons-')
+                ? Number(variantId.replace('persons-', '')) || personsConfig.defaultPersons
+                : personsConfig.defaultPersons)
+          )
+        )
+      : undefined;
+
     const variant = item.variants.find((v) => v.id === variantId) || item.variants[0];
+    const resolvedVariantId = resolvedPersons ? `persons-${resolvedPersons}` : variant.id;
+    const resolvedVariantLabel = resolvedPersons
+      ? resolvedPersons === 1
+        ? '1 Person'
+        : `${resolvedPersons} Persons`
+      : variant.label;
+    const resolvedUnitPrice =
+      personsConfig && resolvedPersons
+        ? calculatePersonsPrice(personsConfig, resolvedPersons)
+        : variant.price;
+    const resolvedPerPerson =
+      personsConfig ? Math.round(getPricePerPerson(personsConfig)) : undefined;
+
     const addonKey = addons
       .map((a) => a.id)
       .sort()
       .join(',');
-    const cartId = `${item.id}:${variant.id}:${addonKey}:${note}`;
+    const cartId = `${item.id}:${resolvedVariantId}:${addonKey}:${note}`;
 
     setCart((prev) => {
       const idx = prev.findIndex((c) => c.cartId === cartId);
@@ -484,8 +513,8 @@ export default function App() {
           type: 'product',
           itemId: item.id,
           name: item.name,
-          variantLabel: variant.label,
-          unitPrice: variant.price,
+          variantLabel: resolvedVariantLabel,
+          unitPrice: resolvedUnitPrice,
           quantity,
           image: item.image,
           imagePosition: item.imagePosition,
@@ -493,10 +522,13 @@ export default function App() {
           artKey: item.artKey,
           addons: addons.length > 0 ? addons : undefined,
           note: note || undefined,
+          selectedPersons: resolvedPersons,
+          pricePerPerson: resolvedPerPerson,
         },
       ];
     });
-    showToast(`Added ${quantity}× ${item.name} to your cart`);
+    const servingSuffix = resolvedPersons ? ` (${resolvedVariantLabel})` : '';
+    showToast(`Added ${quantity}× ${item.name}${servingSuffix} to your cart`);
   };
 
   const addDealToCart = (deal: DealItem, selectedFlavors: string[] = []) => {
@@ -797,7 +829,9 @@ export default function App() {
                         key={item.id}
                         item={item}
                         getVariantCartQty={getProductCartQty}
-                        onAddToCart={(it, vid, q) => addProductToCart(it, vid, q)}
+                        onAddToCart={(it, vid, q, sp) =>
+                          addProductToCart(it, vid, q, [], '', sp)
+                        }
                         onUpdateCartQuantity={handleCardCartDelta}
                         onOpenDetail={(it, vid) =>
                           setDetailTarget({ item: it, variantId: vid })
@@ -1005,7 +1039,9 @@ export default function App() {
                             key={item.id}
                             item={item}
                             getVariantCartQty={getProductCartQty}
-                            onAddToCart={(it, vid, qty) => addProductToCart(it, vid, qty)}
+                            onAddToCart={(it, vid, qty, sp) =>
+                              addProductToCart(it, vid, qty, [], '', sp)
+                            }
                             onUpdateCartQuantity={handleCardCartDelta}
                             onOpenDetail={(it, vid) =>
                               setDetailTarget({ item: it, variantId: vid })

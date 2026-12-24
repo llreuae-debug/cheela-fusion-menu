@@ -1,4 +1,12 @@
 import menuJson from './menu.json';
+import { calculatePersonsPrice, PersonsPricingConfig } from '../utils/personsPricing';
+
+import chineseChowMeinImg from '../assets/images/chinese_chow_mein_1797620311950.jpg';
+import chineseManchurianImg from '../assets/images/chinese_manchurian_rice_1797621686385.jpg';
+import chineseKungPaoImg from '../assets/images/chinese_kung_pao_1797629380716.jpg';
+import chineseChilliDryImg from '../assets/images/chinese_chilli_dry.jpg';
+import chineseBlackPepperImg from '../assets/images/chinese_black_pepper.jpg';
+import chineseCashewNutsImg from '../assets/images/chinese_cashew_nuts.jpg';
 
 import heroPizzaImg from '../assets/images/hero_pizza_pull_1797620310137.jpg';
 import pastaAlfredoImg from '../assets/images/pasta_creamy_alfredo_1797620880704.jpg';
@@ -54,6 +62,7 @@ import dipsTrioImg from '../assets/images/dips_sauces_trio.jpg';
 import drinksSodaImg from '../assets/images/drinks_chilled_soda.jpg';
 
 export type CategoryId =
+  | 'chinese-specialties'
   | 'pasta'
   | 'classic-flavors'
   | 'favorite-flavors'
@@ -183,6 +192,7 @@ export interface MenuItem {
   prepTime: string;
   serves?: string;
   addons?: AddonOption[];
+  personsPricing?: PersonsPricingConfig;
 }
 
 export interface DealItem {
@@ -219,6 +229,8 @@ export interface CartItem {
   addons?: AddonOption[];
   note?: string;
   selectedFlavors?: string[];
+  selectedPersons?: number;
+  pricePerPerson?: number;
 }
 
 export interface OrderRecord {
@@ -280,6 +292,12 @@ export const RESTAURANT_INFO = {
 export const HERO_PIZZA_IMAGE = heroPizzaImg;
 
 export const PHOTO_ASSETS: Record<string, string> = {
+  chinese_chow_mein: chineseChowMeinImg,
+  chinese_manchurian: chineseManchurianImg,
+  chinese_kung_pao: chineseKungPaoImg,
+  chinese_chilli_dry: chineseChilliDryImg,
+  chinese_black_pepper: chineseBlackPepperImg,
+  chinese_cashew_nuts: chineseCashewNutsImg,
   hero_pizza: heroPizzaImg,
   pasta_alfredo: pastaAlfredoImg,
   pasta_red: pastaRedImg,
@@ -344,6 +362,8 @@ export interface CategoryMeta {
 }
 
 const CATEGORY_TAGLINES: Record<CategoryId, string> = {
+  'chinese-specialties':
+    'Wok-tossed Chinese favourites with dynamic 1–6 persons serving selection.',
   pasta: 'Rich creamy and spiced red-sauce oven-baked pastas.',
   'classic-flavors': 'Everyday crowd-favourite pizza flavours baked fresh.',
   'favorite-flavors': 'Bold signature creations from Peri Peri to Tex-Mex.',
@@ -391,23 +411,190 @@ interface RawJsonCategory {
 
 const rawCategories = menuJson.categories as RawJsonCategory[];
 
-export const CATEGORIES: CategoryMeta[] = rawCategories.map((cat) => ({
-  id: cat.id,
-  label: cat.name,
-  heading: cat.name,
-  tagline: CATEGORY_TAGLINES[cat.id] || `Freshly prepared ${cat.name} at Cheela Fusion.`,
-}));
-
-export const CATEGORY_COVER_PHOTOS: Record<CategoryId, string> = rawCategories.reduce(
-  (acc, cat) => {
-    const firstImgKey = cat.items[0]?.image;
-    acc[cat.id] = PHOTO_ASSETS[firstImgKey] || heroPizzaImg;
-    return acc;
+const CHINESE_SPECIALTY_DEFS: {
+  id: string;
+  name: string;
+  description: string;
+  baseTwoPersonPrice: number;
+  image: string;
+  badges?: ItemBadge[];
+  spicyLevel?: SpiceLevel;
+}[] = [
+  {
+    id: 'chicken-chow-mein',
+    name: 'Chicken Chow Mein',
+    description:
+      'Delicious stir-fried noodles with tender chicken, crisp vegetables, and signature Chinese wok sauces.',
+    baseTwoPersonPrice: 1299,
+    image: chineseChowMeinImg,
+    badges: ['best_seller'],
+    spicyLevel: 1,
   },
-  {} as Record<CategoryId, string>
-);
+  {
+    id: 'chicken-manchurian-rice',
+    name: 'Chicken Manchurian with Egg Fried Rice',
+    description:
+      'Juicy chicken tossed in tangy garlic-tomato Manchurian gravy served alongside fragrant egg fried rice.',
+    baseTwoPersonPrice: 1499,
+    image: chineseManchurianImg,
+    badges: ['best_seller'],
+    spicyLevel: 1,
+  },
+  {
+    id: 'kung-pao-chicken',
+    name: 'Kung Pao Chicken with Egg Fried Rice',
+    description:
+      'High-flame wok chicken with roasted peanuts, bell peppers, dried chillies, and egg fried rice.',
+    baseTwoPersonPrice: 1560,
+    image: chineseKungPaoImg,
+    badges: ['hot'],
+    spicyLevel: 2,
+  },
+  {
+    id: 'chicken-chilli-dry',
+    name: 'Chicken Chilli Dry with Egg Fried Rice',
+    description:
+      'Crispy julienne chicken seared with green chillies, ginger, garlic, and savoury soy glaze over fried rice.',
+    baseTwoPersonPrice: 1560,
+    image: chineseChilliDryImg,
+    badges: ['hot'],
+    spicyLevel: 2,
+  },
+  {
+    id: 'chicken-black-pepper',
+    name: 'Chicken Black Pepper with Egg Fried Rice',
+    description:
+      'Velvety wok-tossed chicken coated in freshly cracked black pepper sauce with crunchy veggies and fried rice.',
+    baseTwoPersonPrice: 1560,
+    image: chineseBlackPepperImg,
+    spicyLevel: 1,
+  },
+  {
+    id: 'chicken-cashew-nuts',
+    name: 'Chicken Cashew Nuts with Egg Fried Rice',
+    description:
+      'Tender chicken stir-fried with golden roasted cashews, crisp vegetables, and light oyster-soy glaze.',
+    baseTwoPersonPrice: 1780,
+    image: chineseCashewNutsImg,
+    badges: ['new'],
+    spicyLevel: 0,
+  },
+  {
+    id: 'szechuan-chicken',
+    name: 'Szechuan Chicken with Egg Fried Rice',
+    description:
+      'Fiery Szechuan-style chicken wok-seared with aromatic chillies, capsicum, and steamed egg fried rice.',
+    baseTwoPersonPrice: 1599,
+    image: chineseChilliDryImg,
+    badges: ['hot'],
+    spicyLevel: 3,
+  },
+  {
+    id: 'sweet-sour-chicken',
+    name: 'Sweet & Sour Chicken with Egg Fried Rice',
+    description:
+      'Golden crispy chicken glazed in bright sweet-and-sour pineapple sauce paired with fluffy egg fried rice.',
+    baseTwoPersonPrice: 1499,
+    image: chineseManchurianImg,
+    spicyLevel: 0,
+  },
+  {
+    id: 'chicken-shashlik',
+    name: 'Chicken Shashlik with Egg Fried Rice',
+    description:
+      'Char-seared chicken cubes with tomatoes, onions, and bell peppers in rich tangy shashlik gravy.',
+    baseTwoPersonPrice: 1550,
+    image: chineseKungPaoImg,
+    spicyLevel: 1,
+  },
+  {
+    id: 'cheela-special-fried-rice',
+    name: 'Cheela Special Fried Rice & Stir-Fry',
+    description:
+      'Wok-fired golden egg fried rice loaded with seasoned chicken, spring onions, and house stir-fry drizzle.',
+    baseTwoPersonPrice: 1399,
+    image: chineseBlackPepperImg,
+    badges: ['best_seller'],
+    spicyLevel: 1,
+  },
+];
 
-export const MENU_ITEMS: MenuItem[] = rawCategories.flatMap((cat) =>
+export const CHINESE_SPECIALTIES_ITEMS: MenuItem[] = CHINESE_SPECIALTY_DEFS.map((d) => {
+  const personsPricing: PersonsPricingConfig = {
+    enabled: true,
+    baseTwoPersonPrice: d.baseTwoPersonPrice,
+    minPersons: 1,
+    maxPersons: 6,
+    defaultPersons: 1,
+  };
+  const onePersonPrice = calculatePersonsPrice(personsPricing, 1);
+  return {
+    id: d.id,
+    name: d.name,
+    category: 'chinese-specialties',
+    description: d.description,
+    image: d.image,
+    imagePosition: 'center',
+    imageSurface: 'dark',
+    artKey: `chinese-specialties-${d.id}`,
+    variants: [
+      {
+        id: 'persons-1',
+        label: '1 Person',
+        shortLabel: '1 Person',
+        price: onePersonPrice,
+      },
+    ],
+    defaultVariantId: 'persons-1',
+    available: true,
+    badges: d.badges || [],
+    dietaryTags: d.badges?.includes('best_seller') ? ['Bestseller'] : [],
+    popular: Boolean(d.badges?.includes('best_seller')),
+    featured: true,
+    badge: d.badges?.includes('best_seller')
+      ? 'Best Seller'
+      : d.badges?.includes('hot')
+      ? 'Hot'
+      : d.badges?.includes('new')
+      ? 'New'
+      : undefined,
+    spicyLevel: d.spicyLevel ?? 1,
+    prepTime: '18–22 min',
+    serves: '1–6 Persons',
+    personsPricing,
+  };
+});
+
+export const CATEGORIES: CategoryMeta[] = [
+  {
+    id: 'chinese-specialties',
+    label: 'Chinese Specialties',
+    heading: 'Chinese Specialties',
+    tagline: CATEGORY_TAGLINES['chinese-specialties'],
+  },
+  ...rawCategories.map((cat) => ({
+    id: cat.id,
+    label: cat.name,
+    heading: cat.name,
+    tagline: CATEGORY_TAGLINES[cat.id] || `Freshly prepared ${cat.name} at Cheela Fusion.`,
+  })),
+];
+
+export const CATEGORY_COVER_PHOTOS: Record<CategoryId, string> = {
+  ...rawCategories.reduce(
+    (acc, cat) => {
+      const firstImgKey = cat.items[0]?.image;
+      acc[cat.id] = PHOTO_ASSETS[firstImgKey] || heroPizzaImg;
+      return acc;
+    },
+    {} as Record<CategoryId, string>
+  ),
+  'chinese-specialties': chineseChowMeinImg,
+};
+
+export const MENU_ITEMS: MenuItem[] = [
+  ...CHINESE_SPECIALTIES_ITEMS,
+  ...rawCategories.flatMap((cat) =>
   cat.items.map((item) => {
     const badges: ItemBadge[] = item.badges || [];
     const isHot = badges.includes('hot');
@@ -482,7 +669,8 @@ export const MENU_ITEMS: MenuItem[] = rawCategories.flatMap((cat) =>
           : '18–25 min',
     };
   })
-);
+),
+];
 
 export const VALUE_DEALS: DealItem[] = [
   {
