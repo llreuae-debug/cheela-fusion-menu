@@ -7,6 +7,7 @@ import chineseKungPaoImg from '../assets/images/chinese_kung_pao_1797629380716.j
 import chineseChilliDryImg from '../assets/images/chinese_chilli_dry.jpg';
 import chineseBlackPepperImg from '../assets/images/chinese_black_pepper.jpg';
 import chineseCashewNutsImg from '../assets/images/chinese_cashew_nuts.jpg';
+import soupHotSourImg from '../assets/images/soup_hot_sour_1797620881127.jpg';
 
 import heroPizzaImg from '../assets/images/hero_pizza_pull_1797620310137.jpg';
 import pastaAlfredoImg from '../assets/images/pasta_creamy_alfredo_1797620880704.jpg';
@@ -298,6 +299,7 @@ export const PHOTO_ASSETS: Record<string, string> = {
   chinese_chilli_dry: chineseChilliDryImg,
   chinese_black_pepper: chineseBlackPepperImg,
   chinese_cashew_nuts: chineseCashewNutsImg,
+  soup_hot_sour: soupHotSourImg,
   hero_pizza: heroPizzaImg,
   pasta_alfredo: pastaAlfredoImg,
   pasta_red: pastaRedImg,
@@ -516,6 +518,16 @@ const CHINESE_SPECIALTY_DEFS: {
     image: chineseBlackPepperImg,
     badges: ['best_seller'],
     spicyLevel: 1,
+  },
+  {
+    id: 'hot-and-sour-soup',
+    name: 'Hot & Sour Soup',
+    description:
+      'A delicious Pakistani-Chinese classic prepared with shredded chicken, fresh vegetables, egg, black pepper, vinegar and signature Chinese seasonings. Perfectly balanced with spicy, tangy and savoury flavours.',
+    baseTwoPersonPrice: 499,
+    image: soupHotSourImg,
+    badges: ['hot', 'best_seller'],
+    spicyLevel: 2,
   },
 ];
 

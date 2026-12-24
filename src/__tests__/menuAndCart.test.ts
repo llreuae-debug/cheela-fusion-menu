@@ -259,8 +259,10 @@ describe('SEO, AEO & GEO consistency', () => {
 });
 
 describe('Chinese Specialties dynamic persons pricing (1–6 persons)', () => {
-  it('includes all 10 Chinese Specialties defaulting to 1 Person', () => {
-    expect(CHINESE_SPECIALTIES_ITEMS.length).toBe(10);
+  it('includes all 11 Chinese Specialties (including Hot & Sour Soup) defaulting to 1 Person', () => {
+    expect(CHINESE_SPECIALTIES_ITEMS.length).toBe(11);
+    const ids = new Set(CHINESE_SPECIALTIES_ITEMS.map((i) => i.id));
+    expect(ids.size).toBe(11);
     for (const item of CHINESE_SPECIALTIES_ITEMS) {
       expect(item.personsPricing?.enabled).toBe(true);
       expect(item.personsPricing?.defaultPersons).toBe(1);
@@ -268,6 +270,18 @@ describe('Chinese Specialties dynamic persons pricing (1–6 persons)', () => {
       expect(item.personsPricing?.maxPersons).toBe(6);
       expect(item.image).toBeTruthy();
     }
+  });
+
+  it('calculates exact rounded PKR prices for Hot & Sour Soup (2P base Rs. 499)', () => {
+    const soup = CHINESE_SPECIALTIES_ITEMS.find((i) => i.id === 'hot-and-sour-soup')!;
+    expect(soup.name).toBe('Hot & Sour Soup');
+    const cfg = soup.personsPricing!;
+    expect(calculatePersonsPrice(cfg, 1)).toBe(250);
+    expect(calculatePersonsPrice(cfg, 2)).toBe(499);
+    expect(calculatePersonsPrice(cfg, 3)).toBe(749);
+    expect(calculatePersonsPrice(cfg, 4)).toBe(998);
+    expect(calculatePersonsPrice(cfg, 5)).toBe(1248);
+    expect(calculatePersonsPrice(cfg, 6)).toBe(1497);
   });
 
   it('calculates exact rounded PKR prices for Chicken Chow Mein (2P base Rs. 1,299)', () => {
