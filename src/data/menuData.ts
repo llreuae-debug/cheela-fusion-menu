@@ -8,6 +8,7 @@ import chineseChilliDryImg from '../assets/images/chinese_chilli_dry.jpg';
 import chineseBlackPepperImg from '../assets/images/chinese_black_pepper.jpg';
 import chineseCashewNutsImg from '../assets/images/chinese_cashew_nuts.jpg';
 import soupHotSourImg from '../assets/images/soup_hot_sour_1797620881127.jpg';
+import soupChickenCornImg from '../assets/images/soup_chicken_corn_1797629380178.jpg';
 
 import heroPizzaImg from '../assets/images/hero_pizza_pull_1797620310137.jpg';
 import pastaAlfredoImg from '../assets/images/pasta_creamy_alfredo_1797620880704.jpg';
@@ -64,6 +65,7 @@ import drinksSodaImg from '../assets/images/drinks_chilled_soda.jpg';
 
 export type CategoryId =
   | 'chinese-specialties'
+  | 'chinese-soups'
   | 'pasta'
   | 'classic-flavors'
   | 'favorite-flavors'
@@ -300,6 +302,7 @@ export const PHOTO_ASSETS: Record<string, string> = {
   chinese_black_pepper: chineseBlackPepperImg,
   chinese_cashew_nuts: chineseCashewNutsImg,
   soup_hot_sour: soupHotSourImg,
+  soup_chicken_corn: soupChickenCornImg,
   hero_pizza: heroPizzaImg,
   pasta_alfredo: pastaAlfredoImg,
   pasta_red: pastaRedImg,
@@ -366,6 +369,8 @@ export interface CategoryMeta {
 const CATEGORY_TAGLINES: Record<CategoryId, string> = {
   'chinese-specialties':
     'Wok-tossed Chinese favourites with dynamic 1–6 persons serving selection.',
+  'chinese-soups':
+    'Steaming Pakistani-Chinese soups with dynamic 1–6 persons serving selection.',
   pasta: 'Rich creamy and spiced red-sauce oven-baked pastas.',
   'classic-flavors': 'Everyday crowd-favourite pizza flavours baked fresh.',
   'favorite-flavors': 'Bold signature creations from Peri Peri to Tex-Mex.',
@@ -519,17 +524,85 @@ const CHINESE_SPECIALTY_DEFS: {
     badges: ['best_seller'],
     spicyLevel: 1,
   },
+];
+
+const CHINESE_SOUP_DEFS: {
+  id: string;
+  name: string;
+  description: string;
+  baseTwoPersonPrice: number;
+  image: string;
+  imageSurface: ImageSurface;
+  badges?: ItemBadge[];
+  spicyLevel?: SpiceLevel;
+}[] = [
   {
     id: 'hot-and-sour-soup',
     name: 'Hot & Sour Soup',
     description:
-      'A delicious Pakistani-Chinese classic prepared with shredded chicken, fresh vegetables, egg, black pepper, vinegar and signature Chinese seasonings. Perfectly balanced with spicy, tangy and savoury flavours.',
+      'A delicious Pakistani-Chinese classic prepared with shredded chicken, fresh vegetables, egg ribbons, black pepper, vinegar and signature Chinese seasonings. A perfect balance of spicy, tangy and savoury flavours.',
     baseTwoPersonPrice: 499,
     image: soupHotSourImg,
+    imageSurface: 'light',
     badges: ['hot', 'best_seller'],
     spicyLevel: 2,
   },
+  {
+    id: 'chicken-corn-soup',
+    name: 'Chicken Corn Soup',
+    description:
+      'A comforting and creamy Pakistani-Chinese chicken corn soup prepared with tender shredded chicken, sweet corn, egg ribbons, black pepper and delicious Chinese seasoning. Smooth, warm and flavourful.',
+    baseTwoPersonPrice: 499,
+    image: soupChickenCornImg,
+    imageSurface: 'dark',
+    badges: ['best_seller'],
+    spicyLevel: 0,
+  },
 ];
+
+export const CHINESE_SOUPS_ITEMS: MenuItem[] = CHINESE_SOUP_DEFS.map((d) => {
+  const personsPricing: PersonsPricingConfig = {
+    enabled: true,
+    baseTwoPersonPrice: d.baseTwoPersonPrice,
+    minPersons: 1,
+    maxPersons: 6,
+    defaultPersons: 1,
+  };
+  const onePersonPrice = calculatePersonsPrice(personsPricing, 1);
+  return {
+    id: d.id,
+    name: d.name,
+    category: 'chinese-soups',
+    description: d.description,
+    image: d.image,
+    imagePosition: 'center',
+    imageSurface: d.imageSurface,
+    artKey: `chinese-soups-${d.id}`,
+    variants: [
+      {
+        id: 'persons-1',
+        label: '1 Person',
+        shortLabel: '1 Person',
+        price: onePersonPrice,
+      },
+    ],
+    defaultVariantId: 'persons-1',
+    available: true,
+    badges: d.badges || [],
+    dietaryTags: d.badges?.includes('best_seller') ? ['Bestseller'] : [],
+    popular: Boolean(d.badges?.includes('best_seller')),
+    featured: true,
+    badge: d.badges?.includes('best_seller')
+      ? 'Best Seller'
+      : d.badges?.includes('hot')
+      ? 'Hot'
+      : undefined,
+    spicyLevel: d.spicyLevel ?? 0,
+    prepTime: '12–15 min',
+    serves: '1–6 Persons',
+    personsPricing,
+  };
+});
 
 export const CHINESE_SPECIALTIES_ITEMS: MenuItem[] = CHINESE_SPECIALTY_DEFS.map((d) => {
   const personsPricing: PersonsPricingConfig = {
@@ -584,6 +657,12 @@ export const CATEGORIES: CategoryMeta[] = [
     heading: 'Chinese Specialties',
     tagline: CATEGORY_TAGLINES['chinese-specialties'],
   },
+  {
+    id: 'chinese-soups',
+    label: 'Chinese Soups',
+    heading: 'Chinese Specialties — Soups',
+    tagline: CATEGORY_TAGLINES['chinese-soups'],
+  },
   ...rawCategories.map((cat) => ({
     id: cat.id,
     label: cat.name,
@@ -602,10 +681,12 @@ export const CATEGORY_COVER_PHOTOS: Record<CategoryId, string> = {
     {} as Record<CategoryId, string>
   ),
   'chinese-specialties': chineseChowMeinImg,
+  'chinese-soups': soupChickenCornImg,
 };
 
 export const MENU_ITEMS: MenuItem[] = [
   ...CHINESE_SPECIALTIES_ITEMS,
+  ...CHINESE_SOUPS_ITEMS,
   ...rawCategories.flatMap((cat) =>
   cat.items.map((item) => {
     const badges: ItemBadge[] = item.badges || [];
